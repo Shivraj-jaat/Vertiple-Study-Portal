@@ -17,14 +17,16 @@ export default function AdminSettingsPage() {
   const [cloudinaryStatus, setCloudinaryStatus] = useState({
     configured: false,
     cloudName: "",
+    firebaseAdminConfigured: true,
+    firebaseAdminError: "",
   });
   const [statusMessage, setStatusMessage] = useState("");
 
   useEffect(() => {
     fetch("/api/cloudinary/upload")
-      .then((res) => res.json())
+      .then((res) => (res.ok ? res.json() : null))
       .then((info) => {
-        setCloudinaryStatus(info);
+        if (info) setCloudinaryStatus(info);
       })
       .catch(() => {});
   }, []);
@@ -159,6 +161,14 @@ CLOUDINARY_API_SECRET=your_cloudinary_api_secret`}
             {userProfile?.role}
           </span>
         </div>
+
+        {!cloudinaryStatus.firebaseAdminConfigured && (
+          <div className="mt-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-800">
+            <strong>Firebase Admin SDK Issue:</strong>{" "}
+            {cloudinaryStatus.firebaseAdminError ||
+              "FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, or FIREBASE_PRIVATE_KEY is missing in environment variables."}
+          </div>
+        )}
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-slate-200/90 bg-white p-6 shadow-xs">

@@ -6,7 +6,11 @@ import {
   getCloudinaryPublicStatus,
   uploadVideoStreamToCloudinary,
 } from "@/lib/cloudinary";
-import { verifyAdminRequest } from "@/lib/firebaseAdmin";
+import {
+  firebaseAdminError,
+  isFirebaseAdminConfigured,
+  verifyAdminRequest,
+} from "@/lib/firebaseAdmin";
 import { hasAdminPermission } from "@/lib/rbac";
 
 const ALLOWED_VIDEO_EXTENSIONS = new Set([".mp4", ".mov", ".webm", ".m4v"]);
@@ -37,7 +41,11 @@ async function authorizeCourseAdmin(request) {
 
 export async function GET() {
   await connection();
-  return Response.json(getCloudinaryPublicStatus());
+  return Response.json({
+    ...getCloudinaryPublicStatus(),
+    firebaseAdminConfigured: isFirebaseAdminConfigured,
+    firebaseAdminError: firebaseAdminError || "",
+  });
 }
 
 export async function POST(request) {
