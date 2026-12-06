@@ -1,6 +1,6 @@
-import { FieldValue } from "firebase-admin/firestore";
 import {
   adminDb,
+  FieldValue,
   isConfiguredSuperAdminEmail,
   verifyBearerIdentity,
 } from "@/lib/firebaseAdmin";

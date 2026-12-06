@@ -1,8 +1,8 @@
 import crypto from "node:crypto";
-import { FieldValue } from "firebase-admin/firestore";
 import {
   adminAuth,
   adminDb,
+  FieldValue,
   isFirebaseAdminConfigured,
 } from "@/lib/firebaseAdmin";
 import { getAuthoritativePackage } from "@/lib/serverPackages";

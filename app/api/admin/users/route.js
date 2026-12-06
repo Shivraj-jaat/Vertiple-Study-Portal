@@ -1,5 +1,4 @@
-import { FieldValue } from "firebase-admin/firestore";
-import { adminDb, verifySuperAdminRequest } from "@/lib/firebaseAdmin";
+import { adminDb, FieldValue, verifySuperAdminRequest } from "@/lib/firebaseAdmin";
 import { ADMIN_PERMISSIONS, ALL_ADMIN_PERMISSION_KEYS } from "@/lib/rbac";
 
 function serializeTimestamp(val) {

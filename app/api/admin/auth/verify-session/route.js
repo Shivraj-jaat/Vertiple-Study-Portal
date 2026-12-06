@@ -1,5 +1,8 @@
-import { FieldValue } from "firebase-admin/firestore";
-import { adminDb, verifyBearerIdentity } from "@/lib/firebaseAdmin";
+import {
+  adminDb,
+  FieldValue,
+  verifyBearerIdentity,
+} from "@/lib/firebaseAdmin";
 import { ALL_ADMIN_PERMISSION_KEYS } from "@/lib/rbac";
 
 export async function POST(request) {
