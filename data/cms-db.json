@@ -1,0 +1,356 @@
+{
+  "packageCategories": [
+    {
+      "id": "digital-income",
+      "label": "Digital Income Packages",
+      "shortDesc": "Skill-first bundles built for freelancers, creators & side-income builders.",
+      "packages": [
+        {
+          "id": "spark-starter",
+          "name": "Spark Starter",
+          "badge": "Best for Beginners",
+          "popular": false,
+          "tagline": "Build your digital foundation and land your first freelance gig.",
+          "price": "₹1,999",
+          "originalPrice": "₹4,999",
+          "discount": "60% OFF",
+          "commissionPercent": 40,
+          "coursesCount": "6 Core Courses",
+          "access": "Lifetime Access",
+          "features": [
+            "Canva & Visual Branding Mastery",
+            "Social Media Growth Fundamentals",
+            "Spoken English & Client Communication",
+            "LinkedIn Profile & Freelance Pitching",
+            "Vertiple Community Access",
+            "Completion Certificate Included"
+          ],
+          "ctaLabel": "Buy Now"
+        },
+        {
+          "id": "creator-pro",
+          "name": "Creator Pro",
+          "badge": "Most Popular",
+          "popular": true,
+          "tagline": "Master high-demand content, editing & monetization skills.",
+          "price": "₹4,499",
+          "originalPrice": "₹9,999",
+          "discount": "55% OFF",
+          "commissionPercent": 45,
+          "coursesCount": "14 Practical Courses",
+          "access": "Lifetime + Live Sessions",
+          "features": [
+            "Everything in Spark Starter",
+            "Premiere Pro & Reels Video Editing",
+            "Instagram & YouTube Monetization",
+            "AI Content Creation & ChatGPT Workflows",
+            "Affiliate & Creator Partner Program Access",
+            "Weekly Live Doubt-Clearing Sessions"
+          ],
+          "ctaLabel": "Buy Now"
+        },
+        {
+          "id": "digital-elite",
+          "name": "Digital Elite",
+          "badge": "Career Accelerator",
+          "popular": false,
+          "tagline": "Full-stack digital marketing, paid ads & client acquisition suite.",
+          "price": "₹7,999",
+          "originalPrice": "₹16,999",
+          "discount": "53% OFF",
+          "commissionPercent": 50,
+          "coursesCount": "22 Advanced Courses",
+          "access": "Lifetime + Mentorship",
+          "features": [
+            "Everything in Creator Pro",
+            "Meta & Google Performance Ads Mastery",
+            "WordPress & High-Converting Landing Pages",
+            "Copywriting & Sales Funnel Psychology",
+            "Portfolio & International Client Closing",
+            "Priority Creator Partner Commission Tier"
+          ],
+          "ctaLabel": "Buy Now"
+        }
+      ]
+    },
+    {
+      "id": "business-builder",
+      "label": "Business Builder Packages",
+      "shortDesc": "End-to-end systems for agency founders, consultants & digital entrepreneurs.",
+      "packages": [
+        {
+          "id": "agency-launchpad",
+          "name": "Agency Launchpad",
+          "badge": "Solo Founder",
+          "popular": false,
+          "tagline": "Package your skills into a structured monthly retainer service.",
+          "price": "₹11,999",
+          "originalPrice": "₹24,999",
+          "discount": "52% OFF",
+          "commissionPercent": 52,
+          "coursesCount": "26 Specialized Modules",
+          "access": "Lifetime + Templates",
+          "features": [
+            "Complete Digital Elite Bundle Included",
+            "Service Pricing & Retainer Proposals",
+            "Cold Email & LinkedIn Outreach Automation",
+            "Client Onboarding & SOP Playbooks",
+            "GST, Invoicing & Freelance Finance Basics",
+            "Bi-Weekly Agency Review Calls"
+          ],
+          "ctaLabel": "Buy Now"
+        },
+        {
+          "id": "growth-accelerator",
+          "name": "Growth Accelerator",
+          "badge": "Most Popular",
+          "popular": true,
+          "tagline": "Scale with AI automation, funnel engineering & B2B acquisition.",
+          "price": "₹17,999",
+          "originalPrice": "₹35,999",
+          "discount": "50% OFF",
+          "commissionPercent": 55,
+          "coursesCount": "34 Industry Modules",
+          "access": "Lifetime + 1-on-1 Audits",
+          "features": [
+            "Everything in Agency Launchpad",
+            "AI Agents & No-Code Workflow Automation",
+            "High-Ticket B2B Sales & Closing Scripts",
+            "E-Commerce & D2C Growth Marketing",
+            "Dedicated Mentor Portfolio & Funnel Audit",
+            "Max Partner Commission & Leadership Bonus"
+          ],
+          "ctaLabel": "Buy Now"
+        },
+        {
+          "id": "scale-empire",
+          "name": "Scale Empire",
+          "badge": "VIP Mastermind",
+          "popular": false,
+          "tagline": "Build a multi-person remote agency & personal brand ecosystem.",
+          "price": "₹29,999",
+          "originalPrice": "₹59,999",
+          "discount": "50% OFF",
+          "commissionPercent": 55,
+          "coursesCount": "42+ Full Library + VIP",
+          "access": "Lifetime + Founder Circle",
+          "features": [
+            "All Current & Future Vertiple Courses",
+            "Hiring, Delegation & Team Management SOPs",
+            "Personal Brand Authority & PR Blueprint",
+            "Direct Access to Private Founder Mastermind",
+            "Quarterly Live Strategy Bootcamps",
+            "Done-For-You Agency Contract & Deck Vault"
+          ],
+          "ctaLabel": "Buy Now"
+        }
+      ]
+    }
+  ],
+  "courses": [
+    {
+      "id": "course-canva-branding",
+      "title": "Canva & Visual Brand Identity Mastery",
+      "description": "Design high-converting social carousels, YouTube thumbnails, pitch decks, and complete brand kits from scratch without complex software.",
+      "thumbnail": "",
+      "instructor": "Sneha Iyer",
+      "language": "Hinglish",
+      "duration": "6h 20m",
+      "level": "Beginner",
+      "assignedPackages": [
+        "spark-starter",
+        "creator-pro",
+        "digital-elite",
+        "agency-launchpad",
+        "growth-accelerator",
+        "scale-empire"
+      ],
+      "published": true,
+      "updatedAt": "2026-12-01",
+      "modules": [
+        {
+          "id": "mod-cb-1",
+          "title": "Module 1: Design Psychology & Visual Hierarchy",
+          "lessons": [
+            {
+              "id": "les-cb-1",
+              "title": "Color Contrast, Typography Pairing & Grid Systems",
+              "videoSourceType": "url",
+              "cloudinaryPublicId": "",
+              "videoUrl": "",
+              "duration": "14:30",
+              "isFreePreview": true,
+              "resourceLabel": "Typography Pairing Cheat Sheet (PDF)",
+              "resourceUrl": "https://vertiple.co/resources/typography-sheet.pdf"
+            },
+            {
+              "id": "les-cb-2",
+              "title": "Designing Viral Instagram Carousels Step-by-Step",
+              "videoSourceType": "url",
+              "cloudinaryPublicId": "",
+              "videoUrl": "",
+              "duration": "22:15",
+              "isFreePreview": false,
+              "resourceLabel": "Carousel Template Pack",
+              "resourceUrl": ""
+            }
+          ]
+        },
+        {
+          "id": "mod-cb-2",
+          "title": "Module 2: High-CTR Thumbnails & Client Kits",
+          "lessons": [
+            {
+              "id": "les-cb-3",
+              "title": "YouTube Thumbnail Composition That Gets Clicks",
+              "videoSourceType": "url",
+              "cloudinaryPublicId": "",
+              "videoUrl": "",
+              "duration": "19:45",
+              "isFreePreview": false,
+              "resourceLabel": "",
+              "resourceUrl": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "course-reels-premiere",
+      "title": "Premiere Pro & High-Retention Reels Editing",
+      "description": "Master fast-paced storytelling, sound design, dynamic captions, motion keyframes, and client delivery workflows for creators and brands.",
+      "thumbnail": "",
+      "instructor": "Sneha Iyer",
+      "language": "Hindi",
+      "duration": "11h 45m",
+      "level": "Intermediate",
+      "assignedPackages": [
+        "creator-pro",
+        "digital-elite",
+        "agency-launchpad",
+        "growth-accelerator",
+        "scale-empire"
+      ],
+      "published": true,
+      "updatedAt": "2026-12-03",
+      "modules": [
+        {
+          "id": "mod-rp-1",
+          "title": "Module 1: Premiere Pro Workflow & Retention Pacing",
+          "lessons": [
+            {
+              "id": "les-rp-1",
+              "title": "Setting Up Proxy Workflows & Keyboard Shortcuts",
+              "videoSourceType": "url",
+              "cloudinaryPublicId": "",
+              "videoUrl": "",
+              "duration": "16:10",
+              "isFreePreview": true,
+              "resourceLabel": "Premiere Shortcut Preset (.kys)",
+              "resourceUrl": ""
+            },
+            {
+              "id": "les-rp-2",
+              "title": "The 3-Second Visual Hook & J-Cut Sound Design",
+              "videoSourceType": "url",
+              "cloudinaryPublicId": "",
+              "videoUrl": "",
+              "duration": "24:40",
+              "isFreePreview": false,
+              "resourceLabel": "SFX Starter Pack Link",
+              "resourceUrl": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "course-meta-ads",
+      "title": "Meta & Google Performance Ads Blueprint",
+      "description": "Launch profitable acquisition campaigns, structure winning ad creatives, optimize ROAS, and scale D2C & info-product funnels.",
+      "thumbnail": "",
+      "instructor": "Aarav Mehta",
+      "language": "English",
+      "duration": "14h 10m",
+      "level": "Intermediate",
+      "assignedPackages": [
+        "digital-elite",
+        "agency-launchpad",
+        "growth-accelerator",
+        "scale-empire"
+      ],
+      "published": true,
+      "updatedAt": "2026-12-04",
+      "modules": [
+        {
+          "id": "mod-ma-1",
+          "title": "Module 1: Meta Ads Basics & Pixel Architecture",
+          "lessons": [
+            {
+              "id": "les-ma-1",
+              "title": "Business Manager Setup, CAPI & Event Verification",
+              "videoSourceType": "url",
+              "cloudinaryPublicId": "",
+              "videoUrl": "",
+              "duration": "21:05",
+              "isFreePreview": true,
+              "resourceLabel": "Ad Account Audit Checklist",
+              "resourceUrl": ""
+            },
+            {
+              "id": "les-ma-2",
+              "title": "Creative Testing Framework: 3x2x2 Method",
+              "videoSourceType": "url",
+              "cloudinaryPublicId": "",
+              "videoUrl": "",
+              "duration": "28:12",
+              "isFreePreview": false,
+              "resourceLabel": "ROAS Calculator Sheet",
+              "resourceUrl": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "course-ai-automation",
+      "title": "AI Agents & No-Code Business Automation",
+      "description": "Build real client-ready AI lead qualification bots, automated CRM pipelines, and content operations using Make, Zapier, and LLM APIs.",
+      "thumbnail": "",
+      "instructor": "Rohan Kulkarni",
+      "language": "Hinglish",
+      "duration": "9h 50m",
+      "level": "Advanced",
+      "assignedPackages": [
+        "growth-accelerator",
+        "scale-empire"
+      ],
+      "published": false,
+      "updatedAt": "2026-12-05",
+      "modules": [
+        {
+          "id": "mod-ai-1",
+          "title": "Module 1: LLM Prompt Architecture & Webhooks",
+          "lessons": [
+            {
+              "id": "les-ai-1",
+              "title": "Designing Structured JSON Prompts for Workflows",
+              "videoSourceType": "url",
+              "cloudinaryPublicId": "",
+              "videoUrl": "",
+              "duration": "18:20",
+              "isFreePreview": true,
+              "resourceLabel": "Make.com Blueprint JSON",
+              "resourceUrl": ""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "storageProvider": "cloudinary",
+    "defaultPasscodeHint": "vertiple2026"
+  },
+  "adminPasscode": "vertiple2026"
+}

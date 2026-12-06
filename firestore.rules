@@ -1,0 +1,90 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function currentUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isSuperAdmin() {
+      return isSignedIn() && currentUserData().role == 'super_admin';
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        currentUserData().role == 'super_admin' ||
+        (currentUserData().role == 'admin' &&
+          (currentUserData().status == 'approved' || currentUserData().isApproved == true) &&
+          currentUserData().status != 'rejected' &&
+          currentUserData().status != 'revoked')
+      );
+    }
+
+    // Student & Admin user profiles
+    // Client self-creation is strictly restricted to regular user/student roles.
+    // Admin registrations, approvals, roles, and permissions are managed exclusively
+    // by Super Admin / Firebase Admin SDK.
+    match /users/{userId} {
+      allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow create: if isSignedIn()
+        && request.auth.uid == userId
+        && (request.resource.data.role == 'user' || request.resource.data.role == 'student')
+        && request.resource.data.purchasedPackages.size() == 0;
+      allow update: if isSuperAdmin() || (
+        isSignedIn()
+        && request.auth.uid == userId
+        && !request.resource.data.diff(resource.data).affectedKeys()
+          .hasAny([
+            'role',
+            'status',
+            'isApproved',
+            'permissions',
+            'purchasedPackages',
+            'purchaseHistory'
+          ])
+      );
+      allow delete: if isSuperAdmin();
+    }
+
+    // Public catalog of course packages (approved admin writes)
+    match /packages/{packageId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Courses and curriculum modules (approved admin writes)
+    match /courses/{courseId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Career path cards and cover images (approved admin writes)
+    match /careerPaths/{careerId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Industry mentors displayed on homepage (approved admin writes)
+    match /mentors/{mentorId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Student testimonials displayed on homepage (approved admin writes)
+    match /testimonials/{testimonialId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Verified Razorpay orders (written exclusively by Firebase Admin SDK)
+    match /orders/{orderId} {
+      allow read: if isSignedIn() && (
+        resource.data.userId == request.auth.uid || isAdmin()
+      );
+      allow write: if false;
+    }
+  }
+}
