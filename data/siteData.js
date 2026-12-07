@@ -48,8 +48,8 @@ export const heroData = {
     title: "Vertiple Creator Workspace",
     subtitle: "Live Skill & Monetization Tracker",
     activeTrack: "AI & Performance Marketing Track",
-    completion: 84,
-    modulesCompleted: "28 / 32 Modules",
+    completion: 65,
+    modulesCompleted: "13 / 20 Modules",
     recentModules: [
       { title: "High-Retention Reels & Premiere Workflow", tag: "Completed", duration: "42 min" },
       { title: "AI Automation & Prompt Systems for Clients", tag: "In Progress", duration: "55 min" },
@@ -59,19 +59,19 @@ export const heroData = {
   floatingStats: [
     {
       id: "learners",
-      value: "48,500+",
+      value: "1,200+",
       label: "Active Learners",
       accent: "indigo",
     },
     {
       id: "rating",
-      value: "4.9 / 5",
+      value: "4.7 / 5",
       label: "Student Rating",
       accent: "amber",
     },
     {
       id: "payouts",
-      value: "₹12Cr+",
+      value: "₹15L+",
       label: "Creator Payouts",
       accent: "purple",
     },

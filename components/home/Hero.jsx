@@ -242,7 +242,7 @@ export default function Hero({ courses = initialCourses }) {
                         Weekly Learning Velocity
                       </p>
                       <p className="text-sm font-extrabold text-slate-900">
-                        +38% Skill Output
+                        +18% Skill Output
                       </p>
                     </div>
                     <div className="flex items-end gap-1.5">
