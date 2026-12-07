@@ -46,13 +46,13 @@ export default function HomeClient() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FAFAFF] text-slate-900">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-[#FAFAFF] text-slate-900">
       <Navbar
         packageCategories={liveCategories}
         onSelectCategory={setSelectedCategory}
       />
 
-      <main className="flex-1">
+      <main className="min-w-0 flex-1 overflow-x-clip">
         <Hero courses={data.courses} />
         <MediaStrip />
         <PackagesGrid

@@ -56,9 +56,9 @@ export default function Footer({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
-          <div className="lg:col-span-5">
-            <a href="#" className="inline-flex items-center gap-3">
-              <div className="h-10 w-10 overflow-hidden rounded-xl shadow-xs ring-1 ring-slate-200">
+          <div className="min-w-0 lg:col-span-5">
+            <a href="#" className="inline-flex max-w-full items-center gap-3">
+              <div className="h-10 w-10 shrink-0 overflow-hidden rounded-xl shadow-xs ring-1 ring-slate-200">
                 <Image
                   src={siteConfig.logo}
                   alt={`${siteConfig.brandName} logo`}
@@ -68,7 +68,7 @@ export default function Footer({
                   className="h-full w-full object-cover"
                 />
               </div>
-              <div>
+              <div className="min-w-0">
                 <span className="text-xl font-extrabold tracking-tight text-slate-900">
                   {siteConfig.brandName}
                 </span>
@@ -220,7 +220,7 @@ export default function Footer({
             © {siteConfig.copyrightYear} {siteConfig.brandName}. All rights
             reserved.
           </p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-3 text-center sm:justify-end">
             <span>Crafted for modern digital creators &amp; freelancers.</span>
             <Link
               href="/admin/login"

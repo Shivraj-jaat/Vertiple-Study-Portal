@@ -76,7 +76,7 @@ export default function PackagesGrid({
           <div
             role="tablist"
             aria-label="Package Categories"
-            className="inline-flex flex-wrap justify-center gap-2 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm"
+            className="inline-flex max-w-full flex-wrap justify-center gap-2 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm"
           >
             {packageCategories.map((category, idx) => {
               const isActive = category.id === activeCategory.id;
@@ -161,7 +161,7 @@ export default function PackagesGrid({
                   </p>
 
                   {/* Price Block */}
-                  <div className="mt-6 flex items-baseline gap-3 border-y border-slate-200/80 py-5">
+                  <div className="mt-6 flex flex-wrap items-baseline gap-3 border-y border-slate-200/80 py-5">
                     <span className="text-4xl font-extrabold tracking-tight text-slate-900">
                       {pkg.price}
                     </span>

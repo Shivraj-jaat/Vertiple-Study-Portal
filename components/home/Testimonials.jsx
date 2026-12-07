@@ -138,7 +138,7 @@ export default function Testimonials({
                     {mentor.initials}
                   </div>
                 )}
-                <div>
+                <div className="min-w-0">
                   <h3 className="text-lg font-extrabold text-slate-900">
                     {mentor.name}
                   </h3>

@@ -96,10 +96,10 @@ export default function Hero({ courses = initialCourses }) {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left Copy Column */}
-          <div className="animate-fade-up lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1.5 text-xs font-bold text-indigo-700 shadow-2xs">
-              <Sparkles className="h-3.5 w-3.5 text-amber-500" />
-              <span>{heroData.badge}</span>
+          <div className="animate-fade-up min-w-0 lg:col-span-6">
+            <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1.5 text-xs font-bold text-indigo-700 shadow-2xs">
+              <Sparkles className="h-3.5 w-3.5 shrink-0 text-amber-500" />
+              <span className="break-words">{heroData.badge}</span>
             </div>
 
             <h1 className="mt-6 text-[clamp(2.125rem,4.5vw,3.75rem)] font-extrabold leading-[1.1] tracking-tight text-slate-900">
@@ -162,11 +162,11 @@ export default function Hero({ courses = initialCourses }) {
           </div>
 
           {/* Right Preview Card Column */}
-          <div className="animate-fade-up-delayed relative lg:col-span-6">
+          <div className="animate-fade-up-delayed relative min-w-0 max-w-full lg:col-span-6">
             <div className="pointer-events-none absolute -inset-4 rounded-[2.5rem] bg-gradient-to-tr from-indigo-400/20 via-purple-400/15 to-amber-300/20 blur-2xl" />
-            <div className="relative mx-auto max-w-lg lg:max-w-none lg:px-5 lg:py-9">
-              <div className="relative">
-                <div className="relative rounded-3xl border border-indigo-200/75 bg-white/90 p-5 pt-6 pb-6 shadow-[0_24px_65px_rgba(79,70,229,0.12)] backdrop-blur-md sm:p-7 sm:pt-9 sm:pr-6 sm:pb-9">
+            <div className="relative mx-auto w-full min-w-0 max-w-lg lg:max-w-none lg:px-5 lg:py-9">
+              <div className="relative min-w-0">
+                <div className="relative min-w-0 max-w-full rounded-3xl border border-indigo-200/75 bg-white/90 p-4 pt-5 pb-5 shadow-[0_24px_65px_rgba(79,70,229,0.12)] backdrop-blur-md sm:p-7 sm:pt-9 sm:pr-6 sm:pb-9">
                   <div className="flex items-center justify-between gap-4 border-b border-slate-100 pb-4">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
@@ -194,7 +194,7 @@ export default function Hero({ courses = initialCourses }) {
                   </div>
 
                   <div className="mt-5 rounded-2xl border border-slate-200/80 bg-slate-50/90 p-4">
-                    <div className="flex items-center justify-between text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs">
                       <span className="font-bold text-indigo-700">
                         {previewCard.activeTrack}
                       </span>
@@ -208,7 +208,7 @@ export default function Hero({ courses = initialCourses }) {
                         style={{ width: `${previewCard.completion}%` }}
                       />
                     </div>
-                    <div className="mt-2 flex items-center justify-between text-[11px] font-medium text-slate-500">
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-1.5 text-[11px] font-medium text-slate-500">
                       <span>{previewCard.modulesCompleted}</span>
                       <span>Certificate Unlocked at 100%</span>
                     </div>
@@ -220,9 +220,9 @@ export default function Hero({ courses = initialCourses }) {
                         key={mod.title}
                         type="button"
                         onClick={() => setPreviewOpen(true)}
-                        className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-white px-3.5 py-2.5 text-left transition-all hover:border-indigo-300 hover:shadow-xs"
+                        className="flex w-full min-w-0 cursor-pointer items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-white px-3.5 py-2.5 text-left transition-[border-color,box-shadow] hover:border-indigo-300 hover:shadow-xs"
                       >
-                        <div className="min-w-0">
+                        <div className="min-w-0 flex-1">
                           <p className="truncate text-sm font-semibold text-slate-800">
                             {mod.title}
                           </p>
@@ -244,7 +244,7 @@ export default function Hero({ courses = initialCourses }) {
                   </div>
 
                   <div className="mt-5 flex items-end justify-between gap-2 rounded-2xl border border-slate-200/80 bg-slate-50/90 px-4 py-3">
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-[11px] font-semibold text-slate-500">
                         Weekly Learning Velocity
                       </p>
@@ -252,7 +252,7 @@ export default function Hero({ courses = initialCourses }) {
                         +18% Skill Output
                       </p>
                     </div>
-                    <div className="flex items-end gap-1.5">
+                    <div className="flex shrink-0 items-end gap-1.5">
                       {[38, 52, 46, 68, 62, 84, 96].map((height, idx) => (
                         <div
                           key={idx}
