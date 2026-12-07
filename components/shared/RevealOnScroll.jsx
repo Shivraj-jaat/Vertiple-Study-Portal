@@ -8,11 +8,13 @@ export default function RevealOnScroll({
   className = "",
 }) {
   const ref = useRef(null);
-  const [visible, setVisible] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      typeof window.IntersectionObserver === "undefined"
-  );
+  const [visible, setVisible] = useState(() => {
+    if (typeof window === "undefined") return false;
+    if (typeof window.IntersectionObserver === "undefined") return true;
+    return Boolean(
+      window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches
+    );
+  });
 
   useEffect(() => {
     const node = ref.current;
@@ -39,7 +41,7 @@ export default function RevealOnScroll({
     <div
       ref={ref}
       style={{ transitionDelay: visible ? `${delayMs}ms` : "0ms" }}
-      className={`transition-all duration-700 ease-out motion-reduce:transition-none ${
+      className={`transition-[transform,opacity] duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
         visible
           ? "translate-y-0 opacity-100"
           : "translate-y-5 opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100"
@@ -49,4 +51,3 @@ export default function RevealOnScroll({
     </div>
   );
 }
-

@@ -70,7 +70,7 @@ export default function CareerPaths({ careerPaths = careerPathsData }) {
   return (
     <section
       id="career-paths"
-      className="relative overflow-hidden border-t border-indigo-100/90 bg-gradient-to-b from-[#F5F3FF]/65 via-[#FAFAFF] to-[#F5F3FF]/50 py-20 sm:py-24"
+      className="relative overflow-x-clip border-t border-indigo-100/90 bg-gradient-to-b from-[#F5F3FF]/65 via-[#FAFAFF] to-[#F5F3FF]/50 py-16 sm:py-24"
     >
       <div className="pointer-events-none absolute -right-24 top-12 h-80 w-80 rounded-full bg-purple-300/20 blur-[130px]" />
       <div className="pointer-events-none absolute -left-24 bottom-12 h-80 w-80 rounded-full bg-indigo-300/20 blur-[130px]" />
@@ -80,7 +80,7 @@ export default function CareerPaths({ careerPaths = careerPathsData }) {
             <span className="inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-700">
               In-Demand Digital Careers
             </span>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            <h2 className="mt-4 text-[clamp(1.75rem,3.5vw,2.25rem)] font-extrabold tracking-tight text-slate-900">
               Explore {items.length} High-Growth{" "}
               <span className="bg-gradient-to-r from-indigo-600 via-purple-600 to-amber-500 bg-clip-text text-transparent">
                 Career Paths
@@ -93,7 +93,7 @@ export default function CareerPaths({ careerPaths = careerPathsData }) {
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-[repeat(auto-fit,minmax(min(100%,290px),1fr))]">
           {items.map((role, idx) => {
             const Icon = roleIcons[role.icon] || Video;
             const theme = accentThemes[role.accentColor] || accentThemes.indigo;
@@ -118,18 +118,22 @@ export default function CareerPaths({ careerPaths = careerPathsData }) {
                     }
                   }}
                   aria-pressed={isSelected}
-                  className={`group flex h-full cursor-pointer flex-col overflow-hidden rounded-3xl border bg-white text-left transition-all duration-300 hover:-translate-y-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+                  className={`group flex h-full cursor-pointer flex-col overflow-hidden rounded-3xl border bg-white text-left transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
                     isSelected
                       ? theme.ring
                       : "border-slate-200/90 shadow-xs hover:border-indigo-300 hover:shadow-[0_20px_45px_rgba(99,102,241,0.16)]"
                   }`}
                 >
                 {/* 16:9 Cover Image Banner */}
-                <div className="relative h-40 w-full shrink-0 overflow-hidden border-b border-slate-200/80 bg-slate-100">
+                <div className="relative aspect-video w-full shrink-0 overflow-hidden border-b border-slate-200/80 bg-slate-100">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={coverSrc}
                     alt={`${role.title} cover`}
+                    width={640}
+                    height={360}
+                    loading="lazy"
+                    decoding="async"
                     onError={() =>
                       setFailedImages((prev) => ({ ...prev, [role.id]: true }))
                     }

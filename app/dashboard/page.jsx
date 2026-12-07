@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -24,29 +25,41 @@ export default function DashboardOverviewPage() {
   const { userProfile } = useAuth();
   const { data, loading } = useCmsStore();
 
-  const publishedCourses = (data.courses || []).filter((c) => c.published);
-  const unlockedCourses = publishedCourses.filter((c) =>
-    isCourseUnlocked(c, userProfile)
-  );
-  const purchasedPackages = getPurchasedPackageDetails(
-    userProfile,
-    data.packageCategories
-  );
+  const {
+    publishedCourses,
+    unlockedCourses,
+    purchasedPackages,
+    totalLessonsAcrossUnlocked,
+    totalCompletedAcrossUnlocked,
+    overallPercent,
+  } = useMemo(() => {
+    const published = (data.courses || []).filter((c) => c.published);
+    const unlocked = published.filter((c) => isCourseUnlocked(c, userProfile));
+    const purchased = getPurchasedPackageDetails(
+      userProfile,
+      data.packageCategories
+    );
 
-  let totalLessonsAcrossUnlocked = 0;
-  let totalCompletedAcrossUnlocked = 0;
-  for (const course of unlockedCourses) {
-    const progress = getCourseProgress(course, userProfile?.completedLessons);
-    totalLessonsAcrossUnlocked += progress.totalLessons;
-    totalCompletedAcrossUnlocked += progress.completedCount;
-  }
+    let totalLessons = 0;
+    let totalCompleted = 0;
+    for (const course of unlocked) {
+      const progress = getCourseProgress(course, userProfile?.completedLessons);
+      totalLessons += progress.totalLessons;
+      totalCompleted += progress.completedCount;
+    }
 
-  const overallPercent =
-    totalLessonsAcrossUnlocked > 0
-      ? Math.round(
-          (totalCompletedAcrossUnlocked / totalLessonsAcrossUnlocked) * 100
-        )
-      : 0;
+    const percent =
+      totalLessons > 0 ? Math.round((totalCompleted / totalLessons) * 100) : 0;
+
+    return {
+      publishedCourses: published,
+      unlockedCourses: unlocked,
+      purchasedPackages: purchased,
+      totalLessonsAcrossUnlocked: totalLessons,
+      totalCompletedAcrossUnlocked: totalCompleted,
+      overallPercent: percent,
+    };
+  }, [data.courses, data.packageCategories, userProfile]);
 
   const lastWatched = userProfile?.lastWatched || null;
   const lastWatchedCourse = lastWatched
@@ -224,7 +237,7 @@ export default function DashboardOverviewPage() {
             return (
               <div
                 key={course.id}
-                className="flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-white p-6 shadow-[0_4px_20px_rgba(15,23,42,0.04)] transition-all hover:border-indigo-300 hover:shadow-md"
+                className="flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-white p-6 shadow-[0_4px_20px_rgba(15,23,42,0.04)] transition-[border-color,box-shadow] hover:border-indigo-300 hover:shadow-md"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">

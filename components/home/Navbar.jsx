@@ -84,6 +84,7 @@ export default function Navbar({
               height={36}
               className="h-full w-full object-cover"
               priority
+              fetchPriority="high"
             />
           </div>
           <div className="flex flex-col">
@@ -119,7 +120,7 @@ export default function Navbar({
             </button>
 
             {megaMenuOpen && (
-              <div className="absolute left-1/2 top-full w-[680px] -translate-x-1/2 pt-3">
+              <div className="absolute left-1/2 top-full w-[min(680px,calc(100vw-2rem))] -translate-x-1/2 pt-3">
                 <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white/98 p-5 shadow-2xl shadow-slate-900/10 backdrop-blur-2xl">
                   <div className="grid grid-cols-2 gap-5">
                     {packageCategories.map((category, idx) => (
@@ -256,7 +257,7 @@ export default function Navbar({
           onClick={() => setMobileMenuOpen((prev) => !prev)}
           aria-label="Toggle navigation menu"
           aria-expanded={mobileMenuOpen}
-          className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50 p-2 text-slate-700 transition-colors hover:bg-slate-100 lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 transition-colors hover:bg-slate-100 lg:hidden"
         >
           {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -264,13 +265,13 @@ export default function Navbar({
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="border-t border-slate-200 bg-white/98 px-4 pb-6 pt-4 backdrop-blur-2xl lg:hidden">
+        <div className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-slate-200 bg-white/98 px-4 pb-6 pt-4 shadow-xl backdrop-blur-2xl lg:hidden">
           <div className="space-y-3">
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
               <button
                 type="button"
                 onClick={() => setMobilePackagesOpen((prev) => !prev)}
-                className="flex w-full items-center justify-between text-sm font-bold text-slate-900"
+                className="flex min-h-[44px] w-full items-center justify-between text-sm font-bold text-slate-900"
               >
                 <span>Packages</span>
                 <ChevronDown
@@ -280,13 +281,13 @@ export default function Navbar({
                 />
               </button>
               {mobilePackagesOpen && (
-                <div className="mt-3 space-y-2 border-t border-slate-200 pt-3">
+                <div className="mt-2 space-y-2 border-t border-slate-200 pt-3">
                   {packageCategories.map((category) => (
                     <button
                       key={category.id}
                       type="button"
                       onClick={() => handlePackageNavigate(category.id)}
-                      className="flex w-full items-center justify-between rounded-lg bg-white px-3 py-2 text-left text-sm font-medium text-slate-700 ring-1 ring-slate-200/70 hover:bg-indigo-50/50"
+                      className="flex min-h-[44px] w-full items-center justify-between rounded-lg bg-white px-3 py-2 text-left text-sm font-medium text-slate-700 ring-1 ring-slate-200/70 hover:bg-indigo-50/50"
                     >
                       <span>{category.label}</span>
                       <ArrowRight className="h-4 w-4 text-indigo-600" />
@@ -302,7 +303,7 @@ export default function Navbar({
                   key={link.label}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100 hover:text-slate-900"
+                  className="flex min-h-[44px] items-center rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100 hover:text-slate-900"
                 >
                   {link.label}
                 </a>

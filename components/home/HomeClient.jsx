@@ -1,9 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import CheckoutModal from "@/components/CheckoutModal";
 import Navbar from "@/components/home/Navbar";
+
+const CheckoutModal = dynamic(() => import("@/components/CheckoutModal"), {
+  ssr: false,
+});
 import Hero from "@/components/home/Hero";
 import MediaStrip from "@/components/home/MediaStrip";
 import PackagesGrid from "@/components/home/PackagesGrid";

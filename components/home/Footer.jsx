@@ -64,6 +64,7 @@ export default function Footer({
                   alt={`${siteConfig.brandName} logo`}
                   width={40}
                   height={40}
+                  loading="lazy"
                   className="h-full w-full object-cover"
                 />
               </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { use, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
   ArrowDown,
@@ -17,15 +18,25 @@ import {
   Trash2,
   Video,
 } from "lucide-react";
-import CourseFormModal from "@/components/admin/CourseFormModal";
-import LessonEditorModal from "@/components/admin/LessonEditorModal";
-import VideoPreviewModal from "@/components/admin/VideoPreviewModal";
 import {
   cloneData,
   createUniqueId,
   flattenAllPackages,
 } from "@/lib/cmsHelpers";
 import { useCmsStore } from "@/lib/useCmsStore";
+
+const CourseFormModal = dynamic(
+  () => import("@/components/admin/CourseFormModal"),
+  { ssr: false }
+);
+const LessonEditorModal = dynamic(
+  () => import("@/components/admin/LessonEditorModal"),
+  { ssr: false }
+);
+const VideoPreviewModal = dynamic(
+  () => import("@/components/admin/VideoPreviewModal"),
+  { ssr: false }
+);
 
 export default function CourseCurriculumEditorPage({ params }) {
   const resolvedParams = use(params);

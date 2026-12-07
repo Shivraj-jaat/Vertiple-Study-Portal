@@ -97,7 +97,7 @@ function DashboardShellInner({ children }) {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileNavOpen(false)}
-                className={`group flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all ${active
+                className={`group flex min-h-[44px] items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${active
                   ? "bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200/80"
                   : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                   }`}
@@ -165,12 +165,12 @@ function DashboardShellInner({ children }) {
             className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs"
             onClick={() => setMobileNavOpen(false)}
           />
-          <aside className="relative z-10 w-72 border-r border-slate-200 bg-white shadow-2xl">
+          <aside className="relative z-10 w-72 max-w-[85vw] overflow-y-auto border-r border-slate-200 bg-white shadow-2xl">
             <button
               type="button"
               onClick={() => setMobileNavOpen(false)}
               aria-label="Close sidebar"
-              className="absolute right-4 top-4 rounded-lg border border-slate-200 bg-slate-50 p-1.5 text-slate-600"
+              className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:text-slate-900"
             >
               <X className="h-4 w-4" />
             </button>
@@ -180,18 +180,18 @@ function DashboardShellInner({ children }) {
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200/80 bg-white/90 px-4 backdrop-blur-xl sm:px-8">
-          <div className="flex items-center gap-3">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b border-slate-200/80 bg-white/90 px-4 backdrop-blur-xl sm:px-8">
+          <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileNavOpen(true)}
               aria-label="Open student menu"
-              className="rounded-xl border border-slate-200 bg-slate-50 p-2 text-slate-700 lg:hidden"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 lg:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <div>
-              <p className="text-sm font-bold text-slate-900 sm:text-base">
+            <div className="min-w-0">
+              <p className="truncate text-sm font-bold text-slate-900 sm:text-base">
                 {activeNav.label}
               </p>
               <p className="hidden text-[11px] font-medium text-slate-500 sm:block">

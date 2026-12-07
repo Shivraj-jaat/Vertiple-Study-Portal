@@ -19,15 +19,15 @@ export default function HowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="relative overflow-hidden bg-white py-20 sm:py-24"
+      className="relative overflow-x-clip bg-white py-16 sm:py-24"
     >
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-80 w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-indigo-200/20 blur-[130px]" />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-80 w-[min(620px,100vw)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-indigo-200/20 blur-[130px]" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-indigo-700">
             Simple 4-Step Roadmap
           </span>
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+          <h2 className="mt-4 text-[clamp(1.75rem,3.5vw,2.25rem)] font-extrabold tracking-tight text-slate-900">
             How{" "}
             <span className="bg-gradient-to-r from-indigo-600 via-purple-600 to-amber-500 bg-clip-text text-transparent">
               vertiple.co
@@ -52,7 +52,7 @@ export default function HowItWorks() {
                   delayMs={idx * 90}
                   className="h-full"
                 >
-                  <div className="group relative flex h-full flex-col rounded-3xl border border-slate-200/90 bg-white/95 p-6 shadow-[0_6px_24px_rgba(15,23,42,0.04)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-2 hover:border-indigo-300 hover:shadow-[0_20px_42px_rgba(79,70,229,0.14)]">
+                  <div className="group relative flex h-full flex-col rounded-3xl border border-slate-200/90 bg-white/95 p-6 shadow-[0_6px_24px_rgba(15,23,42,0.04)] backdrop-blur-sm transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-indigo-300 hover:shadow-[0_20px_42px_rgba(79,70,229,0.14)]">
                     <div className="flex items-center justify-between">
                       <div
                         className={`relative z-10 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${item.accent} text-white shadow-md transition-transform duration-300 group-hover:scale-110`}

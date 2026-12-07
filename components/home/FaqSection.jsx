@@ -23,7 +23,7 @@ export default function FaqSection() {
             <HelpCircle className="h-3.5 w-3.5" />
             Got Questions?
           </span>
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+          <h2 className="mt-4 text-[clamp(1.75rem,3.5vw,2.25rem)] font-extrabold tracking-tight text-slate-900">
             Frequently Asked{" "}
             <span className="bg-gradient-to-r from-indigo-600 to-amber-500 bg-clip-text text-transparent">
               Questions
@@ -42,7 +42,7 @@ export default function FaqSection() {
               return (
                 <div
                   key={faq.question}
-                  className={`overflow-hidden rounded-2xl border transition-all duration-200 ${
+                  className={`overflow-hidden rounded-2xl border transition-[border-color,box-shadow,background-color] duration-200 ${
                     isOpen
                       ? "border-indigo-300 bg-white shadow-md shadow-indigo-500/10"
                       : "border-slate-200/90 bg-white/95 hover:border-indigo-200"
@@ -52,7 +52,7 @@ export default function FaqSection() {
                     type="button"
                     onClick={() => toggleItem(idx)}
                     aria-expanded={isOpen}
-                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+                    className="flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6 sm:py-5"
                   >
                     <span className="text-sm font-bold text-slate-900 sm:text-base">
                       {faq.question}

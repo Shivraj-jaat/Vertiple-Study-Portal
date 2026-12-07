@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useDeferredValue, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -24,31 +24,38 @@ function DashboardCoursesContent() {
   const searchParams = useSearchParams();
   const enrolledPkgId = searchParams.get("enrolled");
   const { userProfile } = useAuth();
-  const { data } = useCmsStore();
+  const { data, loading } = useCmsStore();
   const [search, setSearch] = useState("");
+  const deferredSearch = useDeferredValue(search);
   const [accessFilter, setAccessFilter] = useState("all");
   const [dismissedToast, setDismissedToast] = useState(false);
 
-  const publishedCourses = (data.courses || []).filter((c) => c.published);
-  const allPackages = flattenAllPackages(data.packageCategories);
-  const pkgNameMap = Object.fromEntries(
-    allPackages.map((p) => [p.id, p.name])
+  const publishedCourses = useMemo(
+    () => (data.courses || []).filter((c) => c.published),
+    [data.courses]
   );
+  const pkgNameMap = useMemo(() => {
+    const allPackages = flattenAllPackages(data.packageCategories);
+    return Object.fromEntries(allPackages.map((p) => [p.id, p.name]));
+  }, [data.packageCategories]);
 
-  const filteredCourses = publishedCourses.filter((course) => {
-    const unlocked = isCourseUnlocked(course, userProfile);
-    const matchesAccess =
-      accessFilter === "all" ||
-      (accessFilter === "unlocked" && unlocked) ||
-      (accessFilter === "locked" && !unlocked);
+  const filteredCourses = useMemo(() => {
+    const needle = deferredSearch.trim().toLowerCase();
+    return publishedCourses.filter((course) => {
+      const unlocked = isCourseUnlocked(course, userProfile);
+      const matchesAccess =
+        accessFilter === "all" ||
+        (accessFilter === "unlocked" && unlocked) ||
+        (accessFilter === "locked" && !unlocked);
 
-    const matchesSearch =
-      !search.trim() ||
-      course.title.toLowerCase().includes(search.toLowerCase()) ||
-      course.instructor.toLowerCase().includes(search.toLowerCase());
+      const matchesSearch =
+        !needle ||
+        course.title.toLowerCase().includes(needle) ||
+        course.instructor.toLowerCase().includes(needle);
 
-    return matchesAccess && matchesSearch;
-  });
+      return matchesAccess && matchesSearch;
+    });
+  }, [publishedCourses, userProfile, accessFilter, deferredSearch]);
 
   return (
     <div className="space-y-6">
@@ -114,7 +121,7 @@ function DashboardCoursesContent() {
               key={tab.id}
               type="button"
               onClick={() => setAccessFilter(tab.id)}
-              className={`rounded-xl px-4 py-2 text-xs font-bold transition-colors ${
+              className={`min-h-[44px] flex-1 rounded-xl px-4 py-2 text-xs font-bold transition-colors sm:flex-none ${
                 accessFilter === tab.id
                   ? "bg-indigo-600 text-white"
                   : "border border-slate-200 bg-slate-50 text-slate-600 hover:text-slate-900"
@@ -127,7 +134,23 @@ function DashboardCoursesContent() {
       </div>
 
       {/* Course Cards */}
-      {filteredCourses.length === 0 ? (
+      {loading && publishedCourses.length === 0 ? (
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          {[0, 1].map((idx) => (
+            <div
+              key={idx}
+              className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-xs"
+            >
+              <div className="skeleton-shimmer aspect-video w-full" />
+              <div className="space-y-3 p-6">
+                <div className="skeleton-shimmer h-5 w-3/4 rounded-lg" />
+                <div className="skeleton-shimmer h-4 w-full rounded-lg" />
+                <div className="skeleton-shimmer h-10 w-full rounded-xl" />
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : filteredCourses.length === 0 ? (
         <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center">
           <BookOpen className="mx-auto h-8 w-8 text-slate-400" />
           <p className="mt-3 text-base font-bold text-slate-900">
@@ -158,18 +181,22 @@ function DashboardCoursesContent() {
             return (
               <div
                 key={course.id}
-                className={`flex flex-col overflow-hidden rounded-3xl border bg-white shadow-[0_6px_24px_rgba(15,23,42,0.04)] transition-all ${
+                className={`flex flex-col overflow-hidden rounded-3xl border bg-white shadow-[0_6px_24px_rgba(15,23,42,0.04)] transition-[border-color,box-shadow] ${
                   unlocked
                     ? "border-slate-200/90 hover:border-indigo-300 hover:shadow-lg"
                     : "border-slate-200/80"
                 }`}
               >
-                <div className="relative h-44 w-full overflow-hidden border-b border-slate-200/80 bg-gradient-to-br from-indigo-50 via-purple-50 to-slate-100">
+                <div className="relative aspect-video w-full overflow-hidden border-b border-slate-200/80 bg-gradient-to-br from-indigo-50 via-purple-50 to-slate-100">
                   {course.thumbnail ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={course.thumbnail}
                       alt={course.title}
+                      width={640}
+                      height={360}
+                      loading="lazy"
+                      decoding="async"
                       className={`h-full w-full object-cover ${
                         unlocked ? "" : "opacity-70"
                       }`}

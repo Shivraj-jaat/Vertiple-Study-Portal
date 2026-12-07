@@ -48,10 +48,10 @@ export default function PackagesGrid({
   return (
     <section
       id="packages"
-      className="relative overflow-hidden bg-[#FAFAFF] py-20 sm:py-24"
+      className="relative overflow-x-clip bg-[#FAFAFF] py-16 sm:py-24"
     >
-      <div className="pointer-events-none absolute left-1/2 top-16 h-80 w-[640px] -translate-x-1/2 rounded-full bg-indigo-300/25 blur-[130px]" />
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-96 w-[520px] -translate-x-1/2 -translate-y-1/3 rounded-full bg-purple-300/20 blur-[140px]" />
+      <div className="pointer-events-none absolute left-1/2 top-16 h-80 w-[min(640px,100vw)] -translate-x-1/2 rounded-full bg-indigo-300/25 blur-[130px]" />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-96 w-[min(520px,100vw)] -translate-x-1/2 -translate-y-1/3 rounded-full bg-purple-300/20 blur-[140px]" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -60,7 +60,7 @@ export default function PackagesGrid({
             <Sparkles className="h-3.5 w-3.5 text-amber-500" />
             Curated Knowledge Bundles
           </span>
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+          <h2 className="mt-4 text-[clamp(1.75rem,3.5vw,2.25rem)] font-extrabold tracking-tight text-slate-900">
             Choose Your{" "}
             <span className="bg-gradient-to-r from-indigo-600 via-purple-600 to-amber-500 bg-clip-text text-transparent">
               Skill &amp; Income Track
@@ -87,7 +87,7 @@ export default function PackagesGrid({
                   aria-selected={isActive}
                   type="button"
                   onClick={() => setActiveCategory(category.id)}
-                  className={`inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all ${
+                  className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition-[background-color,color,box-shadow] sm:px-5 sm:text-sm ${
                     isActive
                       ? "bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md shadow-indigo-600/20"
                       : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
@@ -106,7 +106,7 @@ export default function PackagesGrid({
         </div>
 
         {/* Pricing Cards Grid */}
-        <div className="mt-12 grid grid-cols-1 gap-7 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))]">
           {activeCategory.packages.map((pkg, idx) => {
             const isEnrolled = (purchasedPackages || []).includes(pkg.id);
             const unlockedCourses = (courses || []).filter(
@@ -120,7 +120,7 @@ export default function PackagesGrid({
                 className="h-full"
               >
                 <div
-                  className={`relative flex h-full flex-col rounded-3xl p-[1.5px] transition-all duration-300 hover:-translate-y-2 ${
+                  className={`relative flex h-full flex-col rounded-3xl p-[1.5px] transition-[transform,box-shadow,background-color] duration-300 hover:-translate-y-1.5 ${
                     pkg.popular
                       ? "bg-gradient-to-b from-indigo-500 via-purple-500 to-amber-400 shadow-[0_22px_55px_rgba(79,70,229,0.20)] hover:shadow-[0_28px_65px_rgba(124,58,237,0.26)]"
                       : "bg-slate-200/90 shadow-[0_6px_24px_rgba(15,23,42,0.05)] hover:bg-gradient-to-b hover:from-indigo-400 hover:to-purple-500 hover:shadow-[0_20px_48px_rgba(99,102,241,0.16)]"
@@ -191,7 +191,7 @@ export default function PackagesGrid({
                       onClick={() =>
                         setPreviewPkg({ pkg, courses: unlockedCourses })
                       }
-                      className="mt-3 inline-flex w-fit items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-700"
+                      className="mt-3 inline-flex min-h-[44px] w-fit items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-700"
                     >
                       <Eye className="h-3.5 w-3.5" />
                       <span>
@@ -233,7 +233,7 @@ export default function PackagesGrid({
                           categoryLabel: activeCategory.label,
                         })
                       }
-                      className={`group mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-bold transition-all duration-300 hover:scale-[1.02] ${
+                      className={`group mt-8 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-bold transition-[transform,box-shadow,filter,background-color,border-color] duration-200 hover:scale-[1.02] active:scale-[0.98] ${
                         pkg.popular
                           ? "btn-shimmer bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 text-white shadow-lg shadow-indigo-600/30 hover:shadow-xl hover:shadow-purple-600/35 hover:brightness-110"
                           : "border border-slate-200 bg-slate-900 text-white hover:border-indigo-600 hover:bg-gradient-to-r hover:from-indigo-600 hover:to-purple-600 hover:shadow-md hover:shadow-indigo-500/20"
@@ -275,7 +275,8 @@ export default function PackagesGrid({
               <button
                 type="button"
                 onClick={() => setPreviewPkg(null)}
-                className="rounded-xl border border-slate-200 bg-slate-50 p-2 text-slate-600 hover:text-slate-900"
+                aria-label="Close preview"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:text-slate-900"
               >
                 <X className="h-4 w-4" />
               </button>

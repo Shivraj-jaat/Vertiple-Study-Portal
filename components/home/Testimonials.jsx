@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import {
   ChevronLeft,
   ChevronRight,
@@ -14,7 +15,13 @@ import {
 } from "lucide-react";
 import { mentorsData, studentTestimonials } from "@/data/siteData";
 import RevealOnScroll from "@/components/shared/RevealOnScroll";
-import VideoPlayer from "@/components/shared/VideoPlayer";
+
+const VideoPlayer = dynamic(() => import("@/components/shared/VideoPlayer"), {
+  ssr: false,
+  loading: () => (
+    <div className="skeleton-shimmer aspect-video w-full rounded-2xl border border-slate-200" />
+  ),
+});
 
 export default function Testimonials({
   mentors = mentorsData,
@@ -62,9 +69,9 @@ export default function Testimonials({
   return (
     <section
       id="testimonials"
-      className="relative overflow-hidden border-t border-indigo-100/80 bg-white py-20 sm:py-24"
+      className="relative overflow-x-clip border-t border-indigo-100/80 bg-white py-16 sm:py-24"
     >
-      <div className="pointer-events-none absolute left-1/2 bottom-24 h-80 w-[640px] -translate-x-1/2 rounded-full bg-purple-200/25 blur-[130px]" />
+      <div className="pointer-events-none absolute left-1/2 bottom-24 h-80 w-[min(640px,100vw)] -translate-x-1/2 rounded-full bg-purple-200/25 blur-[130px]" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Mentors Carousel Header */}
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
@@ -73,7 +80,7 @@ export default function Testimonials({
               <GraduationCap className="h-3.5 w-3.5" />
               Learn From Practitioners
             </span>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            <h2 className="mt-4 text-[clamp(1.75rem,3.5vw,2.25rem)] font-extrabold tracking-tight text-slate-900">
               Meet Your{" "}
               <span className="bg-gradient-to-r from-indigo-600 via-purple-600 to-amber-500 bg-clip-text text-transparent">
                 Industry Mentors
@@ -86,7 +93,7 @@ export default function Testimonials({
               type="button"
               onClick={handlePrevMentor}
               aria-label="Previous mentors"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-xs transition-colors hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
+              className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-xs transition-colors hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -94,7 +101,7 @@ export default function Testimonials({
               type="button"
               onClick={handleNextMentor}
               aria-label="Next mentors"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-xs transition-colors hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
+              className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-xs transition-colors hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -102,20 +109,24 @@ export default function Testimonials({
         </div>
 
         {/* Mentor Cards Carousel Grid */}
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {displayedMentors.map((mentor, idx) => (
             <RevealOnScroll
               key={mentor.id}
               delayMs={idx * 90}
               className="h-full"
             >
-              <div className="flex h-full flex-col rounded-3xl border border-slate-200/90 bg-white p-6 shadow-[0_6px_24px_rgba(15,23,42,0.04)] transition-all duration-300 hover:-translate-y-2 hover:border-indigo-300 hover:shadow-[0_20px_45px_rgba(99,102,241,0.14)]">
+              <div className="flex h-full flex-col rounded-3xl border border-slate-200/90 bg-white p-6 shadow-[0_6px_24px_rgba(15,23,42,0.04)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-indigo-300 hover:shadow-[0_20px_45px_rgba(99,102,241,0.14)]">
               <div className="flex items-center gap-4">
                 {mentor.avatarUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={mentor.avatarUrl}
                     alt={mentor.name}
+                    width={64}
+                    height={64}
+                    loading="lazy"
+                    decoding="async"
                     className="h-16 w-16 shrink-0 rounded-2xl object-cover shadow-md ring-1 ring-slate-200"
                   />
                 ) : (
@@ -158,19 +169,23 @@ export default function Testimonials({
         </div>
 
         {/* Carousel Indicator Dots */}
-        <div className="mt-6 flex justify-center gap-2">
+        <div className="mt-5 flex justify-center gap-1">
           {Array.from({ length: maxIndex + 1 }).map((_, idx) => (
             <button
               key={idx}
               type="button"
               onClick={() => setMentorIndex(idx)}
               aria-label={`Show mentor slide ${idx + 1}`}
-              className={`h-2 rounded-full transition-all ${
-                mentorIndex === idx
-                  ? "w-7 bg-indigo-600"
-                  : "w-2 bg-slate-300 hover:bg-slate-400"
-              }`}
-            />
+              className="flex min-h-[44px] min-w-[28px] items-center justify-center p-1"
+            >
+              <span
+                className={`block h-2 rounded-full transition-[width,background-color] duration-200 ${
+                  mentorIndex === idx
+                    ? "w-7 bg-indigo-600"
+                    : "w-2 bg-slate-300 hover:bg-slate-400"
+                }`}
+              />
+            </button>
           ))}
         </div>
 
@@ -189,19 +204,19 @@ export default function Testimonials({
             </h3>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {testimonialList.map((item, idx) => (
               <RevealOnScroll
                 key={item.id}
                 delayMs={idx * 90}
                 className="h-full"
               >
-                <div className="flex h-full flex-col rounded-3xl border border-slate-200/90 bg-white p-6 shadow-[0_6px_24px_rgba(15,23,42,0.04)] transition-all duration-300 hover:-translate-y-2 hover:border-purple-300 hover:shadow-[0_20px_45px_rgba(124,58,237,0.14)]">
+                <div className="flex h-full flex-col rounded-3xl border border-slate-200/90 bg-white p-6 shadow-[0_6px_24px_rgba(15,23,42,0.04)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-purple-300 hover:shadow-[0_20px_45px_rgba(124,58,237,0.14)]">
                 {/* Video Thumbnail Trigger */}
                 <button
                   type="button"
                   onClick={() => setActiveVideo(item)}
-                  className="group relative flex h-44 w-full flex-col justify-between overflow-hidden rounded-2xl border border-indigo-200/70 bg-gradient-to-br from-indigo-50 via-purple-50 to-amber-50 p-4 text-left"
+                  className="group relative flex aspect-video w-full flex-col justify-between overflow-hidden rounded-2xl border border-indigo-200/70 bg-gradient-to-br from-indigo-50 via-purple-50 to-amber-50 p-4 text-left"
                 >
                   {item.thumbnailUrl && (
                     <>
@@ -209,6 +224,10 @@ export default function Testimonials({
                       <img
                         src={item.thumbnailUrl}
                         alt={item.videoTitle || item.name}
+                        width={640}
+                        height={360}
+                        loading="lazy"
+                        decoding="async"
                         className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-900/65 via-slate-900/20 to-slate-900/35" />
@@ -263,13 +282,17 @@ export default function Testimonials({
                 </div>
 
                 {/* Student Meta */}
-                <div className="mt-6 flex items-center justify-between gap-3 border-t border-slate-200/80 pt-4">
-                  <div className="flex items-center gap-3">
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 pt-4">
+                  <div className="flex min-w-0 items-center gap-3">
                     {item.avatarUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={item.avatarUrl}
                         alt={item.name}
+                        width={40}
+                        height={40}
+                        loading="lazy"
+                        decoding="async"
                         className="h-10 w-10 shrink-0 rounded-xl object-cover ring-1 ring-slate-200"
                       />
                     ) : (
@@ -321,7 +344,7 @@ export default function Testimonials({
                 type="button"
                 onClick={() => setActiveVideo(null)}
                 aria-label="Close video modal"
-                className="rounded-xl border border-slate-200 bg-slate-50 p-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900"
               >
                 <X className="h-5 w-5" />
               </button>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -14,9 +15,15 @@ import {
   Users,
   X,
 } from "lucide-react";
-import VideoPlayer from "@/components/shared/VideoPlayer";
 import { useAuth } from "@/context/AuthContext";
 import { heroData, initialCourses } from "@/data/siteData";
+
+const VideoPlayer = dynamic(() => import("@/components/shared/VideoPlayer"), {
+  ssr: false,
+  loading: () => (
+    <div className="skeleton-shimmer aspect-video w-full rounded-2xl border border-slate-200" />
+  ),
+});
 
 const badgeAccentStyles = {
   indigo: {
@@ -78,7 +85,7 @@ export default function Hero({ courses = initialCourses }) {
   }, [previewOpen]);
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#FAFAFF] via-white to-[#F5F3FF]/50 pb-20 pt-14 sm:pb-24 sm:pt-20 lg:pb-28 lg:pt-24">
+    <section className="relative overflow-x-clip bg-gradient-to-b from-[#FAFAFF] via-white to-[#F5F3FF]/50 pb-16 pt-12 sm:pb-24 sm:pt-20 lg:pb-28 lg:pt-24">
       {/* Soft Light Atmospheric Mesh & Textured Backdrop */}
       <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-85 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_80%)]" />
       <div className="bg-dot-pattern pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_top_right,black_20%,transparent_75%)]" />
@@ -95,14 +102,14 @@ export default function Hero({ courses = initialCourses }) {
               <span>{heroData.badge}</span>
             </div>
 
-            <h1 className="mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
+            <h1 className="mt-6 text-[clamp(2.125rem,4.5vw,3.75rem)] font-extrabold leading-[1.1] tracking-tight text-slate-900">
               {heroData.headline}{" "}
               <span className="bg-gradient-to-r from-indigo-600 via-purple-600 to-amber-500 bg-clip-text text-transparent">
                 {heroData.headlineHighlight}
               </span>
             </h1>
 
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+            <p className="mt-5 max-w-xl text-[clamp(0.95rem,1.5vw,1.125rem)] leading-relaxed text-slate-600">
               {heroData.subheadline}
             </p>
 
@@ -110,7 +117,7 @@ export default function Hero({ courses = initialCourses }) {
             <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
               <a
                 href={heroData.primaryCta.href}
-                className="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-indigo-600/25 transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:shadow-indigo-600/30 hover:brightness-110"
+                className="group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-indigo-600/25 transition-[transform,box-shadow,filter] duration-200 hover:scale-[1.02] hover:shadow-xl hover:shadow-indigo-600/30 hover:brightness-110 active:scale-[0.98]"
               >
                 <span>{heroData.primaryCta.label}</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -119,12 +126,12 @@ export default function Hero({ courses = initialCourses }) {
               {loading ? (
                 <div
                   aria-hidden="true"
-                  className="h-[52px] w-44 animate-pulse rounded-xl border border-slate-200 bg-white/80"
+                  className="skeleton-shimmer h-[52px] w-full rounded-xl border border-slate-200 sm:w-44"
                 />
               ) : user ? (
                 <Link
                   href="/dashboard"
-                  className="group inline-flex items-center justify-center gap-2.5 rounded-xl border border-indigo-200/80 bg-white/90 px-7 py-3.5 text-base font-semibold text-slate-800 shadow-sm backdrop-blur-md transition-all duration-300 hover:scale-[1.02] hover:border-indigo-300 hover:bg-indigo-50/50 hover:shadow-md"
+                  className="group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl border border-indigo-200/80 bg-white/90 px-7 py-3.5 text-base font-semibold text-slate-800 shadow-sm backdrop-blur-md transition-[transform,box-shadow,border-color,background-color] duration-200 hover:scale-[1.02] hover:border-indigo-300 hover:bg-indigo-50/50 hover:shadow-md active:scale-[0.98]"
                 >
                   <Play className="h-4 w-4 text-indigo-600 transition-transform duration-200 group-hover:scale-110" />
                   <span>Go to Dashboard</span>
@@ -132,7 +139,7 @@ export default function Hero({ courses = initialCourses }) {
               ) : (
                 <Link
                   href="/login"
-                  className="group inline-flex items-center justify-center gap-2.5 rounded-xl border border-indigo-200/80 bg-white/90 px-7 py-3.5 text-base font-semibold text-slate-800 shadow-sm backdrop-blur-md transition-all duration-300 hover:scale-[1.02] hover:border-indigo-300 hover:bg-indigo-50/50 hover:shadow-md"
+                  className="group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl border border-indigo-200/80 bg-white/90 px-7 py-3.5 text-base font-semibold text-slate-800 shadow-sm backdrop-blur-md transition-[transform,box-shadow,border-color,background-color] duration-200 hover:scale-[1.02] hover:border-indigo-300 hover:bg-indigo-50/50 hover:shadow-md active:scale-[0.98]"
                 >
                   <LogIn className="h-4 w-4 text-amber-500 transition-transform duration-200 group-hover:translate-x-0.5" />
                   <span>{heroData.secondaryCta.label}</span>
@@ -159,7 +166,7 @@ export default function Hero({ courses = initialCourses }) {
             <div className="pointer-events-none absolute -inset-4 rounded-[2.5rem] bg-gradient-to-tr from-indigo-400/20 via-purple-400/15 to-amber-300/20 blur-2xl" />
             <div className="relative mx-auto max-w-lg lg:max-w-none lg:px-5 lg:py-9">
               <div className="relative">
-                <div className="relative rounded-3xl border border-indigo-200/75 bg-white/90 p-6 pt-8 pr-6 pb-8 shadow-[0_24px_65px_rgba(79,70,229,0.12)] backdrop-blur-md sm:p-7 sm:pt-9 sm:pr-6 sm:pb-9">
+                <div className="relative rounded-3xl border border-indigo-200/75 bg-white/90 p-5 pt-6 pb-6 shadow-[0_24px_65px_rgba(79,70,229,0.12)] backdrop-blur-md sm:p-7 sm:pt-9 sm:pr-6 sm:pb-9">
                   <div className="flex items-center justify-between gap-4 border-b border-slate-100 pb-4">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
@@ -332,7 +339,7 @@ export default function Hero({ courses = initialCourses }) {
                 type="button"
                 onClick={() => setPreviewOpen(false)}
                 aria-label="Close preview modal"
-                className="rounded-xl border border-slate-200 bg-slate-50 p-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900"
               >
                 <X className="h-5 w-5" />
               </button>

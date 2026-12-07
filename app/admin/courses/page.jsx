@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
   BookOpen,
@@ -16,24 +17,32 @@ import {
   User,
   Video,
 } from "lucide-react";
-import CourseFormModal from "@/components/admin/CourseFormModal";
 import { cloneData, flattenAllPackages } from "@/lib/cmsHelpers";
 import { useCmsStore } from "@/lib/useCmsStore";
+
+const CourseFormModal = dynamic(
+  () => import("@/components/admin/CourseFormModal"),
+  { ssr: false }
+);
 
 export default function AdminCoursesPage() {
   const { data, loading, saving, error, saveCmsData, seedStarterData } =
     useCmsStore();
   const [search, setSearch] = useState("");
+  const deferredSearch = useDeferredValue(search);
   const [statusFilter, setStatusFilter] = useState("all");
   const [packageFilter, setPackageFilter] = useState("all");
   const [modalOpen, setModalOpen] = useState(false);
   const [editingCourse, setEditingCourse] = useState(null);
   const [toast, setToast] = useState("");
 
-  const allPackages = flattenAllPackages(data.packageCategories);
-  const pkgNameById = Object.fromEntries(
-    allPackages.map((p) => [p.id, p.name])
-  );
+  const { allPackages, pkgNameById } = useMemo(() => {
+    const flat = flattenAllPackages(data.packageCategories);
+    return {
+      allPackages: flat,
+      pkgNameById: Object.fromEntries(flat.map((p) => [p.id, p.name])),
+    };
+  }, [data.packageCategories]);
 
   const showToast = (msg) => {
     setToast(msg);
@@ -76,23 +85,26 @@ export default function AdminCoursesPage() {
     if (res.ok) showToast(`Deleted "${course.title}".`);
   };
 
-  const filteredCourses = data.courses.filter((course) => {
-    const matchesSearch =
-      !search.trim() ||
-      course.title.toLowerCase().includes(search.toLowerCase()) ||
-      course.instructor.toLowerCase().includes(search.toLowerCase());
+  const filteredCourses = useMemo(() => {
+    const needle = deferredSearch.trim().toLowerCase();
+    return data.courses.filter((course) => {
+      const matchesSearch =
+        !needle ||
+        course.title.toLowerCase().includes(needle) ||
+        course.instructor.toLowerCase().includes(needle);
 
-    const matchesStatus =
-      statusFilter === "all" ||
-      (statusFilter === "published" && course.published) ||
-      (statusFilter === "draft" && !course.published);
+      const matchesStatus =
+        statusFilter === "all" ||
+        (statusFilter === "published" && course.published) ||
+        (statusFilter === "draft" && !course.published);
 
-    const matchesPkg =
-      packageFilter === "all" ||
-      (course.assignedPackages || []).includes(packageFilter);
+      const matchesPkg =
+        packageFilter === "all" ||
+        (course.assignedPackages || []).includes(packageFilter);
 
-    return matchesSearch && matchesStatus && matchesPkg;
-  });
+      return matchesSearch && matchesStatus && matchesPkg;
+    });
+  }, [data.courses, deferredSearch, statusFilter, packageFilter]);
 
   return (
     <div className="space-y-6">
@@ -215,12 +227,16 @@ export default function AdminCoursesPage() {
                 key={course.id}
                 className="flex flex-col overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-xs transition-all hover:border-indigo-300 hover:shadow-md"
               >
-                <div className="relative h-40 w-full overflow-hidden border-b border-slate-200/80 bg-gradient-to-br from-indigo-50 via-purple-50 to-slate-100">
+                <div className="relative aspect-video w-full overflow-hidden border-b border-slate-200/80 bg-gradient-to-br from-indigo-50 via-purple-50 to-slate-100">
                   {course.thumbnail ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={course.thumbnail}
                       alt={course.title}
+                      width={640}
+                      height={360}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover"
                     />
                   ) : (
@@ -295,7 +311,7 @@ export default function AdminCoursesPage() {
                   <div className="mt-6 flex items-center gap-2.5 border-t border-slate-200/80 pt-4">
                     <Link
                       href={`/admin/courses/${course.id}`}
-                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:brightness-110"
+                      className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:brightness-110"
                     >
                       <FolderKanban className="h-4 w-4" />
                       <span>Manage Modules &amp; Videos</span>
@@ -307,7 +323,7 @@ export default function AdminCoursesPage() {
                         setModalOpen(true);
                       }}
                       title="Edit Course Metadata"
-                      className="rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                     >
                       <Edit3 className="h-4 w-4" />
                     </button>
@@ -315,7 +331,7 @@ export default function AdminCoursesPage() {
                       type="button"
                       onClick={() => handleDeleteCourse(course)}
                       title="Delete Course"
-                      className="rounded-xl border border-rose-200 bg-rose-50 p-2.5 text-rose-600 hover:bg-rose-100"
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-100"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
