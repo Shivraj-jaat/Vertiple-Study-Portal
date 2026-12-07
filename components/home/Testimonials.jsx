@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { mentorsData, studentTestimonials } from "@/data/siteData";
 import RevealOnScroll from "@/components/shared/RevealOnScroll";
+import { useMobileSlider } from "@/lib/useMobileSlider";
 
 const VideoPlayer = dynamic(() => import("@/components/shared/VideoPlayer"), {
   ssr: false,
@@ -41,11 +42,33 @@ export default function Testimonials({
   const maxIndex = Math.max(0, mentorList.length - visibleMentorsCount);
   const clampedIndex = Math.min(mentorIndex, maxIndex);
 
+  const {
+    trackRef: mentorTrackRef,
+    activeIndex: mobileMentorIdx,
+    handleScroll: handleMentorScroll,
+    scrollToIndex: scrollToMentor,
+  } = useMobileSlider(mentorList.length);
+
+  const {
+    trackRef: storyTrackRef,
+    activeIndex: mobileStoryIdx,
+    handleScroll: handleStoryScroll,
+    scrollToIndex: scrollToStory,
+  } = useMobileSlider(testimonialList.length);
+
   const handlePrevMentor = () => {
+    if (typeof window !== "undefined" && window.innerWidth < 768) {
+      scrollToMentor(mobileMentorIdx - 1);
+      return;
+    }
     setMentorIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
   };
 
   const handleNextMentor = () => {
+    if (typeof window !== "undefined" && window.innerWidth < 768) {
+      scrollToMentor(mobileMentorIdx + 1);
+      return;
+    }
     setMentorIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
   };
 
@@ -60,11 +83,6 @@ export default function Testimonials({
     }
     return () => document.removeEventListener("keydown", handleEsc);
   }, [activeVideo]);
-
-  const displayedMentors = mentorList.slice(
-    clampedIndex,
-    clampedIndex + visibleMentorsCount
-  );
 
   return (
     <section
@@ -108,14 +126,24 @@ export default function Testimonials({
           </div>
         </div>
 
-        {/* Mentor Cards Carousel Grid */}
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {displayedMentors.map((mentor, idx) => (
-            <RevealOnScroll
-              key={mentor.id}
-              delayMs={idx * 90}
-              className="h-full"
-            >
+        {/* Mentor Cards Carousel (Mobile Horizontal Slider / Desktop Grid) */}
+        <div
+          ref={mentorTrackRef}
+          onScroll={handleMentorScroll}
+          className="mobile-snap-track no-scrollbar -mx-4 -my-3 mt-8 flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto scroll-px-4 px-4 py-3 sm:-mx-6 sm:scroll-px-6 sm:px-6 md:mx-0 md:my-0 md:mt-10 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:py-0"
+        >
+          {mentorList.map((mentor, idx) => {
+            const isDesktopVisible =
+              idx >= clampedIndex && idx < clampedIndex + visibleMentorsCount;
+            return (
+              <RevealOnScroll
+                key={mentor.id}
+                delayMs={(idx % visibleMentorsCount) * 90}
+                disableOnMobile
+                className={`h-auto w-[84vw] max-w-[335px] shrink-0 snap-start md:h-full md:w-auto md:max-w-none md:shrink ${
+                  isDesktopVisible ? "" : "md:hidden"
+                }`}
+              >
               <div className="flex h-full flex-col rounded-3xl border border-slate-200/90 bg-white p-6 shadow-[0_6px_24px_rgba(15,23,42,0.04)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-indigo-300 hover:shadow-[0_20px_45px_rgba(99,102,241,0.14)]">
               <div className="flex items-center gap-4">
                 {mentor.avatarUrl ? (
@@ -164,12 +192,36 @@ export default function Testimonials({
                 </span>
               </div>
               </div>
-            </RevealOnScroll>
-          ))}
+              </RevealOnScroll>
+            );
+          })}
         </div>
 
-        {/* Carousel Indicator Dots */}
-        <div className="mt-5 flex justify-center gap-1">
+        {/* Mobile Mentor Indicator Dots */}
+        {mentorList.length > 1 && (
+          <div className="mt-4 flex justify-center gap-1 md:hidden">
+            {mentorList.map((mentor, idx) => (
+              <button
+                key={mentor.id}
+                type="button"
+                onClick={() => scrollToMentor(idx)}
+                aria-label={`Show mentor ${mentor.name}`}
+                className="flex min-h-[44px] min-w-[24px] items-center justify-center p-1"
+              >
+                <span
+                  className={`block h-2 rounded-full transition-[width,background-color] duration-200 ${
+                    mobileMentorIdx === idx
+                      ? "w-7 bg-indigo-600"
+                      : "w-2 bg-slate-300"
+                  }`}
+                />
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* Desktop Carousel Indicator Dots */}
+        <div className="mt-5 hidden justify-center gap-1 md:flex">
           {Array.from({ length: maxIndex + 1 }).map((_, idx) => (
             <button
               key={idx}
@@ -204,12 +256,17 @@ export default function Testimonials({
             </h3>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div
+            ref={storyTrackRef}
+            onScroll={handleStoryScroll}
+            className="mobile-snap-track no-scrollbar -mx-4 -my-3 mt-8 flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto scroll-px-4 px-4 py-3 sm:-mx-6 sm:scroll-px-6 sm:px-6 md:mx-0 md:my-0 md:mt-10 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:py-0"
+          >
             {testimonialList.map((item, idx) => (
               <RevealOnScroll
                 key={item.id}
                 delayMs={idx * 90}
-                className="h-full"
+                disableOnMobile
+                className="h-auto w-[84vw] max-w-[335px] shrink-0 snap-start md:h-full md:w-auto md:max-w-none md:shrink"
               >
                 <div className="flex h-full flex-col rounded-3xl border border-slate-200/90 bg-white p-6 shadow-[0_6px_24px_rgba(15,23,42,0.04)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-purple-300 hover:shadow-[0_20px_45px_rgba(124,58,237,0.14)]">
                 {/* Video Thumbnail Trigger */}
@@ -233,11 +290,11 @@ export default function Testimonials({
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-900/65 via-slate-900/20 to-slate-900/35" />
                     </>
                   )}
-                  <div className="relative z-10 flex w-full items-center justify-between">
-                    <span className="rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-indigo-700 shadow-2xs ring-1 ring-indigo-200">
+                  <div className="relative z-10 flex w-full items-center justify-between gap-2">
+                    <span className="max-w-[70%] truncate rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-indigo-700 shadow-2xs ring-1 ring-indigo-200">
                       {item.packageTaken}
                     </span>
-                    <span className="rounded-md bg-slate-900/80 px-2 py-0.5 font-mono text-[11px] font-semibold text-white">
+                    <span className="shrink-0 rounded-md bg-slate-900/80 px-2 py-0.5 font-mono text-[11px] font-semibold text-white">
                       {item.videoDuration || "02:00"}
                     </span>
                   </div>
@@ -315,6 +372,29 @@ export default function Testimonials({
               </RevealOnScroll>
             ))}
           </div>
+
+          {/* Mobile Story Indicator Dots */}
+          {testimonialList.length > 1 && (
+            <div className="mt-4 flex justify-center gap-1 md:hidden">
+              {testimonialList.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => scrollToStory(idx)}
+                  aria-label={`Show story from ${item.name}`}
+                  className="flex min-h-[44px] min-w-[24px] items-center justify-center p-1"
+                >
+                  <span
+                    className={`block h-2 rounded-full transition-[width,background-color] duration-200 ${
+                      mobileStoryIdx === idx
+                        ? "w-7 bg-indigo-600"
+                        : "w-2 bg-slate-300"
+                    }`}
+                  />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
