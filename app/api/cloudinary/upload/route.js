@@ -12,6 +12,7 @@ import {
   verifyAdminRequest,
 } from "@/lib/firebaseAdmin";
 import { hasAdminPermission } from "@/lib/rbac";
+import { noStoreJson } from "@/lib/cacheControl";
 
 const ALLOWED_VIDEO_EXTENSIONS = new Set([".mp4", ".mov", ".webm", ".m4v"]);
 
@@ -41,7 +42,7 @@ async function authorizeCourseAdmin(request) {
 
 export async function GET() {
   await connection();
-  return Response.json({
+  return noStoreJson({
     ...getCloudinaryPublicStatus(),
     firebaseAdminConfigured: isFirebaseAdminConfigured,
     firebaseAdminError: firebaseAdminError || "",
@@ -51,7 +52,7 @@ export async function GET() {
 export async function POST(request) {
   const authCheck = await authorizeCourseAdmin(request);
   if (!authCheck.ok) {
-    return Response.json(
+    return noStoreJson(
       { ok: false, error: authCheck.error },
       { status: authCheck.status }
     );
@@ -63,7 +64,7 @@ export async function POST(request) {
 
     if (!status.configured) {
       if (status.isVercel) {
-        return Response.json(
+        return noStoreJson(
           {
             ok: false,
             mode: "cloudinary-required",
@@ -74,7 +75,7 @@ export async function POST(request) {
         );
       }
 
-      return Response.json({
+      return noStoreJson({
         ok: true,
         mode: "local",
         message:
@@ -88,7 +89,7 @@ export async function POST(request) {
       const file = formData.get("file");
 
       if (!isSupportedVideoFile(file)) {
-        return Response.json(
+        return noStoreJson(
           {
             ok: false,
             error:
@@ -105,7 +106,7 @@ export async function POST(request) {
 
       const uploaded = await uploadVideoStreamToCloudinary(nodeStream);
 
-      return Response.json({
+      return noStoreJson({
         ok: true,
         mode: "cloudinary",
         videoUrl: uploaded.secure_url,
@@ -121,13 +122,13 @@ export async function POST(request) {
     // Generate a short-lived signature for direct browser -> Cloudinary FormData upload
     // (bypasses Vercel serverless body size limits for multi-hundred MB / GB videos)
     const signedPayload = createCloudinaryVideoSignature();
-    return Response.json({
+    return noStoreJson({
       ok: true,
       mode: "cloudinary-signed",
       ...signedPayload,
     });
   } catch (error) {
-    return Response.json(
+    return noStoreJson(
       { ok: false, error: error?.message || "Cloudinary video upload failed." },
       { status: 500 }
     );
@@ -137,7 +138,7 @@ export async function POST(request) {
 export async function DELETE(request) {
   const authCheck = await authorizeCourseAdmin(request);
   if (!authCheck.ok) {
-    return Response.json(
+    return noStoreJson(
       { ok: false, error: authCheck.error },
       { status: authCheck.status }
     );
@@ -152,16 +153,16 @@ export async function DELETE(request) {
         : [];
 
     if (publicIds.length === 0) {
-      return Response.json(
+      return noStoreJson(
         { ok: false, error: "publicId or publicIds is required." },
         { status: 400 }
       );
     }
 
     const results = await deleteCloudinaryVideos(publicIds);
-    return Response.json({ ok: true, results });
+    return noStoreJson({ ok: true, results });
   } catch (error) {
-    return Response.json(
+    return noStoreJson(
       { ok: false, error: error?.message || "Failed to delete video from Cloudinary." },
       { status: 500 }
     );

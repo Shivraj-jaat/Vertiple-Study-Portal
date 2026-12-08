@@ -1,6 +1,7 @@
 import Razorpay from "razorpay";
 import { adminAuth } from "@/lib/firebaseAdmin";
 import { getAuthoritativePackage } from "@/lib/serverPackages";
+import { noStoreJson } from "@/lib/cacheControl";
 
 export async function POST(request) {
   try {
@@ -8,7 +9,7 @@ export async function POST(request) {
     const keySecret = (process.env.RAZORPAY_KEY_SECRET || "").trim();
 
     if (!keyId || !keySecret) {
-      return Response.json(
+      return noStoreJson(
         {
           error:
             "Razorpay keys are not configured yet. Add NEXT_PUBLIC_RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET to .env.local and restart the dev server.",
@@ -20,7 +21,7 @@ export async function POST(request) {
     const body = await request.json();
     const packageId = String(body.packageId || "").trim();
     if (!packageId) {
-      return Response.json(
+      return noStoreJson(
         { error: "packageId is required." },
         { status: 400 }
       );
@@ -35,7 +36,7 @@ export async function POST(request) {
 
     if (adminAuth) {
       if (!bearerToken) {
-        return Response.json(
+        return noStoreJson(
           { error: "Authentication required. Please log in again." },
           { status: 401 }
         );
@@ -43,7 +44,7 @@ export async function POST(request) {
       const decoded = await adminAuth.verifyIdToken(bearerToken);
       verifiedUid = decoded.uid;
     } else if (!verifiedUid) {
-      return Response.json(
+      return noStoreJson(
         { error: "User authentication is required." },
         { status: 401 }
       );
@@ -52,7 +53,7 @@ export async function POST(request) {
     // Authoritative server-side price lookup (never trust client amount)
     const pkg = await getAuthoritativePackage(packageId);
     if (!pkg || pkg.amountPaise <= 0) {
-      return Response.json(
+      return noStoreJson(
         { error: "Selected package not found or invalid price." },
         { status: 404 }
       );
@@ -75,7 +76,7 @@ export async function POST(request) {
       },
     });
 
-    return Response.json({
+    return noStoreJson({
       orderId: order.id,
       amount: order.amount,
       currency: order.currency,
@@ -87,7 +88,7 @@ export async function POST(request) {
       gstAmount: pkg.gstAmount,
     });
   } catch (error) {
-    return Response.json(
+    return noStoreJson(
       { error: error?.message || "Could not create Razorpay order." },
       { status: 500 }
     );

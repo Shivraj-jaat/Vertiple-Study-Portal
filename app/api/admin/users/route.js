@@ -1,5 +1,6 @@
 import { adminDb, FieldValue, verifySuperAdminRequest } from "@/lib/firebaseAdmin";
 import { ADMIN_PERMISSIONS, ALL_ADMIN_PERMISSION_KEYS } from "@/lib/rbac";
+import { noStoreJson } from "@/lib/cacheControl";
 
 function serializeTimestamp(val) {
   if (!val) return null;
@@ -18,7 +19,7 @@ function sanitizePermissions(input) {
 export async function GET(request) {
   const authCheck = await verifySuperAdminRequest(request);
   if (!authCheck.ok) {
-    return Response.json(
+    return noStoreJson(
       { ok: false, error: authCheck.error },
       { status: authCheck.status }
     );
@@ -70,13 +71,13 @@ export async function GET(request) {
         return (b.createdAt || "").localeCompare(a.createdAt || "");
       });
 
-    return Response.json({
+    return noStoreJson({
       ok: true,
       admins,
       permissionsCatalog: ADMIN_PERMISSIONS,
     });
   } catch (err) {
-    return Response.json(
+    return noStoreJson(
       { ok: false, error: err?.message || "Failed to load admin list." },
       { status: 500 }
     );
@@ -86,7 +87,7 @@ export async function GET(request) {
 export async function PATCH(request) {
   const authCheck = await verifySuperAdminRequest(request);
   if (!authCheck.ok) {
-    return Response.json(
+    return noStoreJson(
       { ok: false, error: authCheck.error },
       { status: authCheck.status }
     );
@@ -98,14 +99,14 @@ export async function PATCH(request) {
     const action = String(body.action || "").trim();
 
     if (!targetUid) {
-      return Response.json(
+      return noStoreJson(
         { ok: false, error: "targetUid is required." },
         { status: 400 }
       );
     }
 
     if (targetUid === authCheck.uid) {
-      return Response.json(
+      return noStoreJson(
         {
           ok: false,
           error: "You cannot modify or revoke your own Super Admin access.",
@@ -117,7 +118,7 @@ export async function PATCH(request) {
     const targetRef = adminDb.collection("users").doc(targetUid);
     const targetSnap = await targetRef.get();
     if (!targetSnap.exists) {
-      return Response.json(
+      return noStoreJson(
         { ok: false, error: "Target user account not found." },
         { status: 404 }
       );
@@ -125,14 +126,14 @@ export async function PATCH(request) {
 
     const targetData = targetSnap.data();
     if (targetData.role === "super_admin") {
-      return Response.json(
+      return noStoreJson(
         { ok: false, error: "Cannot modify another Super Admin account." },
         { status: 403 }
       );
     }
 
     if (targetData.role !== "admin") {
-      return Response.json(
+      return noStoreJson(
         {
           ok: false,
           error: "Only accounts registered as Admin can be approved or managed here.",
@@ -181,7 +182,7 @@ export async function PATCH(request) {
         updatedAt: FieldValue.serverTimestamp(),
       });
     } else {
-      return Response.json(
+      return noStoreJson(
         { ok: false, error: "Unsupported action." },
         { status: 400 }
       );
@@ -189,7 +190,7 @@ export async function PATCH(request) {
 
     const updatedSnap = await targetRef.get();
     const updatedData = updatedSnap.data();
-    return Response.json({
+    return noStoreJson({
       ok: true,
       admin: {
         uid: updatedSnap.id,
@@ -202,7 +203,7 @@ export async function PATCH(request) {
       },
     });
   } catch (err) {
-    return Response.json(
+    return noStoreJson(
       { ok: false, error: err?.message || "Failed to update admin status." },
       { status: 500 }
     );

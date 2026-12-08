@@ -1,18 +1,33 @@
 import { NextResponse } from "next/server";
 import {
+  NO_STORE_CACHE_CONTROL,
+  resolveDefaultApiCacheControl,
+} from "@/lib/cacheControl";
+import {
   evaluateApiRateLimit,
   RATE_LIMIT_ERROR_MESSAGE,
 } from "@/lib/rateLimit";
 
 /**
- * Next.js 16 Proxy boundary protecting `/api/*` endpoints with tiered, proxy-aware IP rate limiting.
+ * Next.js 16 Proxy boundary protecting `/api/*` endpoints with tiered, proxy-aware IP rate limiting
+ * and default Cache-Control enforcement.
  * Static assets (`/_next/static`, `/_next/image`, CSS, JS, fonts, public images) and page routes
  * are excluded via `config.matcher` so normal browsing never triggers API limits.
  */
 export function proxy(request) {
+  const pathname = request.nextUrl?.pathname || new URL(request.url).pathname;
+  const defaultCacheControl = resolveDefaultApiCacheControl(
+    pathname,
+    request.method
+  );
   const evaluation = evaluateApiRateLimit(request);
+
   if (!evaluation) {
-    return NextResponse.next();
+    const response = NextResponse.next();
+    if (defaultCacheControl) {
+      response.headers.set("Cache-Control", defaultCacheControl);
+    }
+    return response;
   }
 
   const { result, headers } = evaluation;
@@ -30,7 +45,7 @@ export function proxy(request) {
         status: 429,
         headers: {
           ...headers,
-          "Cache-Control": "no-store, max-age=0",
+          "Cache-Control": NO_STORE_CACHE_CONTROL,
         },
       }
     );
@@ -39,6 +54,9 @@ export function proxy(request) {
   const response = NextResponse.next();
   for (const [key, value] of Object.entries(headers)) {
     response.headers.set(key, value);
+  }
+  if (defaultCacheControl) {
+    response.headers.set("Cache-Control", defaultCacheControl);
   }
   return response;
 }

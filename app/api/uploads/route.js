@@ -6,6 +6,7 @@ import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import Busboy from "busboy";
 import { verifyAdminRequest } from "@/lib/firebaseAdmin";
+import { noStoreJson } from "@/lib/cacheControl";
 
 const ALLOWED_KINDS = new Set(["videos", "images"]);
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024 * 1024; // 10 GB
@@ -219,7 +220,7 @@ async function parseRawBinaryStream(request, initialKind) {
 export async function POST(request) {
   const authCheck = await verifyAdminRequest(request);
   if (!authCheck.ok) {
-    return Response.json(
+    return noStoreJson(
       { ok: false, error: authCheck.error },
       { status: authCheck.status }
     );
@@ -234,7 +235,7 @@ export async function POST(request) {
     ).toLowerCase();
 
     if (process.env.VERCEL === "1") {
-      return Response.json(
+      return noStoreJson(
         {
           ok: false,
           ephemeral: true,
@@ -250,7 +251,7 @@ export async function POST(request) {
       ? await parseMultipartWithBusboy(request, queryKind)
       : await parseRawBinaryStream(request, queryKind);
 
-    return Response.json({
+    return noStoreJson({
       ok: true,
       url: `/api/uploads/${meta.kind}/${meta.filename}`,
       kind: meta.kind,
@@ -259,7 +260,7 @@ export async function POST(request) {
       contentType: meta.contentType,
     });
   } catch (err) {
-    return Response.json(
+    return noStoreJson(
       { ok: false, error: err?.message || "Failed to store uploaded file." },
       { status: 500 }
     );

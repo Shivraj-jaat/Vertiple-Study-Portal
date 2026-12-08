@@ -6,6 +6,7 @@ import {
   isFirebaseAdminConfigured,
 } from "@/lib/firebaseAdmin";
 import { getAuthoritativePackage } from "@/lib/serverPackages";
+import { noStoreJson } from "@/lib/cacheControl";
 
 function verifyRazorpaySignature({ orderId, paymentId, signature, secret }) {
   if (!orderId || !paymentId || !signature || !secret) return false;
@@ -24,14 +25,14 @@ export async function POST(request) {
   try {
     const keySecret = (process.env.RAZORPAY_KEY_SECRET || "").trim();
     if (!keySecret) {
-      return Response.json(
+      return noStoreJson(
         { error: "RAZORPAY_KEY_SECRET is not configured in .env.local." },
         { status: 503 }
       );
     }
 
     if (!isFirebaseAdminConfigured || !adminDb || !adminAuth) {
-      return Response.json(
+      return noStoreJson(
         {
           error:
             "Firebase Admin SDK credentials are missing in .env.local (FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, FIREBASE_PRIVATE_KEY).",
@@ -54,7 +55,7 @@ export async function POST(request) {
       : "";
 
     if (!bearerToken) {
-      return Response.json(
+      return noStoreJson(
         { error: "Authentication token missing." },
         { status: 401 }
       );
@@ -71,7 +72,7 @@ export async function POST(request) {
     });
 
     if (!isSignatureValid) {
-      return Response.json(
+      return noStoreJson(
         { error: "Payment signature verification failed." },
         { status: 400 }
       );
@@ -79,7 +80,7 @@ export async function POST(request) {
 
     const pkg = await getAuthoritativePackage(packageId);
     if (!pkg) {
-      return Response.json(
+      return noStoreJson(
         { error: "Purchased package not found." },
         { status: 404 }
       );
@@ -133,14 +134,14 @@ export async function POST(request) {
       );
     });
 
-    return Response.json({
+    return noStoreJson({
       ok: true,
       orderId: razorpay_order_id,
       packageId: pkg.id,
       packageTitle: pkg.name,
     });
   } catch (error) {
-    return Response.json(
+    return noStoreJson(
       { error: error?.message || "Payment verification failed." },
       { status: 500 }
     );

@@ -2,6 +2,10 @@ import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";
 import path from "node:path";
 import { Readable } from "node:stream";
+import {
+  IMMUTABLE_ASSET_CACHE_CONTROL,
+  NO_STORE_CACHE_CONTROL,
+} from "@/lib/cacheControl";
 
 const ALLOWED_KINDS = new Set(["videos", "images"]);
 
@@ -31,7 +35,10 @@ export async function GET(request, { params }) {
     safeFilename !== rawFilename ||
     !/^[a-zA-Z0-9._-]+$/.test(safeFilename)
   ) {
-    return new Response("Not Found", { status: 404 });
+    return new Response("Not Found", {
+      status: 404,
+      headers: { "Cache-Control": NO_STORE_CACHE_CONTROL },
+    });
   }
 
   const filePath = path.join(process.cwd(), "uploads", kind, safeFilename);
@@ -39,10 +46,16 @@ export async function GET(request, { params }) {
   try {
     fileStat = await stat(filePath);
     if (!fileStat.isFile()) {
-      return new Response("Not Found", { status: 404 });
+      return new Response("Not Found", {
+        status: 404,
+        headers: { "Cache-Control": NO_STORE_CACHE_CONTROL },
+      });
     }
   } catch {
-    return new Response("Not Found", { status: 404 });
+    return new Response("Not Found", {
+      status: 404,
+      headers: { "Cache-Control": NO_STORE_CACHE_CONTROL },
+    });
   }
 
   const ext = path.extname(safeFilename).toLowerCase();
@@ -84,7 +97,7 @@ export async function GET(request, { params }) {
         "Content-Length": String(chunkSize),
         "Content-Range": `bytes ${start}-${end}/${totalSize}`,
         "Accept-Ranges": "bytes",
-        "Cache-Control": "public, max-age=31536000, immutable",
+        "Cache-Control": IMMUTABLE_ASSET_CACHE_CONTROL,
       },
     });
   }
@@ -98,7 +111,7 @@ export async function GET(request, { params }) {
       "Content-Type": contentType,
       "Content-Length": String(totalSize),
       "Accept-Ranges": "bytes",
-      "Cache-Control": "public, max-age=31536000, immutable",
+      "Cache-Control": IMMUTABLE_ASSET_CACHE_CONTROL,
     },
   });
 }

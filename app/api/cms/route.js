@@ -22,6 +22,10 @@ import {
 } from "@/lib/firebaseAdmin";
 import { deleteCloudinaryVideos } from "@/lib/cloudinary";
 import { hasAdminPermission } from "@/lib/rbac";
+import {
+  noStoreJson,
+  PUBLIC_EDGE_CACHE_CONTROL,
+} from "@/lib/cacheControl";
 
 function extractCourseCloudinaryPublicIds(courses) {
   const ids = new Set();
@@ -157,10 +161,10 @@ export async function GET() {
     try {
       const snapshot = await readFirestoreSnapshotViaAdmin();
       return Response.json(snapshot, {
-        headers: { "Cache-Control": "no-store, max-age=0" },
+        headers: { "Cache-Control": PUBLIC_EDGE_CACHE_CONTROL },
       });
     } catch (error) {
-      return Response.json(
+      return noStoreJson(
         { ok: false, error: error?.message || "Failed to load Firestore data." },
         { status: 500 }
       );
@@ -169,7 +173,7 @@ export async function GET() {
 
   const db = await readCmsDb();
   return Response.json(sanitizePublicPayload(db), {
-    headers: { "Cache-Control": "no-store, max-age=0" },
+    headers: { "Cache-Control": PUBLIC_EDGE_CACHE_CONTROL },
   });
 }
 
@@ -180,7 +184,7 @@ export async function PUT(request) {
     if (isFirebaseAdminConfigured && adminDb) {
       const authCheck = await verifyAdminRequest(request);
       if (!authCheck.ok) {
-        return Response.json(
+        return noStoreJson(
           { ok: false, error: authCheck.error },
           { status: authCheck.status }
         );
@@ -188,7 +192,7 @@ export async function PUT(request) {
 
       if (Array.isArray(body.packageCategories)) {
         if (!hasAdminPermission(authCheck.profile, "manage_packages")) {
-          return Response.json(
+          return noStoreJson(
             { ok: false, error: "Permission denied: manage_packages required." },
             { status: 403 }
           );
@@ -198,7 +202,7 @@ export async function PUT(request) {
       }
       if (Array.isArray(body.courses)) {
         if (!hasAdminPermission(authCheck.profile, "manage_courses")) {
-          return Response.json(
+          return noStoreJson(
             { ok: false, error: "Permission denied: manage_courses required." },
             { status: 403 }
           );
@@ -218,7 +222,7 @@ export async function PUT(request) {
       }
       if (Array.isArray(body.careerPaths)) {
         if (!hasAdminPermission(authCheck.profile, "manage_career_paths")) {
-          return Response.json(
+          return noStoreJson(
             {
               ok: false,
               error: "Permission denied: manage_career_paths required.",
@@ -233,7 +237,7 @@ export async function PUT(request) {
       }
       if (Array.isArray(body.mentors)) {
         if (!hasAdminPermission(authCheck.profile, "manage_testimonials")) {
-          return Response.json(
+          return noStoreJson(
             {
               ok: false,
               error: "Permission denied: manage_testimonials required.",
@@ -248,7 +252,7 @@ export async function PUT(request) {
       }
       if (Array.isArray(body.testimonials)) {
         if (!hasAdminPermission(authCheck.profile, "manage_testimonials")) {
-          return Response.json(
+          return noStoreJson(
             {
               ok: false,
               error: "Permission denied: manage_testimonials required.",
@@ -263,7 +267,7 @@ export async function PUT(request) {
       }
 
       const freshSnapshot = await readFirestoreSnapshotViaAdmin();
-      return Response.json({ ok: true, data: freshSnapshot });
+      return noStoreJson({ ok: true, data: freshSnapshot });
     }
 
     const current = await readCmsDb();
@@ -299,9 +303,9 @@ export async function PUT(request) {
         await deleteCloudinaryVideos(removedCloudinaryIds).catch(() => {});
       }
     }
-    return Response.json({ ok: true, data: sanitizePublicPayload(nextDb) });
+    return noStoreJson({ ok: true, data: sanitizePublicPayload(nextDb) });
   } catch (error) {
-    return Response.json(
+    return noStoreJson(
       { ok: false, error: error?.message || "Failed to save CMS state." },
       { status: 400 }
     );
@@ -315,7 +319,7 @@ export async function POST(request) {
     if (body.action === "seed" && isFirebaseAdminConfigured && adminDb) {
       const authCheck = await verifyAdminRequest(request);
       if (!authCheck.ok) {
-        return Response.json(
+        return noStoreJson(
           { ok: false, error: authCheck.error },
           { status: authCheck.status }
         );
@@ -343,7 +347,7 @@ export async function POST(request) {
       ]);
 
       const freshSnapshot = await readFirestoreSnapshotViaAdmin();
-      return Response.json({ ok: true, data: freshSnapshot });
+      return noStoreJson({ ok: true, data: freshSnapshot });
     }
 
     const current = await readCmsDb();
@@ -351,19 +355,19 @@ export async function POST(request) {
 
     if (body.action === "verify-passcode") {
       const valid = String(body.passcode || "") === activePasscode;
-      return Response.json({ ok: valid }, { status: valid ? 200 : 401 });
+      return noStoreJson({ ok: valid }, { status: valid ? 200 : 401 });
     }
 
     if (body.action === "update-passcode") {
       if (String(body.currentPasscode || "") !== activePasscode) {
-        return Response.json(
+        return noStoreJson(
           { ok: false, error: "Current passcode is incorrect." },
           { status: 403 }
         );
       }
       const newPasscode = String(body.newPasscode || "").trim();
       if (newPasscode.length < 4) {
-        return Response.json(
+        return noStoreJson(
           { ok: false, error: "New passcode must be at least 4 characters." },
           { status: 400 }
         );
@@ -374,7 +378,7 @@ export async function POST(request) {
         updatedAt: new Date().toISOString(),
       };
       await writeCmsDb(nextDb);
-      return Response.json({ ok: true });
+      return noStoreJson({ ok: true });
     }
 
     if (body.action === "reset") {
@@ -384,15 +388,15 @@ export async function POST(request) {
         updatedAt: new Date().toISOString(),
       };
       await writeCmsDb(resetDb);
-      return Response.json({ ok: true, data: sanitizePublicPayload(resetDb) });
+      return noStoreJson({ ok: true, data: sanitizePublicPayload(resetDb) });
     }
 
-    return Response.json(
+    return noStoreJson(
       { ok: false, error: "Unsupported action." },
       { status: 400 }
     );
   } catch (error) {
-    return Response.json(
+    return noStoreJson(
       { ok: false, error: error?.message || "Invalid request." },
       { status: 400 }
     );

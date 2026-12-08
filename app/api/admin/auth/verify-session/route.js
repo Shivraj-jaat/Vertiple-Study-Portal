@@ -4,11 +4,12 @@ import {
   verifyBearerIdentity,
 } from "@/lib/firebaseAdmin";
 import { ALL_ADMIN_PERMISSION_KEYS } from "@/lib/rbac";
+import { noStoreJson } from "@/lib/cacheControl";
 
 export async function POST(request) {
   const authResult = await verifyBearerIdentity(request);
   if (!authResult.ok) {
-    return Response.json(
+    return noStoreJson(
       { ok: false, error: authResult.error },
       { status: authResult.status }
     );
@@ -56,14 +57,14 @@ export async function POST(request) {
       profile = { ...profile, ...updatePayload };
     }
 
-    return Response.json({
+    return noStoreJson({
       ok: true,
       exists: authResult.exists,
       profile,
       hasSuperAdmin: hasSuperAdmin || profile?.role === "super_admin",
     });
   } catch (err) {
-    return Response.json(
+    return noStoreJson(
       { ok: false, error: err?.message || "Could not verify admin session." },
       { status: 500 }
     );

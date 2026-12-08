@@ -5,11 +5,12 @@ import {
   verifyBearerIdentity,
 } from "@/lib/firebaseAdmin";
 import { ALL_ADMIN_PERMISSION_KEYS } from "@/lib/rbac";
+import { noStoreJson } from "@/lib/cacheControl";
 
 export async function POST(request) {
   const authResult = await verifyBearerIdentity(request);
   if (!authResult.ok) {
-    return Response.json(
+    return noStoreJson(
       { ok: false, error: authResult.error },
       { status: authResult.status }
     );
@@ -22,7 +23,7 @@ export async function POST(request) {
 
     if (exists && profile) {
       if (profile.role === "user" || profile.role === "student") {
-        return Response.json(
+        return noStoreJson(
           {
             ok: false,
             error:
@@ -32,7 +33,7 @@ export async function POST(request) {
         );
       }
 
-      return Response.json({ ok: true, profile });
+      return noStoreJson({ ok: true, profile });
     }
 
     const isSuper = isConfiguredSuperAdminEmail(email);
@@ -63,12 +64,12 @@ export async function POST(request) {
     await adminDb.collection("users").doc(uid).set(newAdminDoc);
 
     const savedSnap = await adminDb.collection("users").doc(uid).get();
-    return Response.json({
+    return noStoreJson({
       ok: true,
       profile: savedSnap.data(),
     });
   } catch (err) {
-    return Response.json(
+    return noStoreJson(
       { ok: false, error: err?.message || "Failed to register admin account." },
       { status: 500 }
     );
