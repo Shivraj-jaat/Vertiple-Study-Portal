@@ -20,6 +20,7 @@ import {
   isCourseUnlocked,
 } from "@/lib/lmsHelpers";
 import { useCmsStore } from "@/lib/useCmsStore";
+import { useMobileSlider } from "@/lib/useMobileSlider";
 
 export default function DashboardOverviewPage() {
   const { userProfile } = useAuth();
@@ -65,6 +66,13 @@ export default function DashboardOverviewPage() {
   const lastWatchedCourse = lastWatched
     ? publishedCourses.find((c) => c.id === lastWatched.courseId)
     : null;
+
+  const {
+    trackRef: libraryTrackRef,
+    activeIndex: mobileLibraryIdx,
+    handleScroll: handleLibraryScroll,
+    scrollToIndex: scrollToLibraryCourse,
+  } = useMobileSlider(publishedCourses.length);
 
   const kpis = [
     {
@@ -226,7 +234,11 @@ export default function DashboardOverviewPage() {
           </Link>
         </div>
 
-        <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div
+          ref={libraryTrackRef}
+          onScroll={handleLibraryScroll}
+          className="mobile-snap-track no-scrollbar -mx-4 -my-3 mt-3 flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto scroll-px-4 px-4 py-3 sm:-mx-8 sm:scroll-px-8 sm:px-8 md:mx-0 md:my-0 md:mt-4 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:py-0"
+        >
           {publishedCourses.map((course) => {
             const unlocked = isCourseUnlocked(course, userProfile);
             const progress = getCourseProgress(
@@ -237,7 +249,7 @@ export default function DashboardOverviewPage() {
             return (
               <div
                 key={course.id}
-                className="flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-white p-6 shadow-[0_4px_20px_rgba(15,23,42,0.04)] transition-[border-color,box-shadow] hover:border-indigo-300 hover:shadow-md"
+                className="flex w-[84vw] max-w-[340px] shrink-0 snap-start flex-col justify-between rounded-3xl border border-slate-200/90 bg-white p-6 shadow-[0_4px_20px_rgba(15,23,42,0.04)] transition-[border-color,box-shadow] hover:border-indigo-300 hover:shadow-md md:w-auto md:max-w-none md:shrink"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
@@ -318,6 +330,28 @@ export default function DashboardOverviewPage() {
             );
           })}
         </div>
+
+        {publishedCourses.length > 1 && (
+          <div className="mt-3 flex justify-center gap-1 md:hidden">
+            {publishedCourses.map((course, idx) => (
+              <button
+                key={course.id}
+                type="button"
+                onClick={() => scrollToLibraryCourse(idx)}
+                aria-label={`View ${course.title}`}
+                className="flex min-h-[44px] min-w-[24px] items-center justify-center p-1"
+              >
+                <span
+                  className={`block h-2 rounded-full transition-[width,background-color] duration-200 ${
+                    mobileLibraryIdx === idx
+                      ? "w-7 bg-indigo-600"
+                      : "w-2 bg-slate-300"
+                  }`}
+                />
+              </button>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
