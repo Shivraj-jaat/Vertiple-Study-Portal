@@ -33,6 +33,7 @@ export default function PackagesGrid({
     packageCategories[0]?.id || "digital-income"
   );
   const [previewPkg, setPreviewPkg] = useState(null);
+  const [expandedFeatures, setExpandedFeatures] = useState({});
 
   const activeCategoryId = selectedCategory || internalCategory;
   const setActiveCategory = (id) => {
@@ -134,7 +135,7 @@ export default function PackagesGrid({
         <div
           ref={packagesTrackRef}
           onScroll={handlePackagesScroll}
-          className="mobile-snap-track no-scrollbar -mx-4 mt-1 flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto scroll-px-4 px-4 pb-4 pt-6 sm:-mx-6 sm:scroll-px-6 sm:px-6 md:mx-0 md:mt-12 md:grid md:grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] md:gap-7 md:overflow-visible md:px-0 md:py-0"
+          className="mobile-snap-track no-scrollbar -mx-4 mt-1 flex snap-x snap-mandatory items-stretch gap-3.5 overflow-x-auto scroll-px-4 px-4 pb-3 pt-5 sm:-mx-6 sm:scroll-px-6 sm:px-6 md:mx-0 md:mt-12 md:grid md:grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] md:gap-7 md:overflow-visible md:px-0 md:py-0"
         >
           {activeCategory.packages.map((pkg, idx) => {
             const isEnrolled = (purchasedPackages || []).includes(pkg.id);
@@ -142,75 +143,84 @@ export default function PackagesGrid({
               (c) =>
                 c.published && (c.assignedPackages || []).includes(pkg.id)
             );
+            const featuresList = pkg.features || [];
+            const isExpanded = Boolean(expandedFeatures[pkg.id]);
+            const mobileVisibleCount = 4;
+            const hiddenMobileCount = Math.max(
+              0,
+              featuresList.length - mobileVisibleCount
+            );
             return (
               <RevealOnScroll
                 key={pkg.id}
                 delayMs={idx * 90}
                 disableOnMobile
-                className="h-auto w-[84vw] max-w-[340px] shrink-0 snap-start md:h-full md:w-auto md:max-w-none md:shrink"
+                className="box-border h-auto w-[84vw] max-w-[330px] shrink-0 snap-start md:h-full md:w-auto md:max-w-none md:shrink"
               >
                 <div
-                  className={`relative flex h-full flex-col rounded-3xl p-[1.5px] transition-[transform,box-shadow,background-color] duration-300 hover:-translate-y-1.5 ${
+                  className={`relative box-border flex h-full min-w-0 max-w-full flex-col rounded-3xl p-[1.5px] transition-[transform,box-shadow,background-color] duration-300 hover:-translate-y-1.5 ${
                     pkg.popular
-                      ? "bg-gradient-to-b from-indigo-500 via-purple-500 to-amber-400 shadow-[0_22px_55px_rgba(79,70,229,0.20)] hover:shadow-[0_28px_65px_rgba(124,58,237,0.26)]"
+                      ? "bg-gradient-to-b from-indigo-500 via-purple-500 to-amber-400 shadow-[0_18px_42px_rgba(79,70,229,0.18)] md:shadow-[0_22px_55px_rgba(79,70,229,0.20)] hover:shadow-[0_28px_65px_rgba(124,58,237,0.26)]"
                       : "bg-slate-200/90 shadow-[0_6px_24px_rgba(15,23,42,0.05)] hover:bg-gradient-to-b hover:from-indigo-400 hover:to-purple-500 hover:shadow-[0_20px_48px_rgba(99,102,241,0.16)]"
                   }`}
                 >
                   {pkg.popular && (
                     <div className="absolute -top-3.5 left-1/2 z-10 -translate-x-1/2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 px-4 py-1 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg shadow-amber-500/30">
-                        <Sparkles className="h-3.5 w-3.5" />
+                      <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 px-3.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white shadow-lg shadow-amber-500/30 md:gap-1.5 md:px-4 md:py-1 md:text-xs">
+                        <Sparkles className="h-3 w-3 md:h-3.5 md:w-3.5" />
                         Most Popular
                       </span>
                     </div>
                   )}
 
                   <div
-                    className={`flex h-full flex-col rounded-[22.5px] p-6 sm:p-8 ${
+                    className={`flex h-full min-w-0 flex-col rounded-[22.5px] p-4 sm:p-5 md:p-8 ${
                       pkg.popular
                         ? "bg-gradient-to-b from-indigo-50/75 via-white to-white"
                         : "bg-white"
                     }`}
                   >
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <span className="inline-block rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-700 ring-1 ring-indigo-200/80">
+                  <div className="flex min-w-0 items-start justify-between gap-2.5">
+                    <div className="min-w-0">
+                      <span className="inline-block max-w-full truncate rounded-lg bg-indigo-50 px-2 py-0.5 text-[11px] font-bold text-indigo-700 ring-1 ring-indigo-200/80 md:px-2.5 md:py-1 md:text-xs">
                         {pkg.badge}
                       </span>
-                      <h3 className="mt-3 text-2xl font-extrabold text-slate-900">
+                      <h3 className="mt-2 text-xl font-extrabold leading-tight text-slate-900 md:mt-3 md:text-2xl">
                         {pkg.name}
                       </h3>
                     </div>
-                    <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700 ring-1 ring-emerald-200">
-                      {pkg.discount}
-                    </span>
+                    {pkg.discount && (
+                      <span className="shrink-0 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700 ring-1 ring-emerald-200 md:px-2.5 md:py-1 md:text-xs">
+                        {pkg.discount}
+                      </span>
+                    )}
                   </div>
 
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+                  <p className="mt-1.5 line-clamp-2 text-xs leading-snug text-slate-600 md:mt-2.5 md:line-clamp-none md:text-sm md:leading-relaxed">
                     {pkg.tagline}
                   </p>
 
                   {/* Price Block */}
-                  <div className="mt-6 flex flex-wrap items-baseline gap-3 border-y border-slate-200/80 py-5">
-                    <span className="text-4xl font-extrabold tracking-tight text-slate-900">
+                  <div className="mt-3.5 flex flex-wrap items-baseline gap-2 border-y border-slate-200/80 py-3 md:mt-6 md:gap-3 md:py-5">
+                    <span className="text-3xl font-extrabold tracking-tight text-slate-900 md:text-4xl">
                       {pkg.price}
                     </span>
-                    <span className="text-base font-medium text-slate-400 line-through">
+                    <span className="text-sm font-medium text-slate-400 line-through md:text-base">
                       {pkg.originalPrice}
                     </span>
-                    <span className="ml-auto text-xs font-semibold text-slate-500">
+                    <span className="ml-auto text-[11px] font-semibold text-slate-500 md:text-xs">
                       One-time
                     </span>
                   </div>
 
                   {/* Meta Badges */}
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 ring-1 ring-slate-200">
-                      <BookOpen className="h-3.5 w-3.5 text-indigo-600" />
+                  <div className="mt-3 flex flex-wrap gap-1.5 md:mt-4 md:gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-700 ring-1 ring-slate-200 md:px-3 md:py-1.5 md:text-xs">
+                      <BookOpen className="h-3 w-3 text-indigo-600 md:h-3.5 md:w-3.5" />
                       {pkg.coursesCount}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 ring-1 ring-slate-200">
-                      <Clock className="h-3.5 w-3.5 text-amber-500" />
+                    <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-700 ring-1 ring-slate-200 md:px-3 md:py-1.5 md:text-xs">
+                      <Clock className="h-3 w-3 text-amber-500 md:h-3.5 md:w-3.5" />
                       {pkg.access}
                     </span>
                   </div>
@@ -221,7 +231,7 @@ export default function PackagesGrid({
                       onClick={() =>
                         setPreviewPkg({ pkg, courses: unlockedCourses })
                       }
-                      className="mt-3 inline-flex min-h-[44px] w-fit items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-700"
+                      className="mt-2 inline-flex min-h-[36px] w-fit items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-700 md:mt-3 md:min-h-[44px]"
                     >
                       <Eye className="h-3.5 w-3.5" />
                       <span>
@@ -232,23 +242,46 @@ export default function PackagesGrid({
                   )}
 
                   {/* Feature Bullets */}
-                  <ul className="mt-6 flex-1 space-y-3">
-                    {pkg.features.map((feature) => (
-                      <li
-                        key={feature}
-                        className="flex items-start gap-2.5 text-sm text-slate-700"
-                      >
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
+                  <ul className="mt-3 flex-1 space-y-2 md:mt-6 md:space-y-3">
+                    {featuresList.map((feature, fIdx) => {
+                      const hideOnMobile =
+                        !isExpanded && fIdx >= mobileVisibleCount;
+                      return (
+                        <li
+                          key={feature}
+                          className={`items-start gap-2 text-xs leading-snug text-slate-700 md:gap-2.5 md:text-sm md:leading-normal ${
+                            hideOnMobile ? "hidden md:flex" : "flex"
+                          }`}
+                        >
+                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-indigo-600 md:h-4 md:w-4" />
+                          <span>{feature}</span>
+                        </li>
+                      );
+                    })}
                   </ul>
+
+                  {hiddenMobileCount > 0 && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setExpandedFeatures((prev) => ({
+                          ...prev,
+                          [pkg.id]: !prev[pkg.id],
+                        }))
+                      }
+                      className="mt-1.5 inline-flex w-fit items-center py-1 text-xs font-bold text-indigo-600 hover:text-indigo-700 md:hidden"
+                    >
+                      {isExpanded
+                        ? "Show fewer features"
+                        : `+ ${hiddenMobileCount} more feature${hiddenMobileCount === 1 ? "" : "s"}`}
+                    </button>
+                  )}
 
                   {/* Buy Now / Enrolled CTA */}
                   {isEnrolled ? (
                     <Link
                       href="/dashboard/courses"
-                      className="group mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-5 py-3.5 text-sm font-bold text-emerald-700 transition-all hover:bg-emerald-100"
+                      className="group mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-bold text-emerald-700 transition-colors hover:bg-emerald-100 md:mt-8 md:min-h-[48px] md:px-5 md:py-3.5"
                     >
                       <CheckCircle2 className="h-4 w-4" />
                       <span>Enrolled • Open My Courses</span>
@@ -263,7 +296,7 @@ export default function PackagesGrid({
                           categoryLabel: activeCategory.label,
                         })
                       }
-                      className={`group mt-8 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-bold transition-[transform,box-shadow,filter,background-color,border-color] duration-200 hover:scale-[1.02] active:scale-[0.98] ${
+                      className={`group mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold transition-[transform,box-shadow,filter,background-color,border-color] duration-200 hover:scale-[1.02] active:scale-[0.98] md:mt-8 md:min-h-[48px] md:px-5 md:py-3.5 ${
                         pkg.popular
                           ? "btn-shimmer bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 text-white shadow-lg shadow-indigo-600/30 hover:shadow-xl hover:shadow-purple-600/35 hover:brightness-110"
                           : "border border-slate-200 bg-slate-900 text-white hover:border-indigo-600 hover:bg-gradient-to-r hover:from-indigo-600 hover:to-purple-600 hover:shadow-md hover:shadow-indigo-500/20"

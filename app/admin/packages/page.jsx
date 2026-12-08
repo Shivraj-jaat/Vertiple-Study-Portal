@@ -43,6 +43,7 @@ export default function AdminPackagesPage() {
   const [editingOriginCategoryId, setEditingOriginCategoryId] = useState(null);
   const [form, setForm] = useState(emptyPackageForm);
   const [newFeatureInput, setNewFeatureInput] = useState("");
+  const [expandedAdminPkg, setExpandedAdminPkg] = useState({});
   const [toast, setToast] = useState("");
 
   const showToast = (msg) => {
@@ -187,7 +188,7 @@ export default function AdminPackagesPage() {
       : data.packageCategories.filter((c) => c.id === filterCategory);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 overflow-x-clip">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-2xl font-extrabold text-slate-900">
@@ -285,22 +286,29 @@ export default function AdminPackagesPage() {
                 Package&rdquo; to add one.
               </div>
             ) : (
-              <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-                {category.packages.map((pkg) => (
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+                {category.packages.map((pkg) => {
+                  const isExpanded = Boolean(expandedAdminPkg[pkg.id]);
+                  const featuresList = pkg.features || [];
+                  const visibleFeatures = isExpanded
+                    ? featuresList
+                    : featuresList.slice(0, 3);
+                  const hiddenCount = Math.max(0, featuresList.length - 3);
+                  return (
                   <div
                     key={pkg.id}
-                    className={`flex flex-col rounded-3xl border bg-white p-6 shadow-xs transition-all ${
+                    className={`box-border flex min-w-0 max-w-full flex-col rounded-3xl border bg-white p-4 shadow-xs transition-[border-color,box-shadow] sm:p-5 lg:p-6 ${
                       pkg.popular
                         ? "border-amber-400 shadow-md shadow-amber-500/10"
                         : "border-slate-200/90"
                     }`}
                   >
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <span className="inline-block rounded-lg bg-indigo-50 px-2.5 py-1 text-[11px] font-bold text-indigo-700">
+                    <div className="flex min-w-0 items-start justify-between gap-2.5">
+                      <div className="min-w-0">
+                        <span className="inline-block max-w-full truncate rounded-lg bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">
                           {pkg.badge}
                         </span>
-                        <h3 className="mt-2.5 text-xl font-extrabold text-slate-900">
+                        <h3 className="mt-1.5 text-lg font-extrabold leading-snug text-slate-900 sm:mt-2.5 sm:text-xl">
                           {pkg.name}
                         </h3>
                       </div>
@@ -309,10 +317,10 @@ export default function AdminPackagesPage() {
                         type="button"
                         onClick={() => handleTogglePopular(pkg.id, category.id)}
                         title="Toggle Most Popular"
-                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold transition-colors ${
+                        className={`inline-flex min-h-[36px] shrink-0 items-center gap-1 rounded-full px-3 py-1 text-[11px] font-bold transition-colors ${
                           pkg.popular
                             ? "bg-amber-500 text-white"
-                            : "border border-slate-200 bg-slate-50 text-slate-500 hover:text-slate-900"
+                            : "border border-slate-200 bg-slate-50 text-slate-600 hover:text-slate-900"
                         }`}
                       >
                         <Sparkles className="h-3 w-3" />
@@ -320,43 +328,58 @@ export default function AdminPackagesPage() {
                       </button>
                     </div>
 
-                    <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                    <p className="mt-1.5 line-clamp-2 text-xs leading-snug text-slate-600 sm:mt-2 sm:line-clamp-none sm:leading-relaxed">
                       {pkg.tagline}
                     </p>
 
-                    <div className="mt-4 flex items-baseline gap-2.5 border-y border-slate-200/80 py-3.5">
-                      <span className="text-2xl font-extrabold text-slate-900">
+                    <div className="mt-3 flex flex-wrap items-baseline gap-2 border-y border-slate-200/80 py-2.5 sm:mt-4 sm:gap-2.5 sm:py-3.5">
+                      <span className="text-xl font-extrabold text-slate-900 sm:text-2xl">
                         {pkg.price}
                       </span>
                       <span className="text-xs text-slate-400 line-through">
                         {pkg.originalPrice}
                       </span>
                       {pkg.discount && (
-                        <span className="ml-auto rounded bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700">
+                        <span className="ml-auto shrink-0 rounded bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700">
                           {pkg.discount}
                         </span>
                       )}
                     </div>
 
-                    <ul className="mt-4 flex-1 space-y-1.5 text-xs text-slate-700">
-                      {(pkg.features || []).slice(0, 4).map((feat) => (
+                    <ul className="mt-3 flex-1 space-y-1.5 text-xs text-slate-700 sm:mt-4">
+                      {visibleFeatures.map((feat) => (
                         <li key={feat} className="flex items-start gap-2">
                           <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-indigo-600" />
-                          <span className="line-clamp-1">{feat}</span>
+                          <span className={isExpanded ? "" : "line-clamp-1"}>
+                            {feat}
+                          </span>
                         </li>
                       ))}
-                      {(pkg.features || []).length > 4 && (
-                        <li className="text-[11px] font-medium text-slate-400">
-                          + {pkg.features.length - 4} more features
+                      {hiddenCount > 0 && (
+                        <li>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setExpandedAdminPkg((prev) => ({
+                                ...prev,
+                                [pkg.id]: !prev[pkg.id],
+                              }))
+                            }
+                            className="py-0.5 text-[11px] font-bold text-indigo-600 hover:text-indigo-700"
+                          >
+                            {isExpanded
+                              ? "Show fewer features"
+                              : `+ ${hiddenCount} more feature${hiddenCount === 1 ? "" : "s"}`}
+                          </button>
                         </li>
                       )}
                     </ul>
 
-                    <div className="mt-5 flex items-center gap-2 border-t border-slate-200/80 pt-4">
+                    <div className="mt-4 flex items-center gap-2 border-t border-slate-200/80 pt-3 sm:mt-5 sm:pt-4">
                       <button
                         type="button"
                         onClick={() => openEditModal(pkg, category.id)}
-                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 py-2 text-xs font-bold text-slate-700 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
+                        className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-700 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
                       >
                         <Edit3 className="h-3.5 w-3.5" />
                         <span>Edit Package</span>
@@ -367,13 +390,14 @@ export default function AdminPackagesPage() {
                           handleDeletePackage(pkg.id, pkg.name, category.id)
                         }
                         aria-label={`Delete ${pkg.name}`}
-                        className="inline-flex items-center justify-center rounded-xl border border-rose-200 bg-rose-50 p-2 text-rose-600 hover:bg-rose-100"
+                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-100"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>
