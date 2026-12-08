@@ -14,6 +14,7 @@ import { careerPathsData } from "@/data/siteData";
 import { cloneData } from "@/lib/cmsHelpers";
 import { uploadMediaFile } from "@/lib/uploadMedia";
 import { useCmsStore } from "@/lib/useCmsStore";
+import SafeImage from "@/components/shared/SafeImage";
 
 const defaultCoverById = Object.fromEntries(
   careerPathsData.map((item) => [item.id, item.imageUrl])
@@ -83,18 +84,16 @@ function CareerPathEditorCard({ career, saving, onSave }) {
     >
       {/* Live 16:9 Cover Preview */}
       <div className="relative h-40 w-full overflow-hidden border-b border-slate-200/80 bg-slate-100">
-        {form.imageUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={form.imageUrl}
-            alt={form.title}
-            className="h-full w-full object-cover"
-          />
-        ) : (
-          <div className="flex h-full items-center justify-center text-slate-400">
-            <ImageIcon className="h-8 w-8" />
-          </div>
-        )}
+        <SafeImage
+          src={form.imageUrl}
+          alt={form.title}
+          className="h-full w-full object-cover"
+          fallback={
+            <div className="flex h-full items-center justify-center text-slate-400">
+              <ImageIcon className="h-8 w-8" />
+            </div>
+          }
+        />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-900/35 via-transparent to-slate-900/15" />
         <div className="absolute inset-x-4 top-3.5 flex items-center justify-between gap-2">
           <span className="rounded-lg bg-white/95 px-2.5 py-1 font-mono text-[10px] font-bold text-slate-700 shadow-xs">

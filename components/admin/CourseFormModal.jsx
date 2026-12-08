@@ -4,6 +4,7 @@ import { useState } from "react";
 import { BookOpen, Check, Image as ImageIcon, Upload, X } from "lucide-react";
 import { slugifyId } from "@/lib/cmsHelpers";
 import { uploadMediaFile } from "@/lib/uploadMedia";
+import SafeImage from "@/components/shared/SafeImage";
 
 const languageOptions = [
   "English",
@@ -178,16 +179,17 @@ function CourseFormModalInner({
             </label>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <div className="flex h-18 w-28 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
-                {form.thumbnail ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={form.thumbnail}
-                    alt="Course thumbnail preview"
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <ImageIcon className="h-6 w-6 text-slate-400" />
-                )}
+                <SafeImage
+                  src={form.thumbnail}
+                  alt="Course thumbnail preview"
+                  className="h-full w-full object-cover"
+                  onLoadError={() =>
+                    setThumbError(
+                      "Could not preview that image URL. Try re-uploading to Cloudinary."
+                    )
+                  }
+                  fallback={<ImageIcon className="h-6 w-6 text-slate-400" />}
+                />
               </div>
               <div className="flex flex-1 flex-col gap-2">
                 <input

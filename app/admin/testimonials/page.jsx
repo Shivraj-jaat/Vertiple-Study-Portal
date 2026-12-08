@@ -21,6 +21,7 @@ import {
 } from "@/lib/cmsHelpers";
 import { uploadMediaFile } from "@/lib/uploadMedia";
 import { useCmsStore } from "@/lib/useCmsStore";
+import SafeImage from "@/components/shared/SafeImage";
 
 const GRADIENT_OPTIONS = [
   { label: "Indigo → Purple → Rose", value: "from-indigo-500 via-purple-500 to-rose-500" },
@@ -79,18 +80,16 @@ function TestimonialEditorCard({ item, saving, onSave, onDelete }) {
     >
       <div className="flex items-start justify-between gap-3 border-b border-slate-200/80 pb-4">
         <div className="flex items-center gap-3">
-          {form.avatarUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={form.avatarUrl}
-              alt={form.name}
-              className="h-11 w-11 rounded-xl object-cover ring-1 ring-slate-200"
-            />
-          ) : (
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 text-xs font-extrabold text-white">
-              {form.initials || getInitials(form.name)}
-            </div>
-          )}
+          <SafeImage
+            src={form.avatarUrl}
+            alt={form.name}
+            className="h-11 w-11 rounded-xl object-cover ring-1 ring-slate-200"
+            fallback={
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 text-xs font-extrabold text-white">
+                {form.initials || getInitials(form.name)}
+              </div>
+            }
+          />
           <div>
             <h3 className="text-base font-extrabold text-slate-900">
               {form.name || "New Student Testimonial"}
@@ -389,20 +388,18 @@ function MentorEditorCard({ mentor, saving, onSave, onDelete }) {
     >
       <div className="flex items-start justify-between gap-3 border-b border-slate-200/80 pb-4">
         <div className="flex items-center gap-3">
-          {form.avatarUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={form.avatarUrl}
-              alt={form.name}
-              className="h-12 w-12 rounded-2xl object-cover ring-1 ring-slate-200"
-            />
-          ) : (
-            <div
-              className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${form.gradient} text-sm font-extrabold text-white`}
-            >
-              {form.initials || getInitials(form.name)}
-            </div>
-          )}
+          <SafeImage
+            src={form.avatarUrl}
+            alt={form.name}
+            className="h-12 w-12 rounded-2xl object-cover ring-1 ring-slate-200"
+            fallback={
+              <div
+                className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${form.gradient} text-sm font-extrabold text-white`}
+              >
+                {form.initials || getInitials(form.name)}
+              </div>
+            }
+          />
           <div>
             <h3 className="text-base font-extrabold text-slate-900">
               {form.name || "New Mentor"}

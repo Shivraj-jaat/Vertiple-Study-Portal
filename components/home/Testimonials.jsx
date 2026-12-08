@@ -16,6 +16,7 @@ import {
 import { mentorsData, studentTestimonials } from "@/data/siteData";
 import RevealOnScroll from "@/components/shared/RevealOnScroll";
 import { useMobileSlider } from "@/lib/useMobileSlider";
+import SafeImage from "@/components/shared/SafeImage";
 
 const VideoPlayer = dynamic(() => import("@/components/shared/VideoPlayer"), {
   ssr: false,
@@ -37,6 +38,7 @@ export default function Testimonials({
 
   const [mentorIndex, setMentorIndex] = useState(0);
   const [activeVideo, setActiveVideo] = useState(null);
+  const [failedVideoThumbs, setFailedVideoThumbs] = useState({});
 
   const visibleMentorsCount = Math.min(3, mentorList.length);
   const maxIndex = Math.max(0, mentorList.length - visibleMentorsCount);
@@ -146,26 +148,23 @@ export default function Testimonials({
               >
               <div className="flex h-full flex-col rounded-3xl border border-slate-200/90 bg-white p-6 shadow-[0_6px_24px_rgba(15,23,42,0.04)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-indigo-300 hover:shadow-[0_20px_45px_rgba(99,102,241,0.14)]">
               <div className="flex items-center gap-4">
-                {mentor.avatarUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={mentor.avatarUrl}
-                    alt={mentor.name}
-                    width={64}
-                    height={64}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-16 w-16 shrink-0 rounded-2xl object-cover shadow-md ring-1 ring-slate-200"
-                  />
-                ) : (
-                  <div
-                    className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${
-                      mentor.gradient || "from-indigo-500 to-purple-600"
-                    } text-lg font-extrabold text-white shadow-md`}
-                  >
-                    {mentor.initials}
-                  </div>
-                )}
+                <SafeImage
+                  src={mentor.avatarUrl}
+                  alt={mentor.name}
+                  width={64}
+                  height={64}
+                  loading="lazy"
+                  className="h-16 w-16 shrink-0 rounded-2xl object-cover shadow-md ring-1 ring-slate-200"
+                  fallback={
+                    <div
+                      className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${
+                        mentor.gradient || "from-indigo-500 to-purple-600"
+                      } text-lg font-extrabold text-white shadow-md`}
+                    >
+                      {mentor.initials}
+                    </div>
+                  }
+                />
                 <div className="min-w-0">
                   <h3 className="text-lg font-extrabold text-slate-900">
                     {mentor.name}
@@ -275,20 +274,23 @@ export default function Testimonials({
                   onClick={() => setActiveVideo(item)}
                   className="group relative flex aspect-video w-full flex-col justify-between overflow-hidden rounded-2xl border border-indigo-200/70 bg-gradient-to-br from-indigo-50 via-purple-50 to-amber-50 p-4 text-left"
                 >
-                  {item.thumbnailUrl && (
-                    <>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={item.thumbnailUrl}
-                        alt={item.videoTitle || item.name}
-                        width={640}
-                        height={360}
-                        loading="lazy"
-                        decoding="async"
-                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-900/65 via-slate-900/20 to-slate-900/35" />
-                    </>
+                  <SafeImage
+                    src={item.thumbnailUrl}
+                    alt={item.videoTitle || item.name}
+                    width={640}
+                    height={360}
+                    loading="lazy"
+                    onLoadError={() =>
+                      setFailedVideoThumbs((prev) => ({
+                        ...prev,
+                        [item.id]: true,
+                      }))
+                    }
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    fallback={null}
+                  />
+                  {item.thumbnailUrl && !failedVideoThumbs[item.id] && (
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-900/65 via-slate-900/20 to-slate-900/35" />
                   )}
                   <div className="relative z-10 flex w-full items-center justify-between gap-2">
                     <span className="max-w-[70%] truncate rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-indigo-700 shadow-2xs ring-1 ring-indigo-200">
@@ -307,7 +309,9 @@ export default function Testimonials({
 
                   <div
                     className={`relative z-10 flex w-full items-center justify-between text-xs ${
-                      item.thumbnailUrl ? "text-white" : "text-slate-700"
+                      item.thumbnailUrl && !failedVideoThumbs[item.id]
+                        ? "text-white"
+                        : "text-slate-700"
                     }`}
                   >
                     <span className="line-clamp-1 font-bold">
@@ -315,7 +319,9 @@ export default function Testimonials({
                     </span>
                     <Video
                       className={`h-4 w-4 ${
-                        item.thumbnailUrl ? "text-white" : "text-indigo-600"
+                        item.thumbnailUrl && !failedVideoThumbs[item.id]
+                          ? "text-white"
+                          : "text-indigo-600"
                       }`}
                     />
                   </div>
@@ -341,22 +347,19 @@ export default function Testimonials({
                 {/* Student Meta */}
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 pt-4">
                   <div className="flex min-w-0 items-center gap-3">
-                    {item.avatarUrl ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={item.avatarUrl}
-                        alt={item.name}
-                        width={40}
-                        height={40}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-10 w-10 shrink-0 rounded-xl object-cover ring-1 ring-slate-200"
-                      />
-                    ) : (
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 text-xs font-bold text-white">
-                        {item.initials}
-                      </div>
-                    )}
+                    <SafeImage
+                      src={item.avatarUrl}
+                      alt={item.name}
+                      width={40}
+                      height={40}
+                      loading="lazy"
+                      className="h-10 w-10 shrink-0 rounded-xl object-cover ring-1 ring-slate-200"
+                      fallback={
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 text-xs font-bold text-white">
+                          {item.initials}
+                        </div>
+                      }
+                    />
                     <div>
                       <p className="text-sm font-bold text-slate-900">
                         {item.name}

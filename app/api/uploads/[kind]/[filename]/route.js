@@ -98,6 +98,8 @@ export async function GET(request, { params }) {
         "Content-Range": `bytes ${start}-${end}/${totalSize}`,
         "Accept-Ranges": "bytes",
         "Cache-Control": IMMUTABLE_ASSET_CACHE_CONTROL,
+        "Access-Control-Allow-Origin": "*",
+        "Cross-Origin-Resource-Policy": "cross-origin",
       },
     });
   }
@@ -112,6 +114,8 @@ export async function GET(request, { params }) {
       "Content-Length": String(totalSize),
       "Accept-Ranges": "bytes",
       "Cache-Control": IMMUTABLE_ASSET_CACHE_CONTROL,
+      "Access-Control-Allow-Origin": "*",
+      "Cross-Origin-Resource-Policy": "cross-origin",
     },
   });
 }

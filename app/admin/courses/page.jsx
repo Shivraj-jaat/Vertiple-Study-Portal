@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { cloneData, flattenAllPackages } from "@/lib/cmsHelpers";
 import { useCmsStore } from "@/lib/useCmsStore";
+import SafeImage from "@/components/shared/SafeImage";
 
 const CourseFormModal = dynamic(
   () => import("@/components/admin/CourseFormModal"),
@@ -228,22 +229,22 @@ export default function AdminCoursesPage() {
                 className="flex flex-col overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-xs transition-all hover:border-indigo-300 hover:shadow-md"
               >
                 <div className="relative aspect-video w-full overflow-hidden border-b border-slate-200/80 bg-gradient-to-br from-indigo-50 via-purple-50 to-slate-100">
-                  {course.thumbnail ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={course.thumbnail}
-                      alt={course.title}
-                      width={640}
-                      height={360}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <div className="flex h-full items-center justify-center">
-                      <BookOpen className="h-10 w-10 text-indigo-400/40" />
-                    </div>
-                  )}
+                  <SafeImage
+                    src={course.thumbnail}
+                    alt={course.title}
+                    width={640}
+                    height={360}
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                    fallback={
+                      <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 text-indigo-400/60">
+                        <BookOpen className="h-10 w-10" />
+                        <span className="text-[11px] font-semibold text-slate-400">
+                          No Thumbnail
+                        </span>
+                      </div>
+                    }
+                  />
 
                   <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-2">
                     <span className="rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold text-slate-700 shadow-2xs backdrop-blur-md">

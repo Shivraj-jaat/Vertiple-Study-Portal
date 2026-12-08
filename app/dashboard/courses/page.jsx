@@ -20,6 +20,7 @@ import { flattenAllPackages } from "@/lib/cmsHelpers";
 import { getCourseProgress, isCourseUnlocked } from "@/lib/lmsHelpers";
 import { useCmsStore } from "@/lib/useCmsStore";
 import { useMobileSlider } from "@/lib/useMobileSlider";
+import SafeImage from "@/components/shared/SafeImage";
 
 function DashboardCoursesContent() {
   const searchParams = useSearchParams();
@@ -211,24 +212,21 @@ function DashboardCoursesContent() {
                   }`}
                 >
                 <div className="relative aspect-video w-full overflow-hidden border-b border-slate-200/80 bg-gradient-to-br from-indigo-50 via-purple-50 to-slate-100">
-                  {course.thumbnail ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={course.thumbnail}
-                      alt={course.title}
-                      width={640}
-                      height={360}
-                      loading="lazy"
-                      decoding="async"
-                      className={`h-full w-full object-cover ${
-                        unlocked ? "" : "opacity-70"
-                      }`}
-                    />
-                  ) : (
-                    <div className="flex h-full items-center justify-center">
-                      <BookOpen className="h-10 w-10 text-indigo-400/40" />
-                    </div>
-                  )}
+                  <SafeImage
+                    src={course.thumbnail}
+                    alt={course.title}
+                    width={640}
+                    height={360}
+                    loading="lazy"
+                    className={`h-full w-full object-cover ${
+                      unlocked ? "" : "opacity-70"
+                    }`}
+                    fallback={
+                      <div className="flex h-full items-center justify-center">
+                        <BookOpen className="h-10 w-10 text-indigo-400/40" />
+                      </div>
+                    }
+                  />
 
                   <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-2">
                     <span className="rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold text-slate-700 shadow-2xs backdrop-blur-md">
