@@ -687,12 +687,18 @@ export function AuthProvider({ children }) {
             adminNote: adminNote?.trim() || "",
           }),
         });
-        const result = await res.json();
+        const result = await res.json().catch(() => ({}));
         if (!res.ok || !result.ok) {
           await signOut(auth);
           setUser(null);
           setUserProfile(null);
-          throw new Error(result.error || "Admin registration failed.");
+          const apiErr = new Error(
+            result.error || result.message || "Admin registration failed."
+          );
+          if (res.status === 429) {
+            apiErr.preserveMessage = true;
+          }
+          throw apiErr;
         }
 
         setUser(cred.user);
@@ -701,6 +707,7 @@ export function AuthProvider({ children }) {
         return { user: cred.user, profile: result.profile };
       } catch (err) {
         if (
+          err?.preserveMessage ||
           err?.message?.includes("regular student account") ||
           err?.message?.includes("already exists in Firebase Authentication")
         ) {
@@ -740,7 +747,17 @@ export function AuthProvider({ children }) {
           },
           body: JSON.stringify({}),
         });
-        const result = await res.json();
+        const result = await res.json().catch(() => ({}));
+
+        if (res.status === 429) {
+          const throttleErr = new Error(
+            result.message ||
+              result.error ||
+              "Too many requests. Please try again shortly."
+          );
+          throttleErr.preserveMessage = true;
+          throw throttleErr;
+        }
 
         if (!res.ok || !result.ok || !result.exists || !result.profile) {
           await handleMissingFirestoreAccount(false);
@@ -766,6 +783,7 @@ export function AuthProvider({ children }) {
         };
       } catch (err) {
         if (
+          err?.preserveMessage ||
           err?.message === ACCOUNT_REMOVED_ERROR ||
           err?.message?.includes("regular user account")
         ) {
@@ -814,16 +832,21 @@ export function AuthProvider({ children }) {
               : {}
           ),
         });
-        const result = await res.json();
+        const result = await res.json().catch(() => ({}));
 
         if (!res.ok || !result.ok || !result.profile) {
           await signOut(auth);
           setUser(null);
           setUserProfile(null);
-          throw new Error(
+          const apiErr = new Error(
             result.error ||
+              result.message ||
               "No Admin account found. Please request access on Admin Register first."
           );
+          if (res.status === 429) {
+            apiErr.preserveMessage = true;
+          }
+          throw apiErr;
         }
 
         if (isRegularUser(result.profile)) {
@@ -841,6 +864,7 @@ export function AuthProvider({ children }) {
         return { user: cred.user, profile: result.profile };
       } catch (err) {
         if (
+          err?.preserveMessage ||
           err?.message?.includes("regular user") ||
           err?.message?.includes("No Admin account") ||
           err?.message?.includes("regular student account")
@@ -866,7 +890,7 @@ export function AuthProvider({ children }) {
       },
       body: JSON.stringify({ action: "claim-initial-super-admin" }),
     });
-    const result = await res.json();
+    const result = await res.json().catch(() => ({}));
     if (res.ok && result.ok && result.profile) {
       setUserProfile(result.profile);
       return result.profile;

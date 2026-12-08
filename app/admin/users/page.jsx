@@ -223,9 +223,11 @@ export default function ManageAdminsPage() {
         headers: { Authorization: `Bearer ${idToken}` },
         cache: "no-store",
       });
-      const result = await res.json();
+      const result = await res.json().catch(() => ({}));
       if (!res.ok || !result.ok) {
-        throw new Error(result.error || "Failed to fetch admin accounts.");
+        throw new Error(
+          result.error || result.message || "Failed to fetch admin accounts."
+        );
       }
       setAdmins(result.admins || []);
     } catch (err) {
@@ -275,9 +277,11 @@ export default function ManageAdminsPage() {
         },
         body: JSON.stringify({ targetUid, action, permissions }),
       });
-      const result = await res.json();
+      const result = await res.json().catch(() => ({}));
       if (!res.ok || !result.ok) {
-        throw new Error(result.error || "Failed to update admin status.");
+        throw new Error(
+          result.error || result.message || "Failed to update admin status."
+        );
       }
       await fetchAdmins();
       const verb =

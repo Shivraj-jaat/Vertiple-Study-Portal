@@ -88,9 +88,13 @@ export default function CheckoutModal({ pkg, onClose }) {
         }),
       });
 
-      const orderData = await orderRes.json();
+      const orderData = await orderRes.json().catch(() => ({}));
       if (!orderRes.ok) {
-        throw new Error(orderData.error || "Failed to initiate payment order.");
+        throw new Error(
+          orderData.error ||
+            orderData.message ||
+            "Failed to initiate payment order."
+        );
       }
 
       const options = {
@@ -132,10 +136,12 @@ export default function CheckoutModal({ pkg, onClose }) {
               }),
             });
 
-            const verifyData = await verifyRes.json();
+            const verifyData = await verifyRes.json().catch(() => ({}));
             if (!verifyRes.ok) {
               throw new Error(
-                verifyData.error || "Payment verification failed."
+                verifyData.error ||
+                  verifyData.message ||
+                  "Payment verification failed."
               );
             }
 

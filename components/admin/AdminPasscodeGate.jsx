@@ -22,10 +22,17 @@ export default function AdminPasscodeGate({ onUnlock }) {
         body: JSON.stringify({ action: "verify-passcode", passcode }),
       });
 
+      const data = await res.json().catch(() => ({}));
       if (res.ok) {
         onUnlock();
+      } else if (res.status === 429) {
+        setError(
+          data?.message ||
+            data?.error ||
+            "Too many attempts. Please wait a moment and try again."
+        );
       } else {
-        setError("Invalid admin passcode. Please try again.");
+        setError(data?.error || "Invalid admin passcode. Please try again.");
       }
     } catch {
       setError("Could not verify passcode. Please retry.");

@@ -212,10 +212,12 @@ function LessonEditorModalInner({
           title: form.title || file.name.replace(/\.[^/.]+$/, ""),
         }),
       });
-      const initData = await initRes.json();
+      const initData = await initRes.json().catch(() => ({}));
 
       if (!initRes.ok) {
-        throw new Error(initData.error || "Could not initialize upload.");
+        throw new Error(
+          initData.error || initData.message || "Could not initialize upload."
+        );
       }
 
       if (initData.mode === "cloudinary-signed") {
