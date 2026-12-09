@@ -21,11 +21,11 @@ import {
 } from "@/lib/rbac";
 
 const STATUS_BADGE_STYLES = {
-  super_admin: "border-purple-200 bg-purple-50 text-purple-700",
-  approved: "border-emerald-200 bg-emerald-50 text-emerald-700",
-  pending: "border-amber-200 bg-amber-50 text-amber-800",
-  rejected: "border-rose-200 bg-rose-50 text-rose-700",
-  revoked: "border-rose-200 bg-rose-50 text-rose-700",
+  super_admin: "cb-badge-primary",
+  approved: "cb-badge-up",
+  pending: "cb-badge-warn",
+  rejected: "cb-badge-down",
+  revoked: "cb-badge-down",
 };
 
 function AdminRecordCard({ admin, busyUid, onAction }) {
@@ -49,16 +49,14 @@ function AdminRecordCard({ admin, busyUid, onAction }) {
   };
 
   return (
-    <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-xs">
-      <div className="flex flex-col justify-between gap-4 border-b border-slate-200/80 pb-4 sm:flex-row sm:items-start">
+    <div className="cb-pane p-6">
+      <div className="flex flex-col justify-between gap-4 border-b border-[var(--cb-line)] pb-4 sm:flex-row sm:items-start">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h2 className="text-lg font-extrabold text-slate-900">
+            <h2 className="text-lg font-extrabold text-[var(--cb-text)]">
               {admin.name}
             </h2>
-            <span
-              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${badgeStyle}`}
-            >
+            <span className={`cb-badge text-[11px] ${badgeStyle}`}>
               {meta.status === "super_admin" ? (
                 <ShieldCheck className="h-3 w-3" />
               ) : meta.status === "pending" ? (
@@ -67,21 +65,21 @@ function AdminRecordCard({ admin, busyUid, onAction }) {
               {meta.label}
             </span>
           </div>
-          <p className="mt-1 text-xs font-medium text-slate-600">
+          <p className="mt-1 text-xs font-medium text-[var(--cb-muted)]">
             {admin.email}
             {admin.phone ? ` • ${admin.phone}` : ""}
           </p>
           {admin.adminNote && (
-            <p className="mt-1.5 rounded-lg bg-slate-50 px-3 py-1.5 text-xs text-slate-600 ring-1 ring-slate-200/70">
+            <p className="cb-well mt-1.5 px-3 py-1.5 text-xs text-[var(--cb-muted)]">
               Note: {admin.adminNote}
             </p>
           )}
         </div>
 
-        <div className="shrink-0 text-right text-[11px] text-slate-400">
+        <div className="shrink-0 text-right text-[11px] text-[var(--cb-muted)]">
           <p className="font-mono">{admin.uid}</p>
           {admin.createdAt && (
-            <p className="mt-0.5">
+            <p className="cb-tabular mt-0.5">
               Requested:{" "}
               {new Date(admin.createdAt).toLocaleDateString("en-IN", {
                 day: "2-digit",
@@ -94,8 +92,8 @@ function AdminRecordCard({ admin, busyUid, onAction }) {
       </div>
 
       {admin.role === "super_admin" ? (
-        <div className="mt-4 flex items-center gap-2 rounded-2xl border border-purple-200 bg-purple-50/70 px-4 py-3 text-xs font-semibold text-purple-800">
-          <ShieldCheck className="h-4 w-4 text-purple-600" />
+        <div className="cb-well mt-4 flex items-center gap-2 px-4 py-3 text-xs font-semibold text-[var(--cb-primary)]">
+          <ShieldCheck className="h-4 w-4 shrink-0" />
           <span>
             Primary Super Admin — unrestricted system access &amp; admin
             approval authority.
@@ -104,7 +102,7 @@ function AdminRecordCard({ admin, busyUid, onAction }) {
       ) : (
         <>
           <div className="mt-4">
-            <p className="mb-2 text-xs font-bold text-slate-700">
+            <p className="mb-2 text-xs font-bold text-[var(--cb-text)]">
               Granular Admin Permissions
             </p>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -115,21 +113,21 @@ function AdminRecordCard({ admin, busyUid, onAction }) {
                     key={perm.key}
                     className={`flex cursor-pointer items-start gap-2.5 rounded-xl border p-2.5 text-xs transition-colors ${
                       checked
-                        ? "border-indigo-300 bg-indigo-50/60"
-                        : "border-slate-200 bg-slate-50/60 hover:border-slate-300"
+                        ? "border-[var(--cb-primary)]/45 bg-[var(--cb-glass-3)]"
+                        : "border-[var(--cb-line)] bg-[var(--cb-well)] hover:border-[var(--cb-primary)]/30"
                     }`}
                   >
                     <input
                       type="checkbox"
                       checked={checked}
                       onChange={() => togglePerm(perm.key)}
-                      className="mt-0.5 h-3.5 w-3.5 accent-indigo-600"
+                      className="mt-0.5 h-3.5 w-3.5 accent-[var(--cb-primary)]"
                     />
                     <span>
-                      <strong className="block text-slate-900">
+                      <strong className="block text-[var(--cb-text)]">
                         {perm.label}
                       </strong>
-                      <span className="text-[11px] text-slate-500">
+                      <span className="text-[11px] text-[var(--cb-muted)]">
                         {perm.description}
                       </span>
                     </span>
@@ -139,13 +137,13 @@ function AdminRecordCard({ admin, busyUid, onAction }) {
             </div>
           </div>
 
-          <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-slate-200/80 pt-4">
+          <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-[var(--cb-line)] pt-4">
             {admin.status !== "approved" && (
               <button
                 type="button"
                 disabled={isBusy}
                 onClick={() => onAction(admin.uid, "approve", selectedPerms)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:brightness-110 disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--cb-line)] bg-[var(--cb-up)] px-4 py-2 text-xs font-bold text-white shadow-sm hover:brightness-110 disabled:opacity-60"
               >
                 <UserCheck className="h-3.5 w-3.5" />
                 <span>
@@ -161,7 +159,7 @@ function AdminRecordCard({ admin, busyUid, onAction }) {
                 onClick={() =>
                   onAction(admin.uid, "permissions", selectedPerms)
                 }
-                className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-60"
+                className="cb-btn cb-btn-primary px-4 py-2 text-xs font-bold disabled:opacity-60"
               >
                 <ShieldCheck className="h-3.5 w-3.5" />
                 <span>{isBusy ? "Saving..." : "Save Permissions"}</span>
@@ -173,7 +171,7 @@ function AdminRecordCard({ admin, busyUid, onAction }) {
                 type="button"
                 disabled={isBusy}
                 onClick={() => onAction(admin.uid, "reject", [])}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-bold text-rose-700 hover:bg-rose-100 disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--cb-line)] bg-[var(--cb-down-soft)] px-4 py-2 text-xs font-bold text-[var(--cb-down)] hover:brightness-105 disabled:opacity-60"
               >
                 <UserX className="h-3.5 w-3.5" />
                 <span>Reject Request</span>
@@ -185,7 +183,7 @@ function AdminRecordCard({ admin, busyUid, onAction }) {
                 type="button"
                 disabled={isBusy}
                 onClick={() => onAction(admin.uid, "revoke", [])}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-bold text-rose-700 hover:bg-rose-100 disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--cb-line)] bg-[var(--cb-down-soft)] px-4 py-2 text-xs font-bold text-[var(--cb-down)] hover:brightness-105 disabled:opacity-60"
               >
                 <UserX className="h-3.5 w-3.5" />
                 <span>Revoke Access</span>
@@ -250,12 +248,12 @@ export default function ManageAdminsPage() {
 
   if (!isSuperAdmin(userProfile)) {
     return (
-      <div className="rounded-3xl border border-rose-200 bg-white p-10 text-center shadow-xs">
-        <ShieldAlert className="mx-auto h-10 w-10 text-rose-500" />
-        <h1 className="mt-3 text-xl font-extrabold text-slate-900">
+      <div className="cb-pane p-10 text-center">
+        <ShieldAlert className="mx-auto h-10 w-10 text-[var(--cb-down)]" />
+        <h1 className="mt-3 text-xl font-extrabold text-[var(--cb-text)]">
           Super Admin Access Only
         </h1>
-        <p className="mt-1.5 text-sm text-slate-600">
+        <p className="mt-1.5 text-sm text-[var(--cb-muted)]">
           Only the primary Super Admin can view, approve, or revoke admin
           accounts.
         </p>
@@ -327,14 +325,14 @@ export default function ManageAdminsPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-purple-600">
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--cb-primary)]">
             <ShieldCheck className="h-3.5 w-3.5" />
             <span>Super Admin Governance</span>
           </div>
-          <h1 className="mt-1 text-2xl font-extrabold text-slate-900">
+          <h1 className="mt-1 text-2xl font-extrabold text-[var(--cb-text)]">
             Admin Requests &amp; Permissions
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-[var(--cb-muted)]">
             Approve pending admin registrations, revoke access, and assign
             granular CMS permissions.
           </p>
@@ -344,7 +342,7 @@ export default function ManageAdminsPage() {
           type="button"
           onClick={fetchAdmins}
           disabled={loading}
-          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 shadow-xs hover:bg-slate-50"
+          className="cb-btn cb-btn-ghost px-4 py-2.5 text-xs font-bold"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
           <span>Refresh List</span>
@@ -353,55 +351,55 @@ export default function ManageAdminsPage() {
 
       {/* KPI Row */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-amber-200/80 bg-white p-5 shadow-xs">
-          <p className="text-xs font-bold uppercase tracking-wider text-amber-700">
+        <div className="cb-pane p-5">
+          <p className="text-xs font-bold uppercase tracking-wider text-[var(--cb-warn)]">
             Pending Requests
           </p>
-          <p className="mt-2 text-3xl font-extrabold text-slate-900">
+          <p className="cb-tabular mt-2 text-3xl font-extrabold text-[var(--cb-text)]">
             {pendingCount}
           </p>
         </div>
-        <div className="rounded-2xl border border-emerald-200/80 bg-white p-5 shadow-xs">
-          <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+        <div className="cb-pane p-5">
+          <p className="text-xs font-bold uppercase tracking-wider text-[var(--cb-up)]">
             Approved Admins
           </p>
-          <p className="mt-2 text-3xl font-extrabold text-slate-900">
+          <p className="cb-tabular mt-2 text-3xl font-extrabold text-[var(--cb-text)]">
             {approvedCount}
           </p>
         </div>
-        <div className="rounded-2xl border border-rose-200/80 bg-white p-5 shadow-xs">
-          <p className="text-xs font-bold uppercase tracking-wider text-rose-700">
+        <div className="cb-pane p-5">
+          <p className="text-xs font-bold uppercase tracking-wider text-[var(--cb-down)]">
             Rejected / Revoked
           </p>
-          <p className="mt-2 text-3xl font-extrabold text-slate-900">
+          <p className="cb-tabular mt-2 text-3xl font-extrabold text-[var(--cb-text)]">
             {revokedCount}
           </p>
         </div>
       </div>
 
       {toast && (
-        <div className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
-          <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+        <div className="flex items-center gap-2 rounded-2xl border border-[var(--cb-line)] bg-[var(--cb-up-soft)] px-4 py-3 text-sm font-medium text-[var(--cb-up)]">
+          <CheckCircle2 className="h-4 w-4" />
           <span>{toast}</span>
         </div>
       )}
 
       {error && (
-        <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700">
+        <div className="rounded-2xl border border-[var(--cb-line)] bg-[var(--cb-down-soft)] px-4 py-3 text-sm font-medium text-[var(--cb-down)]">
           {error}
         </div>
       )}
 
       {/* Search & Status Tabs */}
-      <div className="flex flex-col gap-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs sm:flex-row sm:items-center sm:justify-between">
+      <div className="cb-pane flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--cb-muted)]" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search admins by name or email..."
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+            className="cb-input w-full py-2.5 pl-10 pr-4 text-sm"
           />
         </div>
         <div className="flex flex-wrap gap-2">
@@ -415,10 +413,8 @@ export default function ManageAdminsPage() {
               key={tab.id}
               type="button"
               onClick={() => setStatusFilter(tab.id)}
-              className={`rounded-xl px-3.5 py-2 text-xs font-bold transition-colors ${
-                statusFilter === tab.id
-                  ? "bg-indigo-600 text-white"
-                  : "border border-slate-200 bg-slate-50 text-slate-600 hover:text-slate-900"
+              className={`cb-btn px-3.5 py-2 text-xs font-bold ${
+                statusFilter === tab.id ? "cb-btn-ink" : "cb-btn-ghost"
               }`}
             >
               {tab.label}
@@ -428,11 +424,11 @@ export default function ManageAdminsPage() {
       </div>
 
       {loading ? (
-        <div className="rounded-3xl border border-slate-200 bg-white p-12 text-center text-sm font-medium text-slate-500">
+        <div className="cb-pane p-12 text-center text-sm font-medium text-[var(--cb-muted)]">
           Loading admin accounts...
         </div>
       ) : filteredAdmins.length === 0 ? (
-        <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center text-sm text-slate-500">
+        <div className="cb-pane border-dashed p-12 text-center text-sm text-[var(--cb-muted)]">
           No matching admin accounts found.
         </div>
       ) : (

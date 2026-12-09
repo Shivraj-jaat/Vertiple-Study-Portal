@@ -111,10 +111,10 @@ export default function AdminCoursesPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900">
+          <h1 className="text-2xl font-extrabold text-[var(--cb-text)]">
             Courses &amp; Video Library
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-[var(--cb-muted)]">
             Create courses, assign package tiers, and open any course to manage
             modules and Cloudinary video lessons.
           </p>
@@ -129,7 +129,7 @@ export default function AdminCoursesPage() {
                 const res = await seedStarterData();
                 if (res.ok) showToast("Seeded starter courses to Firestore!");
               }}
-              className="inline-flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm font-bold text-amber-800 hover:bg-amber-100"
+              className="inline-flex items-center gap-2 rounded-xl border border-[var(--cb-line)] bg-[var(--cb-warn-soft)] px-4 py-2.5 text-sm font-bold text-[var(--cb-warn)] hover:brightness-105"
             >
               <Database className="h-4 w-4" />
               <span>Seed Starter Data</span>
@@ -137,7 +137,7 @@ export default function AdminCoursesPage() {
           )}
           <Link
             href="/admin/career-paths"
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 shadow-2xs hover:border-indigo-300 hover:text-indigo-700"
+            className="cb-btn cb-btn-ghost px-4 py-2.5 text-sm font-bold"
           >
             <span>Career Path Covers</span>
           </Link>
@@ -147,7 +147,7 @@ export default function AdminCoursesPage() {
               setEditingCourse(null);
               setModalOpen(true);
             }}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-indigo-600/20 hover:brightness-110"
+            className="cb-btn cb-btn-primary px-5 py-2.5 text-sm font-bold"
           >
             <Plus className="h-4 w-4" />
             <span>Create New Course</span>
@@ -156,34 +156,34 @@ export default function AdminCoursesPage() {
       </div>
 
       {toast && (
-        <div className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
-          <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+        <div className="flex items-center gap-2 rounded-2xl border border-[var(--cb-line)] bg-[var(--cb-up-soft)] px-4 py-3 text-sm font-medium text-[var(--cb-up)]">
+          <CheckCircle2 className="h-4 w-4" />
           <span>{toast}</span>
         </div>
       )}
 
       {error && (
-        <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700">
+        <div className="rounded-2xl border border-[var(--cb-line)] bg-[var(--cb-down-soft)] px-4 py-3 text-sm font-medium text-[var(--cb-down)]">
           {error}
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs md:grid-cols-12">
+      <div className="cb-pane grid grid-cols-1 gap-3 p-4 md:grid-cols-12">
         <div className="relative md:col-span-6">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--cb-muted)]" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search courses or instructor..."
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-3.5 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none"
+            className="cb-input w-full py-2.5 pl-10 pr-3.5 text-sm"
           />
         </div>
 
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-700 focus:border-indigo-500 focus:bg-white focus:outline-none md:col-span-3"
+          className="cb-input font-medium md:col-span-3"
         >
           <option value="all">All Statuses</option>
           <option value="published">Published Only</option>
@@ -193,7 +193,7 @@ export default function AdminCoursesPage() {
         <select
           value={packageFilter}
           onChange={(e) => setPackageFilter(e.target.value)}
-          className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-700 focus:border-indigo-500 focus:bg-white focus:outline-none md:col-span-3"
+          className="cb-input font-medium md:col-span-3"
         >
           <option value="all">All Package Tiers</option>
           {allPackages.map((pkg) => (
@@ -205,12 +205,12 @@ export default function AdminCoursesPage() {
       </div>
 
       {filteredCourses.length === 0 ? (
-        <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center">
-          <BookOpen className="mx-auto h-8 w-8 text-slate-400" />
-          <p className="mt-3 text-base font-bold text-slate-900">
+        <div className="cb-pane border-dashed p-12 text-center">
+          <BookOpen className="mx-auto h-8 w-8 text-[var(--cb-muted)]" />
+          <p className="mt-3 text-base font-bold text-[var(--cb-text)]">
             No matching courses found
           </p>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-[var(--cb-muted)]">
             Adjust your filters or create a new course to start building modules.
           </p>
         </div>
@@ -226,9 +226,9 @@ export default function AdminCoursesPage() {
             return (
               <div
                 key={course.id}
-                className="flex flex-col overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-xs transition-all hover:border-indigo-300 hover:shadow-md"
+                className="cb-pane flex flex-col overflow-hidden transition-all hover:border-[var(--cb-primary)]/45"
               >
-                <div className="relative aspect-video w-full overflow-hidden border-b border-slate-200/80 bg-gradient-to-br from-indigo-50 via-purple-50 to-slate-100">
+                <div className="relative aspect-video w-full overflow-hidden border-b border-[var(--cb-line)] bg-[var(--cb-well)]">
                   <SafeImage
                     src={course.thumbnail}
                     alt={course.title}
@@ -237,9 +237,9 @@ export default function AdminCoursesPage() {
                     loading="lazy"
                     className="h-full w-full object-cover"
                     fallback={
-                      <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 text-indigo-400/60">
+                      <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 text-[var(--cb-muted)]">
                         <BookOpen className="h-10 w-10" />
-                        <span className="text-[11px] font-semibold text-slate-400">
+                        <span className="text-[11px] font-semibold">
                           No Thumbnail
                         </span>
                       </div>
@@ -247,17 +247,17 @@ export default function AdminCoursesPage() {
                   />
 
                   <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-2">
-                    <span className="rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold text-slate-700 shadow-2xs backdrop-blur-md">
+                    <span className="cb-pane-float rounded-full px-3 py-1 text-[11px] font-bold text-[var(--cb-text)]">
                       {course.level}
                     </span>
 
                     <button
                       type="button"
                       onClick={() => handleTogglePublished(course.id)}
-                      className={`rounded-full px-3 py-1 text-[11px] font-bold shadow-2xs backdrop-blur-md transition-colors ${
+                      className={`rounded-full px-3 py-1 text-[11px] font-bold backdrop-blur-md transition-colors ${
                         course.published
-                          ? "bg-emerald-600 text-white"
-                          : "bg-white/95 text-slate-600 ring-1 ring-slate-200"
+                          ? "cb-badge-up border border-[var(--cb-up)]/35"
+                          : "cb-pane-float text-[var(--cb-muted)]"
                       }`}
                     >
                       {course.published ? "Published" : "Draft"}
@@ -266,53 +266,50 @@ export default function AdminCoursesPage() {
                 </div>
 
                 <div className="flex flex-1 flex-col p-6">
-                  <h2 className="text-lg font-extrabold text-slate-900">
+                  <h2 className="text-lg font-extrabold text-[var(--cb-text)]">
                     {course.title}
                   </h2>
-                  <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                  <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[var(--cb-muted)]">
                     {course.description}
                   </p>
 
-                  <div className="mt-4 flex flex-wrap gap-3 text-xs font-medium text-slate-600">
+                  <div className="mt-4 flex flex-wrap gap-3 text-xs font-medium text-[var(--cb-muted)]">
                     <span className="inline-flex items-center gap-1.5">
-                      <User className="h-3.5 w-3.5 text-indigo-600" />
+                      <User className="h-3.5 w-3.5 text-[var(--cb-primary)]" />
                       {course.instructor}
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <Globe className="h-3.5 w-3.5 text-purple-600" />
+                      <Globe className="h-3.5 w-3.5 text-[var(--cb-accent-2)]" />
                       {course.language}
                     </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <Clock className="h-3.5 w-3.5 text-amber-500" />
+                    <span className="cb-tabular inline-flex items-center gap-1.5">
+                      <Clock className="h-3.5 w-3.5 text-[var(--cb-warn)]" />
                       {course.duration}
                     </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <Video className="h-3.5 w-3.5 text-emerald-600" />
+                    <span className="cb-tabular inline-flex items-center gap-1.5">
+                      <Video className="h-3.5 w-3.5 text-[var(--cb-up)]" />
                       {moduleCount} modules • {lessonCount} videos
                     </span>
                   </div>
 
                   <div className="mt-4 flex flex-wrap gap-1.5">
                     {(course.assignedPackages || []).length === 0 ? (
-                      <span className="text-[11px] text-slate-400">
+                      <span className="text-[11px] text-[var(--cb-muted)]">
                         No package tier assigned yet
                       </span>
                     ) : (
                       course.assignedPackages.map((pkgId) => (
-                        <span
-                          key={pkgId}
-                          className="rounded-lg border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[11px] font-bold text-indigo-700"
-                        >
+                        <span key={pkgId} className="cb-badge cb-badge-primary">
                           {pkgNameById[pkgId] || pkgId}
                         </span>
                       ))
                     )}
                   </div>
 
-                  <div className="mt-6 flex items-center gap-2.5 border-t border-slate-200/80 pt-4">
+                  <div className="mt-6 flex items-center gap-2.5 border-t border-[var(--cb-line)] pt-4">
                     <Link
                       href={`/admin/courses/${course.id}`}
-                      className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:brightness-110"
+                      className="cb-btn cb-btn-primary min-h-[44px] flex-1 px-4 py-2.5 text-xs font-bold"
                     >
                       <FolderKanban className="h-4 w-4" />
                       <span>Manage Modules &amp; Videos</span>
@@ -324,7 +321,7 @@ export default function AdminCoursesPage() {
                         setModalOpen(true);
                       }}
                       title="Edit Course Metadata"
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                      className="cb-btn cb-btn-ghost h-11 w-11 shrink-0 p-0"
                     >
                       <Edit3 className="h-4 w-4" />
                     </button>
@@ -332,7 +329,7 @@ export default function AdminCoursesPage() {
                       type="button"
                       onClick={() => handleDeleteCourse(course)}
                       title="Delete Course"
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-100"
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--cb-line)] bg-[var(--cb-down-soft)] text-[var(--cb-down)] hover:brightness-105"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>

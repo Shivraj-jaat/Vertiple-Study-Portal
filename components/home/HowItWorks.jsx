@@ -29,36 +29,33 @@ export default function HowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="relative overflow-x-clip bg-white py-16 sm:py-24"
+      className="relative overflow-x-clip bg-transparent py-16 sm:py-24"
     >
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-80 w-[min(620px,100vw)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-indigo-200/20 blur-[130px]" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-indigo-700">
+          <span className="cb-badge-primary inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider">
             Simple 4-Step Roadmap
           </span>
-          <h2 className="mt-4 text-[clamp(1.75rem,3.5vw,2.25rem)] font-extrabold tracking-tight text-slate-900">
+          <h2 className="mt-4 text-[clamp(1.75rem,3.5vw,2.25rem)] font-extrabold tracking-tight text-[var(--cb-text)]">
             How{" "}
-            <span className="bg-gradient-to-r from-indigo-600 via-purple-600 to-amber-500 bg-clip-text text-transparent">
-              vertiple.co
-            </span>{" "}
+            <span className="cb-text-gradient">vertiple.co</span>{" "}
             Works
           </h2>
-          <p className="mt-3 text-base text-slate-600">
+          <p className="mt-3 text-base text-[var(--cb-muted)]">
             A clear execution path from beginner learner to confident creator,
             freelancer, or digital agency founder.
           </p>
         </div>
 
         <div className="relative mt-10 md:mt-14">
-          <div className="pointer-events-none absolute left-10 right-10 top-14 hidden h-0.5 bg-gradient-to-r from-indigo-300 via-purple-300 to-amber-300 lg:block" />
+          <div className="pointer-events-none absolute left-10 right-10 top-14 hidden h-0.5 bg-gradient-to-r from-[var(--cb-primary)] via-[var(--cb-accent-2)] to-[var(--cb-primary)] opacity-35 lg:block" />
 
-          <div className="mb-3 flex items-center justify-between text-xs font-semibold text-indigo-600 md:hidden">
+          <div className="mb-3 flex items-center justify-between text-xs font-semibold text-[var(--cb-primary)] md:hidden">
             <span className="inline-flex items-center gap-1.5">
               <span>Swipe {howItWorksSteps.length} steps</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </span>
-            <span className="font-mono text-[11px] text-slate-500">
+            <span className="cb-tabular font-mono text-[11px] text-[var(--cb-muted)]">
               {mobileStepIdx + 1} / {howItWorksSteps.length}
             </span>
           </div>
@@ -77,27 +74,25 @@ export default function HowItWorks() {
                   disableOnMobile
                   className="h-auto w-[84vw] max-w-[335px] shrink-0 snap-start md:h-full md:w-auto md:max-w-none md:shrink"
                 >
-                  <div className="group relative flex h-full flex-col rounded-3xl border border-slate-200/90 bg-white/95 p-6 shadow-[0_6px_24px_rgba(15,23,42,0.04)] backdrop-blur-sm transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-indigo-300 hover:shadow-[0_20px_42px_rgba(79,70,229,0.14)]">
+                  <div className="cb-pane group relative flex h-full flex-col p-6 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-[color-mix(in_srgb,var(--cb-primary)_40%,var(--cb-line))]">
                     <div className="flex items-center justify-between">
-                      <div
-                        className={`relative z-10 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${item.accent} text-white shadow-md transition-transform duration-300 group-hover:scale-110`}
-                      >
+                      <div className="cb-btn-primary relative z-10 flex h-12 w-12 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-110">
                         <Icon className="h-5 w-5" />
                       </div>
-                      <span className="font-mono text-2xl font-extrabold text-slate-200 transition-colors group-hover:text-indigo-300">
+                      <span className="cb-tabular font-mono text-2xl font-extrabold text-[var(--cb-muted)] opacity-35 transition-opacity group-hover:text-[var(--cb-primary)] group-hover:opacity-80">
                         {item.step}
                       </span>
                     </div>
 
-                    <h3 className="mt-6 text-lg font-extrabold text-slate-900">
+                    <h3 className="mt-6 text-lg font-extrabold text-[var(--cb-text)]">
                       {item.title}
                     </h3>
-                    <p className="mt-2.5 flex-1 text-sm leading-relaxed text-slate-600">
+                    <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[var(--cb-muted)]">
                       {item.description}
                     </p>
 
                     {idx < howItWorksSteps.length - 1 && (
-                      <div className="mt-5 flex items-center gap-1.5 text-xs font-bold text-indigo-600 lg:hidden">
+                      <div className="mt-5 flex items-center gap-1.5 text-xs font-bold text-[var(--cb-primary)] lg:hidden">
                         <span>Next Step</span>
                         <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                       </div>
@@ -122,8 +117,8 @@ export default function HowItWorks() {
                   <span
                     className={`block h-2 rounded-full transition-[width,background-color] duration-200 ${
                       mobileStepIdx === idx
-                        ? "w-7 bg-indigo-600"
-                        : "w-2 bg-slate-300"
+                        ? "w-7 bg-[var(--cb-primary)]"
+                        : "w-2 bg-[var(--cb-line)]"
                     }`}
                   />
                 </button>

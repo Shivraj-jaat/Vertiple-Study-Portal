@@ -71,8 +71,8 @@ function DashboardCoursesContent() {
       {/* Header */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900">My Courses</h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <h1 className="text-2xl font-extrabold text-[var(--cb-text)]">My Courses</h1>
+          <p className="mt-1 text-sm text-[var(--cb-muted)]">
             Access your unlocked video courses or preview locked tracks before
             upgrading.
           </p>
@@ -80,7 +80,7 @@ function DashboardCoursesContent() {
 
         <Link
           href="/#packages"
-          className="inline-flex items-center justify-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-xs font-bold text-indigo-700 hover:bg-indigo-100"
+          className="cb-btn cb-badge-primary gap-2 px-4 py-2.5 text-xs font-bold"
         >
           <span>Upgrade Package</span>
           <ArrowRight className="h-3.5 w-3.5" />
@@ -88,9 +88,9 @@ function DashboardCoursesContent() {
       </div>
 
       {enrolledPkgId && !dismissedToast && (
-        <div className="flex items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+        <div className="cb-badge-up flex items-center justify-between gap-3 rounded-2xl px-4 py-3 text-sm">
           <div className="flex items-center gap-2.5">
-            <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" />
+            <CheckCircle2 className="h-5 w-5 shrink-0" />
             <span>
               Enrollment confirmed for{" "}
               <strong>{pkgNameMap[enrolledPkgId] || enrolledPkgId}</strong>!
@@ -100,7 +100,7 @@ function DashboardCoursesContent() {
           <button
             type="button"
             onClick={() => setDismissedToast(true)}
-            className="text-xs font-bold text-emerald-700 hover:text-emerald-900"
+            className="text-xs font-bold underline"
           >
             Dismiss
           </button>
@@ -108,15 +108,15 @@ function DashboardCoursesContent() {
       )}
 
       {/* Filters */}
-      <div className="flex flex-col gap-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs sm:flex-row sm:items-center sm:justify-between">
+      <div className="cb-pane flex flex-col gap-3 !rounded-2xl p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--cb-muted)]" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search courses or instructor..."
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none"
+            className="cb-input w-full py-2.5 pl-10 pr-4 text-sm"
           />
         </div>
 
@@ -130,10 +130,8 @@ function DashboardCoursesContent() {
               key={tab.id}
               type="button"
               onClick={() => setAccessFilter(tab.id)}
-              className={`min-h-[44px] flex-1 rounded-xl px-4 py-2 text-xs font-bold transition-colors sm:flex-none ${
-                accessFilter === tab.id
-                  ? "bg-indigo-600 text-white"
-                  : "border border-slate-200 bg-slate-50 text-slate-600 hover:text-slate-900"
+              className={`cb-btn min-h-[44px] flex-1 px-4 py-2 text-xs sm:flex-none ${
+                accessFilter === tab.id ? "cb-btn-ink" : "cb-btn-ghost"
               }`}
             >
               {tab.label}
@@ -148,7 +146,7 @@ function DashboardCoursesContent() {
           {[0, 1].map((idx) => (
             <div
               key={idx}
-              className="w-[84vw] max-w-[340px] shrink-0 snap-start overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-xs md:w-auto md:max-w-none md:shrink"
+              className="cb-pane w-[84vw] max-w-[340px] shrink-0 snap-start overflow-hidden md:w-auto md:max-w-none md:shrink"
             >
               <div className="skeleton-shimmer aspect-video w-full" />
               <div className="space-y-3 p-6">
@@ -160,23 +158,23 @@ function DashboardCoursesContent() {
           ))}
         </div>
       ) : filteredCourses.length === 0 ? (
-        <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center">
-          <BookOpen className="mx-auto h-8 w-8 text-slate-400" />
-          <p className="mt-3 text-base font-bold text-slate-900">
+        <div className="cb-pane border-dashed p-12 text-center">
+          <BookOpen className="mx-auto h-8 w-8 text-[var(--cb-muted)]" />
+          <p className="mt-3 text-base font-bold text-[var(--cb-text)]">
             No matching courses found
           </p>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-[var(--cb-muted)]">
             Try switching filter tabs or explore packages to unlock more tracks.
           </p>
         </div>
       ) : (
         <>
-          <div className="flex items-center justify-between text-xs font-semibold text-indigo-600 md:hidden">
+          <div className="flex items-center justify-between text-xs font-semibold text-[var(--cb-primary)] md:hidden">
             <span className="inline-flex items-center gap-1.5">
               <span>Swipe {filteredCourses.length} courses</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </span>
-            <span className="font-mono text-[11px] text-slate-500">
+            <span className="cb-tabular font-mono text-[11px] text-[var(--cb-muted)]">
               {mobileCourseIdx + 1} / {filteredCourses.length}
             </span>
           </div>
@@ -205,13 +203,13 @@ function DashboardCoursesContent() {
               return (
                 <div
                   key={course.id}
-                  className={`flex w-[84vw] max-w-[340px] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border bg-white shadow-[0_6px_24px_rgba(15,23,42,0.04)] transition-[border-color,box-shadow] md:w-auto md:max-w-none md:shrink ${
+                  className={`cb-pane flex w-[84vw] max-w-[340px] shrink-0 snap-start flex-col overflow-hidden transition-[border-color,box-shadow] md:w-auto md:max-w-none md:shrink ${
                     unlocked
-                      ? "border-slate-200/90 hover:border-indigo-300 hover:shadow-lg"
-                      : "border-slate-200/80"
+                      ? "hover:border-[color-mix(in_srgb,var(--cb-primary)_40%,var(--cb-line))]"
+                      : ""
                   }`}
                 >
-                <div className="relative aspect-video w-full overflow-hidden border-b border-slate-200/80 bg-gradient-to-br from-indigo-50 via-purple-50 to-slate-100">
+                <div className="relative aspect-video w-full overflow-hidden border-b border-[var(--cb-line)] bg-[var(--cb-well)]">
                   <SafeImage
                     src={course.thumbnail}
                     alt={course.title}
@@ -223,21 +221,21 @@ function DashboardCoursesContent() {
                     }`}
                     fallback={
                       <div className="flex h-full items-center justify-center">
-                        <BookOpen className="h-10 w-10 text-indigo-400/40" />
+                        <BookOpen className="h-10 w-10 text-[var(--cb-primary)] opacity-35" />
                       </div>
                     }
                   />
 
                   <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-2">
-                    <span className="rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold text-slate-700 shadow-2xs backdrop-blur-md">
+                    <span className="cb-pane-float rounded-full px-3 py-1 text-[11px] font-bold text-[var(--cb-text)]">
                       {course.level}
                     </span>
 
                     <span
-                      className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-bold shadow-2xs backdrop-blur-md ${
+                      className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-bold backdrop-blur-md ${
                         unlocked
-                          ? "bg-emerald-600 text-white"
-                          : "bg-white/95 text-amber-700 ring-1 ring-amber-200"
+                          ? "cb-badge-up bg-[var(--cb-float)]"
+                          : "cb-badge-warn bg-[var(--cb-float)]"
                       }`}
                     >
                       {unlocked ? (
@@ -256,50 +254,50 @@ function DashboardCoursesContent() {
                 </div>
 
                 <div className="flex flex-1 flex-col p-6">
-                  <h2 className="text-lg font-extrabold text-slate-900">
+                  <h2 className="text-lg font-extrabold text-[var(--cb-text)]">
                     {course.title}
                   </h2>
-                  <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                  <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[var(--cb-muted)]">
                     {course.description}
                   </p>
 
-                  <div className="mt-4 flex flex-wrap gap-3 text-xs font-medium text-slate-600">
+                  <div className="mt-4 flex flex-wrap gap-3 text-xs font-medium text-[var(--cb-muted)]">
                     <span className="inline-flex items-center gap-1.5">
-                      <User className="h-3.5 w-3.5 text-indigo-600" />
+                      <User className="h-3.5 w-3.5 text-[var(--cb-primary)]" />
                       {course.instructor}
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <Globe className="h-3.5 w-3.5 text-purple-600" />
+                      <Globe className="h-3.5 w-3.5 text-[var(--cb-accent-2)]" />
                       {course.language}
                     </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <Clock className="h-3.5 w-3.5 text-amber-500" />
+                    <span className="cb-tabular inline-flex items-center gap-1.5">
+                      <Clock className="h-3.5 w-3.5 text-[var(--cb-warn)]" />
                       {course.duration}
                     </span>
                   </div>
 
                   {unlocked ? (
                     <div className="mt-5">
-                      <div className="flex justify-between text-xs text-slate-500">
-                        <span>
+                      <div className="flex justify-between text-xs text-[var(--cb-muted)]">
+                        <span className="cb-tabular">
                           {progress.completedCount} / {progress.totalLessons}{" "}
                           lessons completed
                         </span>
-                        <span className="font-mono font-bold text-indigo-600">
+                        <span className="cb-tabular font-mono font-bold text-[var(--cb-primary)]">
                           {progress.percent}%
                         </span>
                       </div>
-                      <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                      <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[var(--cb-well)] ring-1 ring-[var(--cb-line)]">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-indigo-600 to-emerald-500"
+                          className="h-full rounded-full bg-gradient-to-r from-[var(--cb-primary)] to-[var(--cb-up)]"
                           style={{ width: `${progress.percent}%` }}
                         />
                       </div>
                     </div>
                   ) : (
-                    <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-600">
+                    <div className="cb-well mt-4 px-3.5 py-2.5 text-xs text-[var(--cb-muted)]">
                       Included in:{" "}
-                      <span className="font-bold text-amber-700">
+                      <span className="font-bold text-[var(--cb-warn)]">
                         {requiredNames.length > 0
                           ? requiredNames.join(", ")
                           : "Premium Packages"}
@@ -307,13 +305,13 @@ function DashboardCoursesContent() {
                     </div>
                   )}
 
-                  <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-slate-200/80 pt-4">
+                  <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-[var(--cb-line)] pt-4">
                     {unlocked ? (
                       <Link
                         href={`/dashboard/courses/${course.id}`}
-                        className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-4 py-2.5 text-xs font-bold text-white shadow-md hover:brightness-110"
+                        className="cb-btn cb-btn-primary flex-1 gap-2 px-4 py-2.5 text-xs font-bold"
                       >
-                        <Play className="h-3.5 w-3.5 fill-white" />
+                        <Play className="h-3.5 w-3.5 fill-current" />
                         <span>
                           {progress.completedCount > 0
                             ? "Continue Learning"
@@ -324,7 +322,7 @@ function DashboardCoursesContent() {
                       <>
                         <Link
                           href="/#packages"
-                          className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-4 py-2.5 text-xs font-extrabold text-white shadow-sm hover:brightness-110"
+                          className="cb-btn cb-badge-warn flex-1 gap-2 px-4 py-2.5 text-xs font-extrabold"
                         >
                           <Lock className="h-3.5 w-3.5" />
                           <span>Upgrade / Buy Package</span>
@@ -332,9 +330,9 @@ function DashboardCoursesContent() {
                         {freePreviewCount > 0 && (
                           <Link
                             href={`/dashboard/courses/${course.id}`}
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                            className="cb-btn cb-btn-ghost gap-1.5 px-3.5 py-2.5 text-xs"
                           >
-                            <Eye className="h-3.5 w-3.5 text-indigo-600" />
+                            <Eye className="h-3.5 w-3.5 text-[var(--cb-primary)]" />
                             <span>Free Preview</span>
                           </Link>
                         )}
@@ -360,8 +358,8 @@ function DashboardCoursesContent() {
                   <span
                     className={`block h-2 rounded-full transition-[width,background-color] duration-200 ${
                       mobileCourseIdx === idx
-                        ? "w-7 bg-indigo-600"
-                        : "w-2 bg-slate-300"
+                        ? "w-7 bg-[var(--cb-primary)]"
+                        : "w-2 bg-[var(--cb-line)]"
                     }`}
                   />
                 </button>
@@ -378,7 +376,7 @@ export default function DashboardCoursesPage() {
   return (
     <Suspense
       fallback={
-        <div className="py-16 text-center text-sm font-medium text-slate-500">
+        <div className="py-16 text-center text-sm font-medium text-[var(--cb-muted)]">
           Loading courses...
         </div>
       }

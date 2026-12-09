@@ -79,14 +79,16 @@ export default function CourseCurriculumEditorPage({ params }) {
 
   if (!loading && !course) {
     return (
-      <div className="rounded-3xl border border-slate-200 bg-white p-10 text-center shadow-xs">
-        <p className="text-lg font-bold text-slate-900">Course not found</p>
-        <p className="mt-1 text-sm text-slate-500">
+      <div className="cb-pane p-10 text-center">
+        <p className="text-lg font-bold text-[var(--cb-text)]">
+          Course not found
+        </p>
+        <p className="mt-1 text-sm text-[var(--cb-muted)]">
           This course may have been deleted or does not exist.
         </p>
         <Link
           href="/admin/courses"
-          className="mt-5 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white"
+          className="cb-btn cb-btn-ink mt-5 px-4 py-2 text-sm font-semibold"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Courses</span>
@@ -97,7 +99,7 @@ export default function CourseCurriculumEditorPage({ params }) {
 
   if (!course) {
     return (
-      <div className="py-16 text-center text-sm font-medium text-slate-500">
+      <div className="py-16 text-center text-sm font-medium text-[var(--cb-muted)]">
         Loading curriculum builder...
       </div>
     );
@@ -234,9 +236,9 @@ export default function CourseCurriculumEditorPage({ params }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/admin/courses"
-          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-xs hover:bg-slate-50"
+          className="cb-btn cb-btn-ghost px-3.5 py-2 text-xs font-semibold"
         >
-          <ArrowLeft className="h-4 w-4 text-indigo-600" />
+          <ArrowLeft className="h-4 w-4 text-[var(--cb-primary)]" />
           <span>Back to Courses</span>
         </Link>
 
@@ -251,8 +253,8 @@ export default function CourseCurriculumEditorPage({ params }) {
             }
             className={`rounded-xl px-4 py-2 text-xs font-bold transition-colors ${
               course.published
-                ? "border border-emerald-200 bg-emerald-50 text-emerald-700"
-                : "border border-slate-200 bg-white text-slate-600"
+                ? "cb-badge-up border border-[var(--cb-up)]/35"
+                : "cb-btn cb-btn-ghost"
             }`}
           >
             {course.published ? "Published" : "Draft"}
@@ -261,32 +263,32 @@ export default function CourseCurriculumEditorPage({ params }) {
           <button
             type="button"
             onClick={() => setCourseModalOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 shadow-xs hover:bg-slate-50"
+            className="cb-btn cb-btn-ghost px-4 py-2 text-xs font-bold"
           >
-            <Edit3 className="h-3.5 w-3.5 text-indigo-600" />
+            <Edit3 className="h-3.5 w-3.5 text-[var(--cb-primary)]" />
             <span>Edit Course Info</span>
           </button>
         </div>
       </div>
 
       {toast && (
-        <div className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
-          <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+        <div className="flex items-center gap-2 rounded-2xl border border-[var(--cb-line)] bg-[var(--cb-up-soft)] px-4 py-3 text-sm font-medium text-[var(--cb-up)]">
+          <CheckCircle2 className="h-4 w-4" />
           <span>{toast}</span>
         </div>
       )}
 
       {error && (
-        <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700">
+        <div className="rounded-2xl border border-[var(--cb-line)] bg-[var(--cb-down-soft)] px-4 py-3 text-sm font-medium text-[var(--cb-down)]">
           {error}
         </div>
       )}
 
-      <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-xs">
+      <div className="cb-pane p-6">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
           <div>
-            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-              <span className="font-bold text-indigo-600">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--cb-muted)]">
+              <span className="font-bold text-[var(--cb-primary)]">
                 {course.instructor}
               </span>
               <span>•</span>
@@ -294,41 +296,38 @@ export default function CourseCurriculumEditorPage({ params }) {
               <span>•</span>
               <span>{course.level}</span>
               <span>•</span>
-              <span>{course.duration}</span>
+              <span className="cb-tabular">{course.duration}</span>
             </div>
-            <h1 className="mt-2 text-2xl font-extrabold text-slate-900">
+            <h1 className="mt-2 text-2xl font-extrabold text-[var(--cb-text)]">
               {course.title}
             </h1>
-            <p className="mt-1.5 max-w-3xl text-sm text-slate-600">
+            <p className="mt-1.5 max-w-3xl text-sm text-[var(--cb-muted)]">
               {course.description}
             </p>
             <div className="mt-3 flex flex-wrap gap-1.5">
               {(course.assignedPackages || []).map((pkgId) => (
-                <span
-                  key={pkgId}
-                  className="rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-[11px] font-bold text-indigo-700"
-                >
+                <span key={pkgId} className="cb-badge cb-badge-primary">
                   Unlocked in {pkgNameById[pkgId] || pkgId}
                 </span>
               ))}
             </div>
           </div>
 
-          <div className="flex shrink-0 gap-4 rounded-2xl border border-slate-200 bg-slate-50 px-5 py-4 text-center">
+          <div className="cb-well flex shrink-0 gap-4 px-5 py-4 text-center">
             <div>
-              <p className="text-2xl font-extrabold text-slate-900">
+              <p className="cb-tabular text-2xl font-extrabold text-[var(--cb-text)]">
                 {modules.length}
               </p>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--cb-muted)]">
                 Modules
               </p>
             </div>
-            <div className="w-px bg-slate-200" />
+            <div className="w-px bg-[var(--cb-line)]" />
             <div>
-              <p className="text-2xl font-extrabold text-indigo-600">
+              <p className="cb-tabular text-2xl font-extrabold text-[var(--cb-primary)]">
                 {totalLessons}
               </p>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--cb-muted)]">
                 Videos
               </p>
             </div>
@@ -338,19 +337,19 @@ export default function CourseCurriculumEditorPage({ params }) {
 
       <form
         onSubmit={handleAddModule}
-        className="flex flex-col gap-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs sm:flex-row"
+        className="cb-pane flex flex-col gap-3 p-4 sm:flex-row"
       >
         <input
           type="text"
           value={newModuleTitle}
           onChange={(e) => setNewModuleTitle(e.target.value)}
           placeholder="New module title (e.g. Module 2: Scaling Winning Ad Sets)..."
-          className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none"
+          className="cb-input flex-1 px-4 py-2.5 text-sm"
         />
         <button
           type="submit"
           disabled={!newModuleTitle.trim() || saving}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:brightness-110 disabled:opacity-50"
+          className="cb-btn cb-btn-primary px-5 py-2.5 text-sm font-bold disabled:opacity-50"
         >
           <Plus className="h-4 w-4" />
           <span>Add Module</span>
@@ -359,7 +358,7 @@ export default function CourseCurriculumEditorPage({ params }) {
 
       <div className="space-y-5">
         {modules.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
+          <div className="cb-pane border-dashed p-10 text-center text-sm text-[var(--cb-muted)]">
             No curriculum modules yet. Create your first module above to start
             uploading lessons.
           </div>
@@ -378,18 +377,18 @@ export default function CourseCurriculumEditorPage({ params }) {
                     setDragModuleIdx(null);
                   }
                 }}
-                className="rounded-3xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6"
+                className="cb-pane p-5 sm:p-6"
               >
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 pb-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--cb-line)] pb-4">
                   <div className="flex min-w-0 flex-1 items-center gap-3">
                     <span
                       title="Drag to reorder module"
-                      className="cursor-grab text-slate-400 hover:text-slate-700"
+                      className="cursor-grab text-[var(--cb-muted)] hover:text-[var(--cb-text)]"
                     >
                       <GripVertical className="h-5 w-5" />
                     </span>
 
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--cb-well)] text-[var(--cb-primary)] ring-1 ring-[var(--cb-line)]">
                       <Layers className="h-4 w-4" />
                     </div>
 
@@ -401,22 +400,22 @@ export default function CourseCurriculumEditorPage({ params }) {
                           onChange={(e) =>
                             setEditingModuleTitle(e.target.value)
                           }
-                          className="flex-1 rounded-lg border border-indigo-500 bg-slate-50 px-3 py-1.5 text-sm font-bold text-slate-900 focus:outline-none"
+                          className="cb-input flex-1 px-3 py-1.5 text-sm font-bold"
                         />
                         <button
                           type="button"
                           onClick={() => handleSaveModuleTitle(mod.id)}
-                          className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white"
+                          className="cb-btn cb-btn-primary px-3 py-1.5 text-xs font-bold"
                         >
                           Save
                         </button>
                       </div>
                     ) : (
                       <div className="min-w-0">
-                        <h2 className="truncate text-base font-extrabold text-slate-900 sm:text-lg">
+                        <h2 className="truncate text-base font-extrabold text-[var(--cb-text)] sm:text-lg">
                           {mod.title}
                         </h2>
-                        <p className="text-xs text-slate-500">
+                        <p className="cb-tabular text-xs text-[var(--cb-muted)]">
                           {lessons.length} video lesson
                           {lessons.length === 1 ? "" : "s"}
                         </p>
@@ -430,7 +429,7 @@ export default function CourseCurriculumEditorPage({ params }) {
                       disabled={mIdx === 0}
                       onClick={() => handleReorderModule(mIdx, mIdx - 1)}
                       title="Move module up"
-                      className="rounded-lg border border-slate-200 bg-slate-50 p-1.5 text-slate-500 hover:text-slate-900 disabled:opacity-30"
+                      className="cb-btn cb-btn-ghost p-1.5 disabled:opacity-30"
                     >
                       <ArrowUp className="h-4 w-4" />
                     </button>
@@ -439,7 +438,7 @@ export default function CourseCurriculumEditorPage({ params }) {
                       disabled={mIdx === modules.length - 1}
                       onClick={() => handleReorderModule(mIdx, mIdx + 1)}
                       title="Move module down"
-                      className="rounded-lg border border-slate-200 bg-slate-50 p-1.5 text-slate-500 hover:text-slate-900 disabled:opacity-30"
+                      className="cb-btn cb-btn-ghost p-1.5 disabled:opacity-30"
                     >
                       <ArrowDown className="h-4 w-4" />
                     </button>
@@ -450,7 +449,7 @@ export default function CourseCurriculumEditorPage({ params }) {
                         setEditingModuleTitle(mod.title);
                       }}
                       title="Rename module"
-                      className="rounded-lg border border-slate-200 bg-slate-50 p-1.5 text-slate-500 hover:text-slate-900"
+                      className="cb-btn cb-btn-ghost p-1.5"
                     >
                       <Edit3 className="h-4 w-4" />
                     </button>
@@ -458,7 +457,7 @@ export default function CourseCurriculumEditorPage({ params }) {
                       type="button"
                       onClick={() => handleDeleteModule(mod)}
                       title="Delete module"
-                      className="rounded-lg border border-rose-200 bg-rose-50 p-1.5 text-rose-600 hover:bg-rose-100"
+                      className="rounded-lg border border-[var(--cb-line)] bg-[var(--cb-down-soft)] p-1.5 text-[var(--cb-down)] hover:brightness-105"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -472,7 +471,7 @@ export default function CourseCurriculumEditorPage({ params }) {
                           lesson: null,
                         })
                       }
-                      className="ml-1 inline-flex items-center gap-1.5 rounded-xl bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 ring-1 ring-indigo-200 hover:bg-indigo-600 hover:text-white"
+                      className="cb-btn cb-btn-ink ml-1 px-3 py-1.5 text-xs font-bold"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       <span>Add Video</span>
@@ -482,37 +481,39 @@ export default function CourseCurriculumEditorPage({ params }) {
 
                 <div className="mt-4 space-y-2.5">
                   {lessons.length === 0 ? (
-                    <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 px-4 py-6 text-center text-xs text-slate-500">
+                    <div className="cb-well border-dashed px-4 py-6 text-center text-xs text-[var(--cb-muted)]">
                       No video lessons inside this module yet. Click{" "}
-                      <strong className="text-indigo-600">Add Video</strong> to
-                      upload or attach a lesson.
+                      <strong className="text-[var(--cb-primary)]">
+                        Add Video
+                      </strong>{" "}
+                      to upload or attach a lesson.
                     </div>
                   ) : (
                     lessons.map((lesson, lIdx) => (
                       <div
                         key={lesson.id}
-                        className="flex flex-col justify-between gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5 transition-colors hover:border-indigo-300 sm:flex-row sm:items-center"
+                        className="cb-well flex flex-col justify-between gap-3 p-3.5 transition-colors hover:border-[var(--cb-primary)]/40 sm:flex-row sm:items-center"
                       >
                         <div className="flex min-w-0 items-center gap-3">
-                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white font-mono text-xs font-bold text-slate-600">
+                          <span className="cb-tabular flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[var(--cb-line)] bg-[var(--cb-float)] font-mono text-xs font-bold text-[var(--cb-text)]">
                             {mIdx + 1}.{lIdx + 1}
                           </span>
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
-                              <p className="truncate text-sm font-bold text-slate-900">
+                              <p className="truncate text-sm font-bold text-[var(--cb-text)]">
                                 {lesson.title}
                               </p>
                               {lesson.isFreePreview && (
-                                <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700 ring-1 ring-amber-200">
+                                <span className="cb-badge cb-badge-warn text-[10px]">
                                   <Eye className="h-2.5 w-2.5" />
                                   Free Preview
                                 </span>
                               )}
                             </div>
 
-                            <div className="mt-1 flex flex-wrap items-center gap-3 text-[11px] text-slate-500">
-                              <span className="inline-flex items-center gap-1">
-                                <Video className="h-3 w-3 text-indigo-600" />
+                            <div className="mt-1 flex flex-wrap items-center gap-3 text-[11px] text-[var(--cb-muted)]">
+                              <span className="cb-tabular inline-flex items-center gap-1">
+                                <Video className="h-3 w-3 text-[var(--cb-primary)]" />
                                 {lesson.duration}
                               </span>
                               <span>
@@ -523,7 +524,7 @@ export default function CourseCurriculumEditorPage({ params }) {
                                     : "Video not attached yet"}
                               </span>
                               {lesson.resourceUrl && (
-                                <span className="inline-flex items-center gap-1 font-medium text-emerald-700">
+                                <span className="inline-flex items-center gap-1 font-medium text-[var(--cb-up)]">
                                   <FileText className="h-3 w-3" />
                                   {lesson.resourceLabel || "PDF Attached"}
                                 </span>
@@ -536,9 +537,9 @@ export default function CourseCurriculumEditorPage({ params }) {
                           <button
                             type="button"
                             onClick={() => setPreviewLesson(lesson)}
-                            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-3 py-1.5 text-xs font-bold text-white shadow-2xs hover:brightness-110"
+                            className="cb-btn cb-btn-primary px-3 py-1.5 text-xs font-bold"
                           >
-                            <Play className="h-3 w-3 fill-white" />
+                            <Play className="h-3 w-3 fill-current" />
                             <span>Preview</span>
                           </button>
 
@@ -550,8 +551,8 @@ export default function CourseCurriculumEditorPage({ params }) {
                             title="Toggle Free Preview"
                             className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold ${
                               lesson.isFreePreview
-                                ? "border-amber-200 bg-amber-50 text-amber-700"
-                                : "border-slate-200 bg-white text-slate-500 hover:text-slate-900"
+                                ? "cb-badge-warn border-[var(--cb-warn)]/35"
+                                : "border-[var(--cb-line)] bg-[var(--cb-float)] text-[var(--cb-muted)] hover:text-[var(--cb-text)]"
                             }`}
                           >
                             Previewable
@@ -564,7 +565,7 @@ export default function CourseCurriculumEditorPage({ params }) {
                               handleMoveLesson(mod.id, lIdx, lIdx - 1)
                             }
                             title="Move up"
-                            className="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-500 hover:text-slate-900 disabled:opacity-30"
+                            className="cb-btn cb-btn-ghost p-1.5 disabled:opacity-30"
                           >
                             <ArrowUp className="h-3.5 w-3.5" />
                           </button>
@@ -575,7 +576,7 @@ export default function CourseCurriculumEditorPage({ params }) {
                               handleMoveLesson(mod.id, lIdx, lIdx + 1)
                             }
                             title="Move down"
-                            className="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-500 hover:text-slate-900 disabled:opacity-30"
+                            className="cb-btn cb-btn-ghost p-1.5 disabled:opacity-30"
                           >
                             <ArrowDown className="h-3.5 w-3.5" />
                           </button>
@@ -591,7 +592,7 @@ export default function CourseCurriculumEditorPage({ params }) {
                               })
                             }
                             title="Edit lesson"
-                            className="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-600 hover:text-slate-900"
+                            className="cb-btn cb-btn-ghost p-1.5"
                           >
                             <Edit3 className="h-3.5 w-3.5" />
                           </button>
@@ -600,7 +601,7 @@ export default function CourseCurriculumEditorPage({ params }) {
                             type="button"
                             onClick={() => handleDeleteLesson(mod.id, lesson)}
                             title="Delete lesson"
-                            className="rounded-lg border border-rose-200 bg-rose-50 p-1.5 text-rose-600 hover:bg-rose-100"
+                            className="rounded-lg border border-[var(--cb-line)] bg-[var(--cb-down-soft)] p-1.5 text-[var(--cb-down)] hover:brightness-105"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>

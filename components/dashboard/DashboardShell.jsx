@@ -16,6 +16,7 @@ import {
   User,
   X,
 } from "lucide-react";
+import CorbelThemeControls from "@/components/shared/CorbelThemeControls";
 import { ProtectedRoute, useAuth } from "@/context/AuthContext";
 import { siteConfig } from "@/data/siteData";
 import { getPurchasedPackageDetails } from "@/lib/lmsHelpers";
@@ -68,7 +69,7 @@ function DashboardShellInner({ children }) {
     <div className="flex h-full flex-col justify-between p-5">
       <div>
         <Link href="/" className="flex items-center gap-3 px-2 py-1">
-          <div className="h-9 w-9 overflow-hidden rounded-xl shadow-xs ring-1 ring-slate-200">
+          <div className="h-9 w-9 overflow-hidden rounded-xl shadow-xs ring-1 ring-[var(--cb-line)]">
             <Image
               src={siteConfig.logo}
               alt={siteConfig.brandName}
@@ -78,11 +79,11 @@ function DashboardShellInner({ children }) {
             />
           </div>
           <div>
-            <span className="block text-base font-extrabold tracking-tight text-slate-900">
+            <span className="block text-base font-extrabold tracking-tight text-[var(--cb-text)]">
               {siteConfig.brandName}
             </span>
-            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-indigo-600">
-              <Sparkles className="h-3 w-3 text-amber-500" />
+            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--cb-primary)]">
+              <Sparkles className="h-3 w-3 text-[var(--cb-warn)]" />
               Learning Portal
             </span>
           </div>
@@ -97,16 +98,18 @@ function DashboardShellInner({ children }) {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileNavOpen(false)}
-                className={`group flex min-h-[44px] items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${active
-                  ? "bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200/80"
-                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-                  }`}
+                className={`group flex min-h-[44px] items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all ${
+                  active
+                    ? "bg-[var(--cb-well)] text-[var(--cb-primary)] ring-1 ring-[var(--cb-line)]"
+                    : "text-[var(--cb-muted)] hover:bg-[var(--cb-well)] hover:text-[var(--cb-text)]"
+                }`}
               >
                 <Icon
-                  className={`h-4 w-4 shrink-0 ${active
-                    ? "text-indigo-600"
-                    : "text-indigo-500/80 group-hover:text-indigo-600"
-                    }`}
+                  className={`h-4 w-4 shrink-0 ${
+                    active
+                      ? "text-[var(--cb-primary)]"
+                      : "text-[var(--cb-muted)] group-hover:text-[var(--cb-primary)]"
+                  }`}
                 />
                 <span>{item.label}</span>
               </Link>
@@ -115,23 +118,23 @@ function DashboardShellInner({ children }) {
         </nav>
       </div>
 
-      <div className="space-y-2.5 border-t border-slate-200/80 pt-5">
+      <div className="space-y-2.5 border-t border-[var(--cb-line)] pt-5">
         {isApprovedAdmin(userProfile) && (
           <Link
             href="/admin"
-            className="flex w-full items-center justify-between rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs font-bold text-amber-800 transition-colors hover:bg-amber-100"
+            className="flex w-full items-center justify-between rounded-xl border border-[var(--cb-line)] bg-[var(--cb-warn-soft)] px-3.5 py-2.5 text-xs font-bold text-[var(--cb-warn)] transition-colors hover:brightness-105"
           >
             <span>Owner Admin CMS</span>
-            <ShieldCheck className="h-3.5 w-3.5 text-amber-600" />
+            <ShieldCheck className="h-3.5 w-3.5" />
           </Link>
         )}
 
         <Link
           href="/#packages"
-          className="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:text-indigo-700"
+          className="cb-btn cb-btn-ghost w-full justify-between px-3.5 py-2.5 text-xs"
         >
           <span>Browse Packages</span>
-          <Compass className="h-3.5 w-3.5 text-indigo-600" />
+          <Compass className="h-3.5 w-3.5 text-[var(--cb-primary)]" />
         </Link>
 
         <button
@@ -140,7 +143,7 @@ function DashboardShellInner({ children }) {
             await logout();
             router.replace("/login");
           }}
-          className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-600 transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700"
+          className="flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--cb-line)] bg-[var(--cb-glass-2)] px-3.5 py-2.5 text-xs font-semibold text-[var(--cb-muted)] transition-colors hover:border-[var(--cb-down)] hover:bg-[var(--cb-down-soft)] hover:text-[var(--cb-down)]"
         >
           <LogOut className="h-3.5 w-3.5" />
           <span>Sign Out</span>
@@ -150,8 +153,8 @@ function DashboardShellInner({ children }) {
   );
 
   return (
-    <div className="flex min-h-screen bg-[#F8FAFC] text-slate-900">
-      <aside className="sticky top-0 hidden h-screen w-68 shrink-0 border-r border-slate-200/90 bg-white shadow-[1px_0_16px_rgba(15,23,42,0.03)] lg:block">
+    <div className="flex min-h-screen bg-transparent text-[var(--cb-text)]">
+      <aside className="sticky top-0 hidden h-screen w-68 shrink-0 border-r border-[var(--cb-line)] bg-[var(--cb-float)] backdrop-blur-2xl lg:block">
         {SidebarContent}
       </aside>
 
@@ -162,15 +165,15 @@ function DashboardShellInner({ children }) {
           aria-modal="true"
         >
           <div
-            className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs"
+            className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"
             onClick={() => setMobileNavOpen(false)}
           />
-          <aside className="relative z-10 w-72 max-w-[85vw] overflow-y-auto border-r border-slate-200 bg-white shadow-2xl">
+          <aside className="relative z-10 w-72 max-w-[85vw] overflow-y-auto border-r border-[var(--cb-line)] bg-[var(--cb-float)] shadow-2xl backdrop-blur-2xl">
             <button
               type="button"
               onClick={() => setMobileNavOpen(false)}
               aria-label="Close sidebar"
-              className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:text-slate-900"
+              className="cb-btn cb-btn-ghost absolute right-3 top-3 h-11 w-11 p-0"
             >
               <X className="h-4 w-4" />
             </button>
@@ -180,36 +183,38 @@ function DashboardShellInner({ children }) {
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b border-slate-200/80 bg-white/90 px-4 backdrop-blur-xl sm:px-8">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b border-[var(--cb-line)] bg-[var(--cb-float)] px-4 backdrop-blur-2xl sm:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileNavOpen(true)}
               aria-label="Open student menu"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 lg:hidden"
+              className="cb-btn cb-btn-ghost h-11 w-11 shrink-0 p-0 lg:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
             <div className="min-w-0">
-              <p className="truncate text-sm font-bold text-slate-900 sm:text-base">
+              <p className="truncate text-sm font-bold text-[var(--cb-text)] sm:text-base">
                 {activeNav.label}
               </p>
-              <p className="hidden text-[11px] font-medium text-slate-500 sm:block">
+              <p className="hidden text-[11px] font-medium text-[var(--cb-muted)] sm:block">
                 Welcome back, {userProfile?.name || user?.email}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 sm:gap-2.5">
+            <CorbelThemeControls compact />
+
             {primaryPackage ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700">
-                <Sparkles className="h-3.5 w-3.5 text-amber-500" />
+              <span className="cb-badge cb-badge-primary hidden sm:inline-flex">
+                <Sparkles className="h-3.5 w-3.5 text-[var(--cb-warn)]" />
                 <span>{primaryPackage.name}</span>
               </span>
             ) : (
               <Link
                 href="/#packages"
-                className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700 hover:bg-amber-100"
+                className="cb-badge cb-badge-warn hidden hover:brightness-105 sm:inline-flex"
               >
                 <span>Free Plan • Upgrade</span>
                 <ExternalLink className="h-3 w-3" />
@@ -218,9 +223,9 @@ function DashboardShellInner({ children }) {
 
             <Link
               href="/dashboard/profile"
-              className="hidden items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 sm:inline-flex"
+              className="cb-btn cb-btn-ghost hidden px-3 py-1.5 text-xs sm:inline-flex"
             >
-              <User className="h-3.5 w-3.5 text-indigo-600" />
+              <User className="h-3.5 w-3.5 text-[var(--cb-primary)]" />
               <span className="max-w-[120px] truncate">
                 {userProfile?.name || "Student"}
               </span>

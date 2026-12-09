@@ -15,6 +15,7 @@ import {
   UserCheck,
   X,
 } from "lucide-react";
+import CorbelThemeControls from "@/components/shared/CorbelThemeControls";
 import { useAuth } from "@/context/AuthContext";
 import { isApprovedAdmin } from "@/lib/rbac";
 import {
@@ -68,7 +69,7 @@ export default function Navbar({
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-indigo-200/60 bg-white/80 shadow-[0_4px_24px_rgba(79,70,229,0.05)] backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-[var(--cb-line)] bg-[var(--cb-float)] shadow-sm backdrop-blur-2xl">
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <a
@@ -76,7 +77,7 @@ export default function Navbar({
           className="group flex items-center gap-3 focus:outline-none"
           aria-label={`${siteConfig.brandName} home`}
         >
-          <div className="relative h-9 w-9 overflow-hidden rounded-xl shadow-sm ring-1 ring-slate-200 transition-transform duration-200 group-hover:scale-105">
+          <div className="relative h-9 w-9 overflow-hidden rounded-xl border border-[var(--cb-line)] shadow-sm transition-transform duration-200 group-hover:scale-105">
             <Image
               src={siteConfig.logo}
               alt={`${siteConfig.brandName} logo`}
@@ -88,10 +89,10 @@ export default function Navbar({
             />
           </div>
           <div className="flex flex-col">
-            <span className="text-lg font-extrabold tracking-tight text-slate-900">
+            <span className="text-lg font-extrabold tracking-tight text-[var(--cb-text)]">
               {siteConfig.brandName}
             </span>
-            <span className="hidden text-[10px] font-semibold uppercase tracking-widest text-indigo-600 sm:block">
+            <span className="hidden text-[10px] font-semibold uppercase tracking-widest text-[var(--cb-primary)] sm:block">
               Skill &amp; Creator Hub
             </span>
           </div>
@@ -109,24 +110,24 @@ export default function Navbar({
               type="button"
               onClick={() => setMegaMenuOpen((prev) => !prev)}
               aria-expanded={megaMenuOpen}
-              className="flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 hover:text-indigo-700"
+              className="flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold text-[var(--cb-muted)] transition-colors hover:bg-[var(--cb-well)] hover:text-[var(--cb-text)]"
             >
               <span>Packages</span>
               <ChevronDown
-                className={`h-4 w-4 text-slate-400 transition-transform duration-200 ${
-                  megaMenuOpen ? "rotate-180 text-indigo-600" : ""
+                className={`h-4 w-4 text-[var(--cb-muted)] transition-transform duration-200 ${
+                  megaMenuOpen ? "rotate-180 text-[var(--cb-primary)]" : ""
                 }`}
               />
             </button>
 
             {megaMenuOpen && (
               <div className="absolute left-1/2 top-full w-[min(680px,calc(100vw-2rem))] -translate-x-1/2 pt-3">
-                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white/98 p-5 shadow-2xl shadow-slate-900/10 backdrop-blur-2xl">
+                <div className="cb-pane-float overflow-hidden p-5">
                   <div className="grid grid-cols-2 gap-5">
                     {packageCategories.map((category, idx) => (
                       <div
                         key={category.id}
-                        className="rounded-xl border border-slate-200/80 bg-slate-50/80 p-4"
+                        className="cb-well p-4"
                       >
                         <button
                           type="button"
@@ -134,41 +135,41 @@ export default function Navbar({
                           className="group mb-3 flex w-full items-start justify-between text-left"
                         >
                           <div>
-                            <div className="flex items-center gap-2 text-sm font-bold text-slate-900 group-hover:text-indigo-600">
+                            <div className="flex items-center gap-2 text-sm font-bold text-[var(--cb-text)] group-hover:text-[var(--cb-primary)]">
                               {idx === 0 ? (
-                                <Layers className="h-4 w-4 text-indigo-600" />
+                                <Layers className="h-4 w-4 text-[var(--cb-primary)]" />
                               ) : (
-                                <TrendingUp className="h-4 w-4 text-amber-600" />
+                                <TrendingUp className="h-4 w-4 text-[var(--cb-warn)]" />
                               )}
                               <span>{category.label}</span>
                             </div>
-                            <p className="mt-1 text-xs leading-relaxed text-slate-500">
+                            <p className="mt-1 text-xs leading-relaxed text-[var(--cb-muted)]">
                               {category.shortDesc}
                             </p>
                           </div>
-                          <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-indigo-600" />
+                          <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-[var(--cb-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--cb-primary)]" />
                         </button>
 
-                        <div className="space-y-1.5 border-t border-slate-200/80 pt-3">
+                        <div className="space-y-1.5 border-t border-[var(--cb-line)] pt-3">
                           {category.packages.map((pkg) => (
                             <button
                               key={pkg.id}
                               type="button"
                               onClick={() => handlePackageNavigate(category.id)}
-                              className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left transition-colors hover:bg-white hover:shadow-xs"
+                              className="flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-[var(--cb-glass-3)]"
                             >
                               <div className="flex items-center gap-2">
-                                <span className="text-sm font-semibold text-slate-700">
+                                <span className="text-sm font-semibold text-[var(--cb-text)]">
                                   {pkg.name}
                                 </span>
                                 {pkg.popular && (
-                                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700 ring-1 ring-amber-200">
+                                  <span className="cb-badge-warn inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold">
                                     <Sparkles className="h-2.5 w-2.5" />
                                     Popular
                                   </span>
                                 )}
                               </div>
-                              <span className="text-xs font-bold text-indigo-600">
+                              <span className="cb-tabular text-xs font-bold text-[var(--cb-primary)]">
                                 {pkg.price}
                               </span>
                             </button>
@@ -186,7 +187,7 @@ export default function Navbar({
             <a
               key={link.label}
               href={link.href}
-              className="rounded-lg px-3.5 py-2 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
+              className="rounded-full px-3.5 py-2 text-sm font-semibold text-[var(--cb-muted)] transition-colors hover:bg-[var(--cb-well)] hover:text-[var(--cb-text)]"
             >
               {link.label}
             </a>
@@ -194,22 +195,23 @@ export default function Navbar({
         </nav>
 
         {/* Desktop CTAs */}
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-2.5 lg:flex">
+          <CorbelThemeControls />
           {loading ? (
             <div
               aria-label="Checking session"
               className="flex items-center gap-2"
             >
-              <div className="h-9 w-28 animate-pulse rounded-xl border border-slate-200 bg-slate-100" />
-              <div className="h-9 w-20 animate-pulse rounded-xl border border-slate-200 bg-slate-100" />
+              <div className="skeleton-shimmer h-9 w-28 rounded-full border border-[var(--cb-line)]" />
+              <div className="skeleton-shimmer h-9 w-20 rounded-full border border-[var(--cb-line)]" />
             </div>
           ) : user ? (
             <>
               <Link
                 href="/dashboard"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-4 py-2 text-xs font-bold text-white shadow-sm shadow-indigo-600/20 hover:brightness-110"
+                className="cb-btn cb-btn-ink gap-2 px-4 py-2 text-xs"
               >
-                <UserCheck className="h-4 w-4 text-emerald-300" />
+                <UserCheck className="h-4 w-4 text-[var(--cb-up)]" />
                 <span className="max-w-[130px] truncate">
                   {userProfile?.name || "Dashboard"}
                 </span>
@@ -217,7 +219,7 @@ export default function Navbar({
               {isApprovedAdmin(userProfile) && (
                 <Link
                   href="/admin"
-                  className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-700 hover:bg-amber-100"
+                  className="cb-badge-warn cb-btn px-3 py-2 text-xs"
                 >
                   Admin
                 </Link>
@@ -225,9 +227,9 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={logout}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-slate-900"
+                className="cb-btn cb-btn-ghost gap-1.5 px-3.5 py-2 text-xs"
               >
-                <LogOut className="h-3.5 w-3.5 text-rose-500" />
+                <LogOut className="h-3.5 w-3.5 text-[var(--cb-down)]" />
                 <span>Sign Out</span>
               </button>
             </>
@@ -235,14 +237,14 @@ export default function Navbar({
             <>
               <Link
                 href="/login"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-2xs transition-all hover:border-indigo-300 hover:bg-indigo-50/40 hover:text-indigo-700"
+                className="cb-btn cb-btn-ghost gap-2 px-4 py-2 text-sm"
               >
-                <LogIn className="h-4 w-4 text-indigo-600" />
+                <LogIn className="h-4 w-4 text-[var(--cb-primary)]" />
                 <span>Login</span>
               </Link>
               <Link
                 href="/register"
-                className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-indigo-600/20 transition-all hover:scale-[1.02] hover:shadow-lg hover:shadow-indigo-600/25 hover:brightness-110"
+                className="cb-btn cb-btn-ink group gap-2 px-4 py-2 text-sm"
               >
                 <span>Register Now</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -251,46 +253,49 @@ export default function Navbar({
           )}
         </div>
 
-        {/* Mobile Menu Button */}
-        <button
-          type="button"
-          onClick={() => setMobileMenuOpen((prev) => !prev)}
-          aria-label="Toggle navigation menu"
-          aria-expanded={mobileMenuOpen}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 transition-colors hover:bg-slate-100 lg:hidden"
-        >
-          {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        {/* Mobile Controls + Menu Button */}
+        <div className="flex items-center gap-2 lg:hidden">
+          <CorbelThemeControls compact />
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
+            className="cb-btn cb-btn-ghost h-11 w-11 p-0"
+          >
+            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-slate-200 bg-white/98 px-4 pb-6 pt-4 shadow-xl backdrop-blur-2xl lg:hidden">
+        <div className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-[var(--cb-line)] bg-[var(--cb-float)] px-4 pb-6 pt-4 shadow-xl backdrop-blur-2xl lg:hidden">
           <div className="space-y-3">
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+            <div className="cb-well p-3">
               <button
                 type="button"
                 onClick={() => setMobilePackagesOpen((prev) => !prev)}
-                className="flex min-h-[44px] w-full items-center justify-between text-sm font-bold text-slate-900"
+                className="flex min-h-[44px] w-full items-center justify-between text-sm font-bold text-[var(--cb-text)]"
               >
                 <span>Packages</span>
                 <ChevronDown
-                  className={`h-4 w-4 text-slate-500 transition-transform ${
+                  className={`h-4 w-4 text-[var(--cb-muted)] transition-transform ${
                     mobilePackagesOpen ? "rotate-180" : ""
                   }`}
                 />
               </button>
               {mobilePackagesOpen && (
-                <div className="mt-2 space-y-2 border-t border-slate-200 pt-3">
+                <div className="mt-2 space-y-2 border-t border-[var(--cb-line)] pt-3">
                   {packageCategories.map((category) => (
                     <button
                       key={category.id}
                       type="button"
                       onClick={() => handlePackageNavigate(category.id)}
-                      className="flex min-h-[44px] w-full items-center justify-between rounded-lg bg-white px-3 py-2 text-left text-sm font-medium text-slate-700 ring-1 ring-slate-200/70 hover:bg-indigo-50/50"
+                      className="flex min-h-[44px] w-full items-center justify-between rounded-xl border border-[var(--cb-line)] bg-[var(--cb-glass-2)] px-3 py-2 text-left text-sm font-medium text-[var(--cb-text)] hover:bg-[var(--cb-glass-3)]"
                     >
                       <span>{category.label}</span>
-                      <ArrowRight className="h-4 w-4 text-indigo-600" />
+                      <ArrowRight className="h-4 w-4 text-[var(--cb-primary)]" />
                     </button>
                   ))}
                 </div>
@@ -303,7 +308,7 @@ export default function Navbar({
                   key={link.label}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex min-h-[44px] items-center rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100 hover:text-slate-900"
+                  className="flex min-h-[44px] items-center rounded-xl px-3 py-2.5 text-sm font-semibold text-[var(--cb-muted)] hover:bg-[var(--cb-well)] hover:text-[var(--cb-text)]"
                 >
                   {link.label}
                 </a>
@@ -311,16 +316,16 @@ export default function Navbar({
             </div>
 
             {loading ? (
-              <div className="grid grid-cols-2 gap-3 border-t border-slate-200 pt-3">
-                <div className="h-10 animate-pulse rounded-xl border border-slate-200 bg-slate-100" />
-                <div className="h-10 animate-pulse rounded-xl border border-slate-200 bg-slate-100" />
+              <div className="grid grid-cols-2 gap-3 border-t border-[var(--cb-line)] pt-3">
+                <div className="skeleton-shimmer h-10 rounded-full border border-[var(--cb-line)]" />
+                <div className="skeleton-shimmer h-10 rounded-full border border-[var(--cb-line)]" />
               </div>
             ) : user ? (
-              <div className="space-y-2 border-t border-slate-200 pt-3">
+              <div className="space-y-2 border-t border-[var(--cb-line)] pt-3">
                 <Link
                   href="/dashboard"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex w-full items-center justify-between rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-3.5 py-2.5 text-sm font-bold text-white"
+                  className="cb-btn cb-btn-ink w-full justify-between px-4 py-2.5 text-sm"
                 >
                   <span>My Learning Dashboard</span>
                   <ArrowRight className="h-4 w-4" />
@@ -329,7 +334,7 @@ export default function Navbar({
                   <Link
                     href="/admin"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block w-full rounded-xl border border-amber-200 bg-amber-50 py-2 text-center text-xs font-bold text-amber-700"
+                    className="cb-badge-warn cb-btn w-full py-2 text-center text-xs"
                   >
                     Open Owner Admin CMS
                   </Link>
@@ -340,7 +345,7 @@ export default function Navbar({
                     setMobileMenuOpen(false);
                     logout();
                   }}
-                  className="w-full rounded-xl border border-slate-200 bg-white py-2.5 text-sm font-semibold text-slate-700"
+                  className="cb-btn cb-btn-ghost w-full py-2.5 text-sm"
                 >
                   Sign Out
                 </button>
@@ -350,14 +355,14 @@ export default function Navbar({
                 <Link
                   href="/login"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-xl border border-slate-200 bg-white py-2.5 text-center text-sm font-semibold text-slate-700"
+                  className="cb-btn cb-btn-ghost py-2.5 text-center text-sm"
                 >
                   Login
                 </Link>
                 <Link
                   href="/register"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 py-2.5 text-center text-sm font-semibold text-white"
+                  className="cb-btn cb-btn-ink py-2.5 text-center text-sm"
                 >
                   Register Now
                 </Link>

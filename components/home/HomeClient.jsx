@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import Navbar from "@/components/home/Navbar";
@@ -36,6 +36,17 @@ export default function HomeClient() {
   );
   const [checkoutPackage, setCheckoutPackage] = useState(null);
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    const nav = window.performance?.getEntriesByType?.("navigation")?.[0];
+    if (nav?.type === "reload" || !window.location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+  }, []);
+
   const handleBuyPackage = (pkg) => {
     if (loading) return;
     if (!user) {
@@ -46,7 +57,7 @@ export default function HomeClient() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col overflow-x-clip bg-[#FAFAFF] text-slate-900">
+    <div className="relative z-10 flex min-h-screen flex-col overflow-x-clip bg-transparent text-[var(--cb-text)]">
       <Navbar
         packageCategories={liveCategories}
         onSelectCategory={setSelectedCategory}

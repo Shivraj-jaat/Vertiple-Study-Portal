@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
+
+const CORBEL_EASE = [0.16, 1, 0.3, 1];
 
 export default function RevealOnScroll({
   children,
@@ -8,51 +10,27 @@ export default function RevealOnScroll({
   className = "",
   disableOnMobile = false,
 }) {
-  const ref = useRef(null);
-  const [visible, setVisible] = useState(() => {
-    if (typeof window === "undefined") return false;
-    if (typeof window.IntersectionObserver === "undefined") return true;
-    return Boolean(
-      window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches
-    );
-  });
+  const prefersReduced = useReducedMotion();
 
-  useEffect(() => {
-    const node = ref.current;
-    if (!node || visible) return undefined;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setVisible(true);
-            observer.disconnect();
-            break;
-          }
-        }
-      },
-      { threshold: 0.06, rootMargin: "0px 0px -24px 0px" }
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [visible]);
+  if (prefersReduced) {
+    return <div className={`min-w-0 ${className}`}>{children}</div>;
+  }
 
   return (
-    <div
-      ref={ref}
-      style={{ transitionDelay: visible ? `${delayMs}ms` : "0ms" }}
-      className={`min-w-0 transition-[transform,opacity] duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-        visible
-          ? "translate-y-0 opacity-100"
-          : `${
-              disableOnMobile
-                ? "max-md:translate-y-0 max-md:opacity-100 md:translate-y-5 md:opacity-0"
-                : "translate-y-5 opacity-0"
-            } motion-reduce:translate-y-0 motion-reduce:opacity-100`
+    <motion.div
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.08, margin: "0px 0px -20px 0px" }}
+      transition={{
+        duration: 0.56,
+        delay: delayMs / 1000,
+        ease: CORBEL_EASE,
+      }}
+      className={`min-w-0 ${
+        disableOnMobile ? "max-md:!transform-none max-md:!opacity-100" : ""
       } ${className}`}
     >
       {children}
-    </div>
+    </motion.div>
   );
 }

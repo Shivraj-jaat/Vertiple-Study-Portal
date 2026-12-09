@@ -21,7 +21,7 @@ import SafeImage from "@/components/shared/SafeImage";
 const VideoPlayer = dynamic(() => import("@/components/shared/VideoPlayer"), {
   ssr: false,
   loading: () => (
-    <div className="skeleton-shimmer aspect-video w-full rounded-2xl border border-slate-200" />
+    <div className="skeleton-shimmer aspect-video w-full rounded-2xl border border-[var(--cb-line)]" />
   ),
 });
 
@@ -89,22 +89,19 @@ export default function Testimonials({
   return (
     <section
       id="testimonials"
-      className="relative overflow-x-clip border-t border-indigo-100/80 bg-white py-16 sm:py-24"
+      className="relative overflow-x-clip border-t border-[var(--cb-line)] bg-transparent py-16 sm:py-24"
     >
-      <div className="pointer-events-none absolute left-1/2 bottom-24 h-80 w-[min(640px,100vw)] -translate-x-1/2 rounded-full bg-purple-200/25 blur-[130px]" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Mentors Carousel Header */}
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-indigo-700">
+            <span className="cb-badge-primary inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider">
               <GraduationCap className="h-3.5 w-3.5" />
               Learn From Practitioners
             </span>
-            <h2 className="mt-4 text-[clamp(1.75rem,3.5vw,2.25rem)] font-extrabold tracking-tight text-slate-900">
+            <h2 className="mt-4 text-[clamp(1.75rem,3.5vw,2.25rem)] font-extrabold tracking-tight text-[var(--cb-text)]">
               Meet Your{" "}
-              <span className="bg-gradient-to-r from-indigo-600 via-purple-600 to-amber-500 bg-clip-text text-transparent">
-                Industry Mentors
-              </span>
+              <span className="cb-text-gradient">Industry Mentors</span>
             </h2>
           </div>
 
@@ -113,7 +110,7 @@ export default function Testimonials({
               type="button"
               onClick={handlePrevMentor}
               aria-label="Previous mentors"
-              className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-xs transition-colors hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
+              className="cb-btn cb-btn-ghost h-11 w-11 p-0"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -121,7 +118,7 @@ export default function Testimonials({
               type="button"
               onClick={handleNextMentor}
               aria-label="Next mentors"
-              className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-xs transition-colors hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
+              className="cb-btn cb-btn-ghost h-11 w-11 p-0"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -146,7 +143,7 @@ export default function Testimonials({
                   isDesktopVisible ? "" : "md:hidden"
                 }`}
               >
-              <div className="flex h-full flex-col rounded-3xl border border-slate-200/90 bg-white p-6 shadow-[0_6px_24px_rgba(15,23,42,0.04)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-indigo-300 hover:shadow-[0_20px_45px_rgba(99,102,241,0.14)]">
+              <div className="cb-pane flex h-full flex-col p-6 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-[color-mix(in_srgb,var(--cb-primary)_40%,var(--cb-line))]">
               <div className="flex items-center gap-4">
                 <SafeImage
                   src={mentor.avatarUrl}
@@ -154,39 +151,37 @@ export default function Testimonials({
                   width={64}
                   height={64}
                   loading="lazy"
-                  className="h-16 w-16 shrink-0 rounded-2xl object-cover shadow-md ring-1 ring-slate-200"
+                  className="h-16 w-16 shrink-0 rounded-2xl border border-[var(--cb-line)] object-cover shadow-md"
                   fallback={
                     <div
-                      className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${
-                        mentor.gradient || "from-indigo-500 to-purple-600"
-                      } text-lg font-extrabold text-white shadow-md`}
+                      className={`cb-btn-primary flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-lg font-extrabold shadow-md`}
                     >
                       {mentor.initials}
                     </div>
                   }
                 />
                 <div className="min-w-0">
-                  <h3 className="text-lg font-extrabold text-slate-900">
+                  <h3 className="text-lg font-extrabold text-[var(--cb-text)]">
                     {mentor.name}
                   </h3>
-                  <p className="text-xs font-bold text-indigo-600">
+                  <p className="text-xs font-bold text-[var(--cb-primary)]">
                     {mentor.role}
                   </p>
-                  <p className="mt-1 text-xs font-medium text-slate-500">
+                  <p className="mt-1 text-xs font-medium text-[var(--cb-muted)]">
                     {mentor.experience}
                   </p>
                 </div>
               </div>
 
-              <p className="mt-5 flex-1 text-sm leading-relaxed text-slate-600">
+              <p className="mt-5 flex-1 text-sm leading-relaxed text-[var(--cb-muted)]">
                 {mentor.bio}
               </p>
 
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/80 pt-4 text-xs">
-                <span className="rounded-lg bg-slate-50 px-2.5 py-1 font-semibold text-slate-700 ring-1 ring-slate-200">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--cb-line)] pt-4 text-xs">
+                <span className="cb-well rounded-lg px-2.5 py-1 font-semibold text-[var(--cb-text)]">
                   {mentor.specialty}
                 </span>
-                <span className="font-bold text-amber-600">
+                <span className="cb-tabular font-bold text-[var(--cb-warn)]">
                   {mentor.studentsMentored}
                 </span>
               </div>
@@ -210,8 +205,8 @@ export default function Testimonials({
                 <span
                   className={`block h-2 rounded-full transition-[width,background-color] duration-200 ${
                     mobileMentorIdx === idx
-                      ? "w-7 bg-indigo-600"
-                      : "w-2 bg-slate-300"
+                      ? "w-7 bg-[var(--cb-primary)]"
+                      : "w-2 bg-[var(--cb-line)]"
                   }`}
                 />
               </button>
@@ -232,8 +227,8 @@ export default function Testimonials({
               <span
                 className={`block h-2 rounded-full transition-[width,background-color] duration-200 ${
                   mentorIndex === idx
-                    ? "w-7 bg-indigo-600"
-                    : "w-2 bg-slate-300 hover:bg-slate-400"
+                    ? "w-7 bg-[var(--cb-primary)]"
+                    : "w-2 bg-[var(--cb-line)]"
                 }`}
               />
             </button>
@@ -243,15 +238,13 @@ export default function Testimonials({
         {/* Student Video Testimonials */}
         <div className="mt-20">
           <div className="mx-auto max-w-2xl text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-700">
+            <span className="cb-badge-warn inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider">
               <Sparkles className="h-3.5 w-3.5" />
               Verified Learner Stories
             </span>
-            <h3 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900">
+            <h3 className="mt-4 text-3xl font-extrabold tracking-tight text-[var(--cb-text)]">
               Real Outcomes From{" "}
-              <span className="bg-gradient-to-r from-indigo-600 to-amber-500 bg-clip-text text-transparent">
-                vertiple.co Students
-              </span>
+              <span className="cb-text-gradient">vertiple.co Students</span>
             </h3>
           </div>
 
@@ -267,12 +260,12 @@ export default function Testimonials({
                 disableOnMobile
                 className="h-auto w-[84vw] max-w-[335px] shrink-0 snap-start md:h-full md:w-auto md:max-w-none md:shrink"
               >
-                <div className="flex h-full flex-col rounded-3xl border border-slate-200/90 bg-white p-6 shadow-[0_6px_24px_rgba(15,23,42,0.04)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-purple-300 hover:shadow-[0_20px_45px_rgba(124,58,237,0.14)]">
+                <div className="cb-pane flex h-full flex-col p-6 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-[color-mix(in_srgb,var(--cb-primary)_40%,var(--cb-line))]">
                 {/* Video Thumbnail Trigger */}
                 <button
                   type="button"
                   onClick={() => setActiveVideo(item)}
-                  className="group relative flex aspect-video w-full flex-col justify-between overflow-hidden rounded-2xl border border-indigo-200/70 bg-gradient-to-br from-indigo-50 via-purple-50 to-amber-50 p-4 text-left"
+                  className="cb-well group relative flex aspect-video w-full flex-col justify-between overflow-hidden !rounded-2xl p-4 text-left"
                 >
                   <SafeImage
                     src={item.thumbnailUrl}
@@ -290,20 +283,20 @@ export default function Testimonials({
                     fallback={null}
                   />
                   {item.thumbnailUrl && !failedVideoThumbs[item.id] && (
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-900/65 via-slate-900/20 to-slate-900/35" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/40" />
                   )}
                   <div className="relative z-10 flex w-full items-center justify-between gap-2">
-                    <span className="max-w-[70%] truncate rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-indigo-700 shadow-2xs ring-1 ring-indigo-200">
+                    <span className="cb-pane-float max-w-[70%] truncate rounded-full px-2.5 py-1 text-[11px] font-bold text-[var(--cb-primary)]">
                       {item.packageTaken}
                     </span>
-                    <span className="shrink-0 rounded-md bg-slate-900/80 px-2 py-0.5 font-mono text-[11px] font-semibold text-white">
+                    <span className="cb-tabular shrink-0 rounded-md bg-black/75 px-2 py-0.5 font-mono text-[11px] font-semibold text-white">
                       {item.videoDuration || "02:00"}
                     </span>
                   </div>
 
                   <div className="absolute inset-0 z-10 flex items-center justify-center">
-                    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xl shadow-indigo-600/35 transition-transform duration-300 group-hover:scale-110">
-                      <Play className="ml-0.5 h-6 w-6 fill-white" />
+                    <span className="cb-btn-primary flex h-14 w-14 items-center justify-center rounded-full shadow-xl transition-transform duration-300 group-hover:scale-110">
+                      <Play className="ml-0.5 h-6 w-6 fill-current" />
                     </span>
                   </div>
 
@@ -311,7 +304,7 @@ export default function Testimonials({
                     className={`relative z-10 flex w-full items-center justify-between text-xs ${
                       item.thumbnailUrl && !failedVideoThumbs[item.id]
                         ? "text-white"
-                        : "text-slate-700"
+                        : "text-[var(--cb-text)]"
                     }`}
                   >
                     <span className="line-clamp-1 font-bold">
@@ -321,7 +314,7 @@ export default function Testimonials({
                       className={`h-4 w-4 ${
                         item.thumbnailUrl && !failedVideoThumbs[item.id]
                           ? "text-white"
-                          : "text-indigo-600"
+                          : "text-[var(--cb-primary)]"
                       }`}
                     />
                   </div>
@@ -332,20 +325,20 @@ export default function Testimonials({
                   {Array.from({ length: item.rating || 5 }).map((_, idx) => (
                     <Star
                       key={idx}
-                      className="h-4 w-4 fill-amber-400 text-amber-400"
+                      className="h-4 w-4 fill-[var(--cb-warn)] text-[var(--cb-warn)]"
                     />
                   ))}
                 </div>
 
                 <div className="relative mt-3 flex-1">
-                  <Quote className="mb-1.5 h-5 w-5 text-indigo-300" />
-                  <p className="text-sm leading-relaxed text-slate-600">
+                  <Quote className="mb-1.5 h-5 w-5 text-[var(--cb-primary)] opacity-45" />
+                  <p className="text-sm leading-relaxed text-[var(--cb-muted)]">
                     {item.quote}
                   </p>
                 </div>
 
                 {/* Student Meta */}
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 pt-4">
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--cb-line)] pt-4">
                   <div className="flex min-w-0 items-center gap-3">
                     <SafeImage
                       src={item.avatarUrl}
@@ -353,21 +346,21 @@ export default function Testimonials({
                       width={40}
                       height={40}
                       loading="lazy"
-                      className="h-10 w-10 shrink-0 rounded-xl object-cover ring-1 ring-slate-200"
+                      className="h-10 w-10 shrink-0 rounded-xl border border-[var(--cb-line)] object-cover"
                       fallback={
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 text-xs font-bold text-white">
+                        <div className="cb-btn-primary flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-xs font-bold">
                           {item.initials}
                         </div>
                       }
                     />
                     <div>
-                      <p className="text-sm font-bold text-slate-900">
+                      <p className="text-sm font-bold text-[var(--cb-text)]">
                         {item.name}
                       </p>
-                      <p className="text-xs text-slate-500">{item.city}</p>
+                      <p className="text-xs text-[var(--cb-muted)]">{item.city}</p>
                     </div>
                   </div>
-                  <span className="rounded-lg bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700 ring-1 ring-emerald-200">
+                  <span className="cb-badge-up rounded-lg px-2.5 py-1 text-[11px] font-bold">
                     {item.outcome}
                   </span>
                 </div>
@@ -390,8 +383,8 @@ export default function Testimonials({
                   <span
                     className={`block h-2 rounded-full transition-[width,background-color] duration-200 ${
                       mobileStoryIdx === idx
-                        ? "w-7 bg-indigo-600"
-                        : "w-2 bg-slate-300"
+                        ? "w-7 bg-[var(--cb-primary)]"
+                        : "w-2 bg-[var(--cb-line)]"
                     }`}
                   />
                 </button>
@@ -408,18 +401,18 @@ export default function Testimonials({
           aria-modal="true"
           aria-label={activeVideo.videoTitle}
           onClick={() => setActiveVideo(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/55 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl"
+            className="cb-pane-float w-full max-w-2xl overflow-hidden"
           >
-            <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+            <div className="flex items-center justify-between border-b border-[var(--cb-line)] px-6 py-4">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-indigo-600">
+                <p className="text-xs font-bold uppercase tracking-wider text-[var(--cb-primary)]">
                   {activeVideo.packageTaken} • {activeVideo.name}
                 </p>
-                <h4 className="mt-0.5 text-base font-extrabold text-slate-900">
+                <h4 className="mt-0.5 text-base font-extrabold text-[var(--cb-text)]">
                   {activeVideo.videoTitle}
                 </h4>
               </div>
@@ -427,7 +420,7 @@ export default function Testimonials({
                 type="button"
                 onClick={() => setActiveVideo(null)}
                 aria-label="Close video modal"
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                className="cb-btn cb-btn-ghost h-11 w-11 shrink-0 p-0"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -445,17 +438,17 @@ export default function Testimonials({
                   autoPlay
                 />
               ) : (
-                <div className="flex aspect-video w-full flex-col items-center justify-center rounded-2xl border border-dashed border-indigo-200 bg-slate-50 p-6 text-center">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-indigo-50 text-indigo-600 ring-1 ring-indigo-200">
+                <div className="cb-well flex aspect-video w-full flex-col items-center justify-center border-dashed p-6 text-center">
+                  <div className="cb-badge-primary flex h-14 w-14 items-center justify-center rounded-full">
                     <Video className="h-6 w-6" />
                   </div>
-                  <p className="mt-4 text-sm font-bold text-slate-900">
+                  <p className="mt-4 text-sm font-bold text-[var(--cb-text)]">
                     Video Testimonial Ready
                   </p>
-                  <p className="mt-1.5 max-w-md text-xs leading-relaxed text-slate-600">
-                    Add a YouTube or <code className="text-indigo-600">.mp4</code>{" "}
+                  <p className="mt-1.5 max-w-md text-xs leading-relaxed text-[var(--cb-muted)]">
+                    Add a YouTube or <code className="text-[var(--cb-primary)]">.mp4</code>{" "}
                     video URL in{" "}
-                    <strong className="text-slate-900">
+                    <strong className="text-[var(--cb-text)]">
                       Admin → Mentors &amp; Testimonials
                     </strong>{" "}
                     to stream this story directly here.
@@ -463,7 +456,7 @@ export default function Testimonials({
                 </div>
               )}
 
-              <p className="mt-4 text-sm leading-relaxed text-slate-600">
+              <p className="mt-4 text-sm leading-relaxed text-[var(--cb-muted)]">
                 &ldquo;{activeVideo.quote}&rdquo;
               </p>
             </div>

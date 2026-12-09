@@ -21,12 +21,12 @@ const defaultCoverById = Object.fromEntries(
 );
 
 const accentBadgeClass = {
-  indigo: "bg-indigo-50 text-indigo-700 border-indigo-200",
-  purple: "bg-purple-50 text-purple-700 border-purple-200",
-  rose: "bg-rose-50 text-rose-700 border-rose-200",
-  amber: "bg-amber-50 text-amber-700 border-amber-200",
-  emerald: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  sky: "bg-sky-50 text-sky-700 border-sky-200",
+  indigo: "cb-badge-primary",
+  purple: "cb-badge-primary",
+  rose: "cb-badge-down",
+  amber: "cb-badge-warn",
+  emerald: "cb-badge-up",
+  sky: "cb-badge-primary",
 };
 
 function CareerPathEditorCard({ career, saving, onSave }) {
@@ -80,27 +80,27 @@ function CareerPathEditorCard({ career, saving, onSave }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex flex-col overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-xs"
+      className="cb-pane flex flex-col overflow-hidden"
     >
       {/* Live 16:9 Cover Preview */}
-      <div className="relative h-40 w-full overflow-hidden border-b border-slate-200/80 bg-slate-100">
+      <div className="relative h-40 w-full overflow-hidden border-b border-[var(--cb-line)] bg-[var(--cb-well)]">
         <SafeImage
           src={form.imageUrl}
           alt={form.title}
           className="h-full w-full object-cover"
           fallback={
-            <div className="flex h-full items-center justify-center text-slate-400">
+            <div className="flex h-full items-center justify-center text-[var(--cb-muted)]">
               <ImageIcon className="h-8 w-8" />
             </div>
           }
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-900/35 via-transparent to-slate-900/15" />
         <div className="absolute inset-x-4 top-3.5 flex items-center justify-between gap-2">
-          <span className="rounded-lg bg-white/95 px-2.5 py-1 font-mono text-[10px] font-bold text-slate-700 shadow-xs">
+          <span className="cb-pane-float rounded-lg px-2.5 py-1 font-mono text-[10px] font-bold text-[var(--cb-text)]">
             {career.id}
           </span>
           <span
-            className={`rounded-full border px-3 py-1 text-[11px] font-bold shadow-xs ${badgeStyle}`}
+            className={`cb-badge border px-3 py-1 text-[11px] font-bold shadow-xs backdrop-blur-md ${badgeStyle}`}
           >
             {form.demandTag}
           </span>
@@ -110,7 +110,7 @@ function CareerPathEditorCard({ career, saving, onSave }) {
       <div className="flex flex-1 flex-col space-y-4 p-5 sm:p-6">
         {/* Career Path Cover Image Controls */}
         <div>
-          <label className="mb-1.5 block text-xs font-bold text-slate-800">
+          <label className="mb-1.5 block text-xs font-bold text-[var(--cb-text)]">
             Career Path Cover Image (URL or Direct Upload)
           </label>
           <input
@@ -118,11 +118,11 @@ function CareerPathEditorCard({ career, saving, onSave }) {
             value={form.imageUrl}
             onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
             placeholder="https://... or /images/careers/video-editor.jpg"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+            className="cb-input w-full px-3.5 py-2 text-xs"
           />
 
           <div className="mt-2.5 flex flex-wrap items-center gap-2">
-            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 hover:bg-indigo-100">
+            <label className="cb-btn cb-btn-ink cursor-pointer px-3 py-1.5 text-xs font-bold">
               <Upload className="h-3.5 w-3.5" />
               <span>{uploading ? "Optimizing..." : "Upload Cover Image"}</span>
               <input
@@ -137,7 +137,7 @@ function CareerPathEditorCard({ career, saving, onSave }) {
             <button
               type="button"
               onClick={handleResetDefault}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+              className="cb-btn cb-btn-ghost px-3 py-1.5 text-xs font-semibold"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>Default Visual</span>
@@ -147,7 +147,7 @@ function CareerPathEditorCard({ career, saving, onSave }) {
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
-            <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+            <label className="mb-1 block text-[11px] font-semibold text-[var(--cb-muted)]">
               Career Title
             </label>
             <input
@@ -155,11 +155,11 @@ function CareerPathEditorCard({ career, saving, onSave }) {
               required
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+              className="cb-input w-full px-3 py-2 text-sm font-semibold"
             />
           </div>
           <div>
-            <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+            <label className="mb-1 block text-[11px] font-semibold text-[var(--cb-muted)]">
               Demand Badge
             </label>
             <input
@@ -167,14 +167,14 @@ function CareerPathEditorCard({ career, saving, onSave }) {
               required
               value={form.demandTag}
               onChange={(e) => setForm({ ...form, demandTag: e.target.value })}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+              className="cb-input w-full px-3 py-2 text-sm"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
-            <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+            <label className="mb-1 block text-[11px] font-semibold text-[var(--cb-muted)]">
               Potential Trajectory
             </label>
             <input
@@ -184,24 +184,24 @@ function CareerPathEditorCard({ career, saving, onSave }) {
               onChange={(e) =>
                 setForm({ ...form, earningRange: e.target.value })
               }
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+              className="cb-input cb-tabular w-full px-3 py-2 text-sm"
             />
           </div>
           <div>
-            <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+            <label className="mb-1 block text-[11px] font-semibold text-[var(--cb-muted)]">
               Skill Tags (comma separated)
             </label>
             <input
               type="text"
               value={form.skillsText}
               onChange={(e) => setForm({ ...form, skillsText: e.target.value })}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+              className="cb-input w-full px-3 py-2 text-xs"
             />
           </div>
         </div>
 
         <div>
-          <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+          <label className="mb-1 block text-[11px] font-semibold text-[var(--cb-muted)]">
             Description
           </label>
           <textarea
@@ -209,15 +209,15 @@ function CareerPathEditorCard({ career, saving, onSave }) {
             required
             value={form.description}
             onChange={(e) => setForm({ ...form, description: e.target.value })}
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs leading-relaxed text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+            className="cb-input w-full px-3 py-2 text-xs leading-relaxed"
           />
         </div>
 
-        <div className="mt-auto border-t border-slate-200/80 pt-4">
+        <div className="mt-auto border-t border-[var(--cb-line)] pt-4">
           <button
             type="submit"
             disabled={saving || uploading}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:brightness-110 disabled:opacity-60"
+            className="cb-btn cb-btn-primary w-full px-4 py-2.5 text-xs font-bold disabled:opacity-60"
           >
             <Save className="h-3.5 w-3.5" />
             <span>{saving ? "Saving to Firestore..." : "Save Career Path"}</span>
@@ -255,14 +255,14 @@ export default function AdminCareerPathsPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600">
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--cb-primary)]">
             <Briefcase className="h-3.5 w-3.5" />
             <span>Homepage Career Cards</span>
           </div>
-          <h1 className="mt-1 text-2xl font-extrabold text-slate-900">
+          <h1 className="mt-1 text-2xl font-extrabold text-[var(--cb-text)]">
             Career Path Cover Images &amp; Details
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-[var(--cb-muted)]">
             Upload custom 16:9 cover images or paste image URLs for the
             High-Growth Career Path cards stored in Firestore.
           </p>
@@ -276,7 +276,7 @@ export default function AdminCareerPathsPage() {
               const res = await seedStarterData();
               if (res.ok) showToast("Seeded default career paths to Firestore!");
             }}
-            className="inline-flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm font-bold text-amber-800 hover:bg-amber-100"
+            className="inline-flex items-center gap-2 rounded-xl border border-[var(--cb-line)] bg-[var(--cb-warn-soft)] px-4 py-2.5 text-sm font-bold text-[var(--cb-warn)] hover:brightness-105"
           >
             <Database className="h-4 w-4" />
             <span>Seed Career Paths to Firestore</span>
@@ -285,14 +285,14 @@ export default function AdminCareerPathsPage() {
       </div>
 
       {toast && (
-        <div className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
-          <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+        <div className="flex items-center gap-2 rounded-2xl border border-[var(--cb-line)] bg-[var(--cb-up-soft)] px-4 py-3 text-sm font-medium text-[var(--cb-up)]">
+          <CheckCircle2 className="h-4 w-4" />
           <span>{toast}</span>
         </div>
       )}
 
       {error && (
-        <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700">
+        <div className="rounded-2xl border border-[var(--cb-line)] bg-[var(--cb-down-soft)] px-4 py-3 text-sm font-medium text-[var(--cb-down)]">
           {error}
         </div>
       )}

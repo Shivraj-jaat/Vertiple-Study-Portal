@@ -74,27 +74,24 @@ function TestimonialEditorCard({ item, saving, onSave, onDelete }) {
   };
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="flex flex-col space-y-4 rounded-3xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6"
-    >
-      <div className="flex items-start justify-between gap-3 border-b border-slate-200/80 pb-4">
+    <form onSubmit={handleSubmit} className="cb-pane flex flex-col space-y-4 p-5 sm:p-6">
+      <div className="flex items-start justify-between gap-3 border-b border-[var(--cb-line)] pb-4">
         <div className="flex items-center gap-3">
           <SafeImage
             src={form.avatarUrl}
             alt={form.name}
-            className="h-11 w-11 rounded-xl object-cover ring-1 ring-slate-200"
+            className="h-11 w-11 rounded-xl object-cover ring-1 ring-[var(--cb-line)]"
             fallback={
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 text-xs font-extrabold text-white">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--cb-primary)] to-[var(--cb-accent-2)] text-xs font-extrabold text-[var(--cb-on-primary)]">
                 {form.initials || getInitials(form.name)}
               </div>
             }
           />
           <div>
-            <h3 className="text-base font-extrabold text-slate-900">
+            <h3 className="text-base font-extrabold text-[var(--cb-text)]">
               {form.name || "New Student Testimonial"}
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[var(--cb-muted)]">
               {form.packageTaken || "Package"} • {form.city || "City"}
             </p>
           </div>
@@ -104,7 +101,7 @@ function TestimonialEditorCard({ item, saving, onSave, onDelete }) {
           type="button"
           onClick={() => onDelete(item)}
           title="Delete testimonial"
-          className="rounded-xl border border-rose-200 bg-rose-50 p-2 text-rose-600 hover:bg-rose-100"
+          className="rounded-xl border border-[var(--cb-line)] bg-[var(--cb-down-soft)] p-2 text-[var(--cb-down)] hover:brightness-105"
         >
           <Trash2 className="h-4 w-4" />
         </button>
@@ -112,7 +109,7 @@ function TestimonialEditorCard({ item, saving, onSave, onDelete }) {
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="sm:col-span-2">
-          <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+          <label className="mb-1 block text-[11px] font-semibold text-[var(--cb-muted)]">
             Student Name *
           </label>
           <input
@@ -121,11 +118,11 @@ function TestimonialEditorCard({ item, saving, onSave, onDelete }) {
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
             placeholder="e.g. Kabir Verma"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+            className="cb-input w-full px-3 py-2 text-sm font-semibold"
           />
         </div>
         <div>
-          <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+          <label className="mb-1 block text-[11px] font-semibold text-[var(--cb-muted)]">
             Initials
           </label>
           <input
@@ -136,14 +133,14 @@ function TestimonialEditorCard({ item, saving, onSave, onDelete }) {
               setForm({ ...form, initials: e.target.value.toUpperCase() })
             }
             placeholder="KV"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+            className="cb-input w-full px-3 py-2 text-sm font-semibold"
           />
         </div>
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div>
-          <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+          <label className="mb-1 block text-[11px] font-semibold text-[var(--cb-muted)]">
             City / Location *
           </label>
           <input
@@ -152,11 +149,11 @@ function TestimonialEditorCard({ item, saving, onSave, onDelete }) {
             value={form.city}
             onChange={(e) => setForm({ ...form, city: e.target.value })}
             placeholder="e.g. Jaipur, Rajasthan"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+            className="cb-input w-full px-3 py-2 text-xs"
           />
         </div>
         <div>
-          <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+          <label className="mb-1 block text-[11px] font-semibold text-[var(--cb-muted)]">
             Package Taken *
           </label>
           <input
@@ -165,14 +162,14 @@ function TestimonialEditorCard({ item, saving, onSave, onDelete }) {
             value={form.packageTaken}
             onChange={(e) => setForm({ ...form, packageTaken: e.target.value })}
             placeholder="e.g. Creator Pro"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+            className="cb-input w-full px-3 py-2 text-xs"
           />
         </div>
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="sm:col-span-2">
-          <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+          <label className="mb-1 block text-[11px] font-semibold text-[var(--cb-muted)]">
             Outcome Badge *
           </label>
           <input
@@ -181,14 +178,14 @@ function TestimonialEditorCard({ item, saving, onSave, onDelete }) {
             value={form.outcome}
             onChange={(e) => setForm({ ...form, outcome: e.target.value })}
             placeholder="e.g. Earned ₹68,000/mo via Video Editing"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+            className="cb-input w-full px-3 py-2 text-xs"
           />
         </div>
         <div>
-          <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+          <label className="mb-1 block text-[11px] font-semibold text-[var(--cb-muted)]">
             Star Rating (1–5)
           </label>
-          <div className="flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2">
+          <div className="cb-input flex items-center gap-1 px-2.5 py-2">
             {[1, 2, 3, 4, 5].map((num) => (
               <button
                 key={num}
@@ -200,7 +197,7 @@ function TestimonialEditorCard({ item, saving, onSave, onDelete }) {
                   className={`h-4 w-4 ${
                     num <= form.rating
                       ? "fill-amber-400 text-amber-400"
-                      : "text-slate-300"
+                      : "text-[var(--cb-muted)] opacity-40"
                   }`}
                 />
               </button>
@@ -210,7 +207,7 @@ function TestimonialEditorCard({ item, saving, onSave, onDelete }) {
       </div>
 
       <div>
-        <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+        <label className="mb-1 block text-[11px] font-semibold text-[var(--cb-muted)]">
           Student Quote / Review *
         </label>
         <textarea
@@ -219,19 +216,19 @@ function TestimonialEditorCard({ item, saving, onSave, onDelete }) {
           value={form.quote}
           onChange={(e) => setForm({ ...form, quote: e.target.value })}
           placeholder="Write the student's experience and results..."
-          className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs leading-relaxed text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+          className="cb-input w-full px-3 py-2 text-xs leading-relaxed"
         />
       </div>
 
-      <div className="space-y-3 rounded-2xl border border-slate-200 bg-slate-50/80 p-4">
-        <div className="flex items-center gap-1.5 text-xs font-bold text-indigo-700">
+      <div className="cb-well space-y-3 p-4">
+        <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--cb-primary)]">
           <Video className="h-3.5 w-3.5" />
           <span>Video Story &amp; Media (Optional)</span>
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div className="sm:col-span-2">
-            <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+            <label className="mb-1 block text-[11px] font-semibold text-[var(--cb-muted)]">
               Video Story Title
             </label>
             <input
@@ -239,11 +236,11 @@ function TestimonialEditorCard({ item, saving, onSave, onDelete }) {
               value={form.videoTitle}
               onChange={(e) => setForm({ ...form, videoTitle: e.target.value })}
               placeholder="e.g. How Kabir Landed 3 Retainer Clients"
-              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-indigo-500 focus:outline-none"
+              className="cb-input w-full px-3 py-1.5 text-xs"
             />
           </div>
           <div>
-            <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+            <label className="mb-1 block text-[11px] font-semibold text-[var(--cb-muted)]">
               Duration
             </label>
             <input
@@ -253,13 +250,13 @@ function TestimonialEditorCard({ item, saving, onSave, onDelete }) {
                 setForm({ ...form, videoDuration: e.target.value })
               }
               placeholder="02:14"
-              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-indigo-500 focus:outline-none"
+              className="cb-input cb-tabular w-full px-3 py-1.5 text-xs"
             />
           </div>
         </div>
 
         <div>
-          <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+          <label className="mb-1 block text-[11px] font-semibold text-[var(--cb-muted)]">
             Video URL (YouTube, .mp4, or .m3u8)
           </label>
           <input
@@ -267,13 +264,13 @@ function TestimonialEditorCard({ item, saving, onSave, onDelete }) {
             value={form.videoUrl}
             onChange={(e) => setForm({ ...form, videoUrl: e.target.value })}
             placeholder="https://www.youtube.com/watch?v=... or https://.../story.mp4"
-            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-indigo-500 focus:outline-none"
+            className="cb-input w-full px-3 py-1.5 text-xs"
           />
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
-            <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+            <label className="mb-1 block text-[11px] font-semibold text-[var(--cb-muted)]">
               Video Thumbnail Image (URL or Upload)
             </label>
             <div className="flex gap-2">
@@ -284,9 +281,9 @@ function TestimonialEditorCard({ item, saving, onSave, onDelete }) {
                   setForm({ ...form, thumbnailUrl: e.target.value })
                 }
                 placeholder="https://... or upload"
-                className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-indigo-500 focus:outline-none"
+                className="cb-input min-w-0 flex-1 px-3 py-1.5 text-xs"
               />
-              <label className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-xl border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 text-[11px] font-bold text-indigo-700 hover:bg-indigo-100">
+              <label className="cb-btn cb-btn-ink shrink-0 cursor-pointer px-2.5 py-1.5 text-[11px] font-bold">
                 <Upload className="h-3 w-3" />
                 <span>
                   {uploadingField === "thumbnailUrl" ? "..." : "Upload"}
@@ -302,7 +299,7 @@ function TestimonialEditorCard({ item, saving, onSave, onDelete }) {
           </div>
 
           <div>
-            <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+            <label className="mb-1 block text-[11px] font-semibold text-[var(--cb-muted)]">
               Student Avatar Photo (URL or Upload)
             </label>
             <div className="flex gap-2">
@@ -313,9 +310,9 @@ function TestimonialEditorCard({ item, saving, onSave, onDelete }) {
                   setForm({ ...form, avatarUrl: e.target.value })
                 }
                 placeholder="https://... or upload"
-                className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-indigo-500 focus:outline-none"
+                className="cb-input min-w-0 flex-1 px-3 py-1.5 text-xs"
               />
-              <label className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-xl border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 text-[11px] font-bold text-indigo-700 hover:bg-indigo-100">
+              <label className="cb-btn cb-btn-ink shrink-0 cursor-pointer px-2.5 py-1.5 text-[11px] font-bold">
                 <Upload className="h-3 w-3" />
                 <span>
                   {uploadingField === "avatarUrl" ? "..." : "Upload"}
@@ -335,7 +332,7 @@ function TestimonialEditorCard({ item, saving, onSave, onDelete }) {
       <button
         type="submit"
         disabled={saving || Boolean(uploadingField)}
-        className="mt-auto inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:brightness-110 disabled:opacity-60"
+        className="cb-btn cb-btn-primary mt-auto w-full px-4 py-2.5 text-xs font-bold disabled:opacity-60"
       >
         <Save className="h-3.5 w-3.5" />
         <span>{saving ? "Saving..." : "Save Testimonial"}</span>
@@ -382,16 +379,13 @@ function MentorEditorCard({ mentor, saving, onSave, onDelete }) {
   };
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="flex flex-col space-y-4 rounded-3xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6"
-    >
-      <div className="flex items-start justify-between gap-3 border-b border-slate-200/80 pb-4">
+    <form onSubmit={handleSubmit} className="cb-pane flex flex-col space-y-4 p-5 sm:p-6">
+      <div className="flex items-start justify-between gap-3 border-b border-[var(--cb-line)] pb-4">
         <div className="flex items-center gap-3">
           <SafeImage
             src={form.avatarUrl}
             alt={form.name}
-            className="h-12 w-12 rounded-2xl object-cover ring-1 ring-slate-200"
+            className="h-12 w-12 rounded-2xl object-cover ring-1 ring-[var(--cb-line)]"
             fallback={
               <div
                 className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${form.gradient} text-sm font-extrabold text-white`}
@@ -401,10 +395,10 @@ function MentorEditorCard({ mentor, saving, onSave, onDelete }) {
             }
           />
           <div>
-            <h3 className="text-base font-extrabold text-slate-900">
+            <h3 className="text-base font-extrabold text-[var(--cb-text)]">
               {form.name || "New Mentor"}
             </h3>
-            <p className="text-xs font-medium text-indigo-600">
+            <p className="text-xs font-medium text-[var(--cb-primary)]">
               {form.role || "Mentor Role"}
             </p>
           </div>
@@ -414,7 +408,7 @@ function MentorEditorCard({ mentor, saving, onSave, onDelete }) {
           type="button"
           onClick={() => onDelete(mentor)}
           title="Delete mentor"
-          className="rounded-xl border border-rose-200 bg-rose-50 p-2 text-rose-600 hover:bg-rose-100"
+          className="rounded-xl border border-[var(--cb-line)] bg-[var(--cb-down-soft)] p-2 text-[var(--cb-down)] hover:brightness-105"
         >
           <Trash2 className="h-4 w-4" />
         </button>
@@ -422,7 +416,7 @@ function MentorEditorCard({ mentor, saving, onSave, onDelete }) {
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="sm:col-span-2">
-          <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+          <label className="mb-1 block text-[11px] font-semibold text-[var(--cb-muted)]">
             Mentor Name *
           </label>
           <input
@@ -430,11 +424,11 @@ function MentorEditorCard({ mentor, saving, onSave, onDelete }) {
             required
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+            className="cb-input w-full px-3 py-2 text-sm font-semibold"
           />
         </div>
         <div>
-          <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+          <label className="mb-1 block text-[11px] font-semibold text-[var(--cb-muted)]">
             Initials
           </label>
           <input
@@ -444,14 +438,14 @@ function MentorEditorCard({ mentor, saving, onSave, onDelete }) {
             onChange={(e) =>
               setForm({ ...form, initials: e.target.value.toUpperCase() })
             }
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+            className="cb-input w-full px-3 py-2 text-sm font-semibold"
           />
         </div>
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div>
-          <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+          <label className="mb-1 block text-[11px] font-semibold text-[var(--cb-muted)]">
             Role / Title *
           </label>
           <input
@@ -459,11 +453,11 @@ function MentorEditorCard({ mentor, saving, onSave, onDelete }) {
             required
             value={form.role}
             onChange={(e) => setForm({ ...form, role: e.target.value })}
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+            className="cb-input w-full px-3 py-2 text-xs"
           />
         </div>
         <div>
-          <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+          <label className="mb-1 block text-[11px] font-semibold text-[var(--cb-muted)]">
             Experience Label *
           </label>
           <input
@@ -472,14 +466,14 @@ function MentorEditorCard({ mentor, saving, onSave, onDelete }) {
             value={form.experience}
             onChange={(e) => setForm({ ...form, experience: e.target.value })}
             placeholder="e.g. 8+ Years | Ex-Growth Lead"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+            className="cb-input w-full px-3 py-2 text-xs"
           />
         </div>
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div>
-          <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+          <label className="mb-1 block text-[11px] font-semibold text-[var(--cb-muted)]">
             Specialty Tag *
           </label>
           <input
@@ -487,11 +481,11 @@ function MentorEditorCard({ mentor, saving, onSave, onDelete }) {
             required
             value={form.specialty}
             onChange={(e) => setForm({ ...form, specialty: e.target.value })}
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+            className="cb-input w-full px-3 py-2 text-xs"
           />
         </div>
         <div>
-          <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+          <label className="mb-1 block text-[11px] font-semibold text-[var(--cb-muted)]">
             Students Mentored *
           </label>
           <input
@@ -502,13 +496,13 @@ function MentorEditorCard({ mentor, saving, onSave, onDelete }) {
               setForm({ ...form, studentsMentored: e.target.value })
             }
             placeholder="e.g. 18,400+ Students"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+            className="cb-input cb-tabular w-full px-3 py-2 text-xs"
           />
         </div>
       </div>
 
       <div>
-        <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+        <label className="mb-1 block text-[11px] font-semibold text-[var(--cb-muted)]">
           Short Bio *
         </label>
         <textarea
@@ -516,13 +510,13 @@ function MentorEditorCard({ mentor, saving, onSave, onDelete }) {
           required
           value={form.bio}
           onChange={(e) => setForm({ ...form, bio: e.target.value })}
-          className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs leading-relaxed text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+          className="cb-input w-full px-3 py-2 text-xs leading-relaxed"
         />
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div>
-          <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+          <label className="mb-1 block text-[11px] font-semibold text-[var(--cb-muted)]">
             Mentor Photo (URL or Upload)
           </label>
           <div className="flex gap-2">
@@ -531,9 +525,9 @@ function MentorEditorCard({ mentor, saving, onSave, onDelete }) {
               value={form.avatarUrl}
               onChange={(e) => setForm({ ...form, avatarUrl: e.target.value })}
               placeholder="https://... or upload"
-              className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+              className="cb-input min-w-0 flex-1 px-3 py-1.5 text-xs"
             />
-            <label className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-xl border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 text-[11px] font-bold text-indigo-700 hover:bg-indigo-100">
+            <label className="cb-btn cb-btn-ink shrink-0 cursor-pointer px-2.5 py-1.5 text-[11px] font-bold">
               <Upload className="h-3 w-3" />
               <span>{uploading ? "..." : "Upload"}</span>
               <input
@@ -546,13 +540,13 @@ function MentorEditorCard({ mentor, saving, onSave, onDelete }) {
           </div>
         </div>
         <div>
-          <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+          <label className="mb-1 block text-[11px] font-semibold text-[var(--cb-muted)]">
             Badge Accent Gradient
           </label>
           <select
             value={form.gradient}
             onChange={(e) => setForm({ ...form, gradient: e.target.value })}
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+            className="cb-input w-full px-3 py-1.5 text-xs"
           >
             {GRADIENT_OPTIONS.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -566,7 +560,7 @@ function MentorEditorCard({ mentor, saving, onSave, onDelete }) {
       <button
         type="submit"
         disabled={saving || uploading}
-        className="mt-auto inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:brightness-110 disabled:opacity-60"
+        className="cb-btn cb-btn-primary mt-auto w-full px-4 py-2.5 text-xs font-bold disabled:opacity-60"
       >
         <Save className="h-3.5 w-3.5" />
         <span>{saving ? "Saving..." : "Save Mentor"}</span>
@@ -677,14 +671,14 @@ export default function AdminTestimonialsPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600">
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--cb-primary)]">
             <MessageSquareQuote className="h-3.5 w-3.5" />
             <span>Social Proof &amp; Faculty</span>
           </div>
-          <h1 className="mt-1 text-2xl font-extrabold text-slate-900">
+          <h1 className="mt-1 text-2xl font-extrabold text-[var(--cb-text)]">
             Mentors &amp; Student Testimonials
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-[var(--cb-muted)]">
             Add, edit, or delete student success stories, testimonial videos,
             and industry mentors synced live via Firestore.
           </p>
@@ -701,7 +695,7 @@ export default function AdminTestimonialsPage() {
                   showToast("Seeded mentors & testimonials to Firestore!");
                 }
               }}
-              className="inline-flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm font-bold text-amber-800 hover:bg-amber-100"
+              className="inline-flex items-center gap-2 rounded-xl border border-[var(--cb-line)] bg-[var(--cb-warn-soft)] px-4 py-2.5 text-sm font-bold text-[var(--cb-warn)] hover:brightness-105"
             >
               <Database className="h-4 w-4" />
               <span>Seed Defaults</span>
@@ -716,7 +710,7 @@ export default function AdminTestimonialsPage() {
                 ? handleAddTestimonial
                 : handleAddMentor
             }
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-indigo-600/20 hover:brightness-110 disabled:opacity-60"
+            className="cb-btn cb-btn-primary px-5 py-2.5 text-sm font-bold disabled:opacity-60"
           >
             <Plus className="h-4 w-4" />
             <span>
@@ -727,14 +721,14 @@ export default function AdminTestimonialsPage() {
       </div>
 
       {/* Tab Switcher */}
-      <div className="inline-flex rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xs">
+      <div className="cb-pane-soft inline-flex rounded-2xl p-1.5">
         <button
           type="button"
           onClick={() => setActiveTab("testimonials")}
-          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all ${
+          className={`cb-btn cb-tabular gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all ${
             activeTab === "testimonials"
-              ? "bg-indigo-600 text-white shadow-sm"
-              : "text-slate-600 hover:text-slate-900"
+              ? "cb-btn-ink"
+              : "border-transparent bg-transparent text-[var(--cb-muted)] hover:text-[var(--cb-text)]"
           }`}
         >
           <MessageSquareQuote className="h-4 w-4" />
@@ -743,10 +737,10 @@ export default function AdminTestimonialsPage() {
         <button
           type="button"
           onClick={() => setActiveTab("mentors")}
-          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all ${
+          className={`cb-btn cb-tabular gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all ${
             activeTab === "mentors"
-              ? "bg-indigo-600 text-white shadow-sm"
-              : "text-slate-600 hover:text-slate-900"
+              ? "cb-btn-ink"
+              : "border-transparent bg-transparent text-[var(--cb-muted)] hover:text-[var(--cb-text)]"
           }`}
         >
           <GraduationCap className="h-4 w-4" />
@@ -755,14 +749,14 @@ export default function AdminTestimonialsPage() {
       </div>
 
       {toast && (
-        <div className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
-          <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+        <div className="flex items-center gap-2 rounded-2xl border border-[var(--cb-line)] bg-[var(--cb-up-soft)] px-4 py-3 text-sm font-medium text-[var(--cb-up)]">
+          <CheckCircle2 className="h-4 w-4" />
           <span>{toast}</span>
         </div>
       )}
 
       {error && (
-        <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700">
+        <div className="rounded-2xl border border-[var(--cb-line)] bg-[var(--cb-down-soft)] px-4 py-3 text-sm font-medium text-[var(--cb-down)]">
           {error}
         </div>
       )}

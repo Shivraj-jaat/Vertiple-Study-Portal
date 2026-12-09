@@ -63,49 +63,47 @@ export default function AdminSettingsPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-8">
       <div>
-        <h1 className="text-2xl font-extrabold text-slate-900">
+        <h1 className="text-2xl font-extrabold text-[var(--cb-text)]">
           Settings &amp; Cloudinary
         </h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-[var(--cb-muted)]">
           Review your Cloudinary video storage configuration, Firebase Admin
           access, and Firestore starter data tools.
         </p>
       </div>
 
       {statusMessage && (
-        <div className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
-          <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+        <div className="flex items-center gap-2 rounded-2xl border border-[var(--cb-line)] bg-[var(--cb-up-soft)] px-4 py-3 text-sm font-medium text-[var(--cb-up)]">
+          <CheckCircle2 className="h-4 w-4" />
           <span>{statusMessage}</span>
         </div>
       )}
 
       {error && (
-        <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700">
+        <div className="rounded-2xl border border-[var(--cb-line)] bg-[var(--cb-down-soft)] px-4 py-3 text-sm font-medium text-[var(--cb-down)]">
           {error}
         </div>
       )}
 
-      <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-7">
+      <div className="cb-pane p-6 sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--cb-well)] text-[var(--cb-primary)] ring-1 ring-[var(--cb-line)]">
               <Video className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-slate-900">
+              <h2 className="text-lg font-bold text-[var(--cb-text)]">
                 Cloudinary Video Storage Configuration
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[var(--cb-muted)]">
                 Powers permanent Admin video uploads and Student LMS playback.
               </p>
             </div>
           </div>
 
           <span
-            className={`rounded-full px-3 py-1 text-xs font-bold ${
-              cloudinaryStatus.configured
-                ? "border border-emerald-200 bg-emerald-50 text-emerald-700"
-                : "border border-amber-200 bg-amber-50 text-amber-700"
+            className={`cb-badge ${
+              cloudinaryStatus.configured ? "cb-badge-up" : "cb-badge-warn"
             }`}
           >
             {cloudinaryStatus.configured
@@ -114,56 +112,58 @@ export default function AdminSettingsPage() {
           </span>
         </div>
 
-        <div className="mt-5 space-y-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-600">
-          <p className="font-semibold text-slate-800">
+        <div className="cb-well mt-5 space-y-3 p-4 text-xs text-[var(--cb-muted)]">
+          <p className="font-semibold text-[var(--cb-text)]">
             Add these 3 keys in{" "}
-            <code className="font-mono text-indigo-600">.env.local</code> (and in{" "}
-            <strong className="text-slate-900">
+            <code className="font-mono text-[var(--cb-primary)]">.env.local</code>{" "}
+            (and in{" "}
+            <strong className="text-[var(--cb-text)]">
               Vercel → Project Settings → Environment Variables
             </strong>
             ) for permanent Cloudinary video uploads &amp; CDN streaming:
           </p>
-          <pre className="overflow-x-auto rounded-xl border border-slate-200 bg-white p-3 font-mono text-[11px] text-indigo-700">
+          <pre className="overflow-x-auto rounded-xl border border-[var(--cb-line)] bg-[var(--cb-float)] p-3 font-mono text-[11px] text-[var(--cb-primary)]">
 {`CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
 CLOUDINARY_API_KEY=your_cloudinary_api_key
 CLOUDINARY_API_SECRET=your_cloudinary_api_secret`}
           </pre>
-          <p className="text-[11px] leading-relaxed text-slate-500">
+          <p className="text-[11px] leading-relaxed text-[var(--cb-muted)]">
             Uploaded course videos (<code>.mp4</code>, <code>.mov</code>,{" "}
             <code>.webm</code>) are saved permanently in your Cloudinary{" "}
-            <strong className="text-slate-700">vertiple/courses</strong> folder
-            and automatically removed from Cloudinary when an Admin deletes a
-            lesson or course.
+            <strong className="text-[var(--cb-text)]">vertiple/courses</strong>{" "}
+            folder and automatically removed from Cloudinary when an Admin
+            deletes a lesson or course.
           </p>
         </div>
       </div>
 
-      <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-7">
+      <div className="cb-pane p-6 sm:p-7">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--cb-up-soft)] text-[var(--cb-up)] ring-1 ring-[var(--cb-line)]">
             <ShieldCheck className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="text-lg font-bold text-slate-900">
+            <h2 className="text-lg font-bold text-[var(--cb-text)]">
               Role-Based Admin Access
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[var(--cb-muted)]">
               Protected by Firebase Auth &amp; Super Admin Approval (
               <code>{userProfile?.role || "admin"}</code>).
             </p>
           </div>
         </div>
 
-        <div className="mt-4 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-600">
-          Signed in as <strong className="text-slate-900">{userProfile?.name}</strong>{" "}
+        <div className="cb-well mt-4 px-4 py-3 text-xs text-[var(--cb-muted)]">
+          Signed in as{" "}
+          <strong className="text-[var(--cb-text)]">{userProfile?.name}</strong>{" "}
           ({userProfile?.email}) — Role:{" "}
-          <span className="font-bold text-emerald-700">
+          <span className="font-bold text-[var(--cb-up)]">
             {userProfile?.role}
           </span>
         </div>
 
         {!cloudinaryStatus.firebaseAdminConfigured && (
-          <div className="mt-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-800">
+          <div className="mt-3 rounded-2xl border border-[var(--cb-line)] bg-[var(--cb-warn-soft)] px-4 py-3 text-xs text-[var(--cb-warn)]">
             <strong>Firebase Admin SDK Issue:</strong>{" "}
             {cloudinaryStatus.firebaseAdminError ||
               "FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, or FIREBASE_PRIVATE_KEY is missing in environment variables."}
@@ -171,12 +171,12 @@ CLOUDINARY_API_SECRET=your_cloudinary_api_secret`}
         )}
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-slate-200/90 bg-white p-6 shadow-xs">
+      <div className="cb-pane flex flex-wrap items-center justify-between gap-4 p-6">
         <div>
-          <h3 className="text-base font-bold text-slate-900">
+          <h3 className="text-base font-bold text-[var(--cb-text)]">
             Firestore Seed &amp; Backup
           </h3>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[var(--cb-muted)]">
             Seed starter packages/courses to Firestore or export a JSON backup.
           </p>
         </div>
@@ -184,16 +184,16 @@ CLOUDINARY_API_SECRET=your_cloudinary_api_secret`}
           <button
             type="button"
             onClick={handleExportJson}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
+            className="cb-btn cb-btn-ghost px-4 py-2 text-xs font-bold"
           >
-            <Download className="h-4 w-4 text-indigo-600" />
+            <Download className="h-4 w-4 text-[var(--cb-primary)]" />
             <span>Export JSON Backup</span>
           </button>
           <button
             type="button"
             disabled={saving}
             onClick={handleSeed}
-            className="inline-flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2 text-xs font-bold text-amber-800 hover:bg-amber-100 disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-xl border border-[var(--cb-line)] bg-[var(--cb-warn-soft)] px-4 py-2 text-xs font-bold text-[var(--cb-warn)] hover:brightness-105 disabled:opacity-60"
           >
             <Database className="h-4 w-4" />
             <span>

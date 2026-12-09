@@ -23,24 +23,24 @@ export default function VideoPreviewModal({ lesson, onClose }) {
       aria-modal="true"
       aria-label={`Preview ${lesson.title}`}
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-3xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl"
+        className="cb-pane-float w-full max-w-3xl overflow-hidden"
       >
-        <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+        <div className="flex items-center justify-between border-b border-[var(--cb-line)] px-6 py-4">
           <div className="min-w-0">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--cb-primary)]">
               <Film className="h-3.5 w-3.5" />
               <span>Admin Video Preview</span>
               {lesson.duration && (
-                <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-[11px] text-slate-600">
+                <span className="cb-badge cb-tabular font-mono text-[11px]">
                   {lesson.duration}
                 </span>
               )}
             </div>
-            <h3 className="mt-1 truncate text-base font-extrabold text-slate-900">
+            <h3 className="mt-1 truncate text-base font-extrabold text-[var(--cb-text)]">
               {lesson.title}
             </h3>
           </div>
@@ -48,7 +48,7 @@ export default function VideoPreviewModal({ lesson, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Close video preview"
-            className="rounded-xl border border-slate-200 bg-slate-50 p-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+            className="cb-btn cb-btn-ghost p-2"
           >
             <X className="h-5 w-5" />
           </button>
@@ -58,10 +58,10 @@ export default function VideoPreviewModal({ lesson, onClose }) {
           <VideoPlayer lesson={lesson} autoPlay />
 
           {lesson.resourceUrl && (
-            <div className="mt-4 flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs">
-              <span className="text-slate-600">
+            <div className="cb-well mt-4 flex items-center justify-between px-4 py-2.5 text-xs">
+              <span className="text-[var(--cb-muted)]">
                 Attached Resource:{" "}
-                <strong className="text-slate-900">
+                <strong className="text-[var(--cb-text)]">
                   {lesson.resourceLabel || "Downloadable Material"}
                 </strong>
               </span>
@@ -69,7 +69,7 @@ export default function VideoPreviewModal({ lesson, onClose }) {
                 href={lesson.resourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-bold text-indigo-600 hover:text-indigo-700"
+                className="inline-flex items-center gap-1 font-bold text-[var(--cb-primary)] hover:underline"
               >
                 <span>Open Link</span>
                 <ExternalLink className="h-3.5 w-3.5" />

@@ -15,21 +15,19 @@ export default function FaqSection() {
   return (
     <section
       id="faq"
-      className="border-t border-indigo-100/90 bg-gradient-to-b from-[#FAFAFF] to-[#F5F3FF]/60 py-20 sm:py-24"
+      className="border-t border-[var(--cb-line)] bg-[var(--cb-glass)] py-20 backdrop-blur-sm sm:py-24"
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-indigo-700">
+          <span className="cb-badge-primary inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider">
             <HelpCircle className="h-3.5 w-3.5" />
             Got Questions?
           </span>
-          <h2 className="mt-4 text-[clamp(1.75rem,3.5vw,2.25rem)] font-extrabold tracking-tight text-slate-900">
+          <h2 className="mt-4 text-[clamp(1.75rem,3.5vw,2.25rem)] font-extrabold tracking-tight text-[var(--cb-text)]">
             Frequently Asked{" "}
-            <span className="bg-gradient-to-r from-indigo-600 to-amber-500 bg-clip-text text-transparent">
-              Questions
-            </span>
+            <span className="cb-text-gradient">Questions</span>
           </h2>
-          <p className="mt-3 text-base text-slate-600">
+          <p className="mt-3 text-base text-[var(--cb-muted)]">
             Everything you need to know about vertiple.co packages, mentorship,
             and our learning ecosystem.
           </p>
@@ -42,10 +40,12 @@ export default function FaqSection() {
               return (
                 <div
                   key={faq.question}
-                  className={`overflow-hidden rounded-2xl border transition-[border-color,box-shadow,background-color] duration-200 ${
+                  className={`${
+                    isOpen ? "cb-pane-strong" : "cb-pane-soft"
+                  } overflow-hidden !rounded-2xl transition-[border-color,box-shadow,background-color] duration-200 ${
                     isOpen
-                      ? "border-indigo-300 bg-white shadow-md shadow-indigo-500/10"
-                      : "border-slate-200/90 bg-white/95 hover:border-indigo-200"
+                      ? "border-[color-mix(in_srgb,var(--cb-primary)_40%,var(--cb-line))]"
+                      : "hover:border-[color-mix(in_srgb,var(--cb-primary)_30%,var(--cb-line))]"
                   }`}
                 >
                   <button
@@ -54,18 +54,18 @@ export default function FaqSection() {
                     aria-expanded={isOpen}
                     className="flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6 sm:py-5"
                   >
-                    <span className="text-sm font-bold text-slate-900 sm:text-base">
+                    <span className="text-sm font-bold text-[var(--cb-text)] sm:text-base">
                       {faq.question}
                     </span>
                     <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-indigo-600 transition-transform duration-200 ${
+                      className={`h-5 w-5 shrink-0 text-[var(--cb-primary)] transition-transform duration-200 ${
                         isOpen ? "rotate-180" : ""
                       }`}
                     />
                   </button>
 
                   {isOpen && (
-                    <div className="border-t border-slate-100 px-6 pb-5 pt-4 text-sm leading-relaxed text-slate-600">
+                    <div className="border-t border-[var(--cb-line)] px-6 pb-5 pt-4 text-sm leading-relaxed text-[var(--cb-muted)]">
                       {faq.answer}
                     </div>
                   )}

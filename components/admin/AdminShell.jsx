@@ -28,6 +28,7 @@ import {
   Users,
   X,
 } from "lucide-react";
+import CorbelThemeControls from "@/components/shared/CorbelThemeControls";
 import { useAuth } from "@/context/AuthContext";
 import { siteConfig } from "@/data/siteData";
 import {
@@ -149,7 +150,7 @@ export default function AdminShell({ children }) {
 
   if (loading || !user || !userProfile) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F8FAFC] text-sm font-medium text-slate-500">
+      <div className="flex min-h-screen items-center justify-center bg-transparent text-sm font-medium text-[var(--cb-muted)]">
         Verifying admin access...
       </div>
     );
@@ -180,26 +181,28 @@ export default function AdminShell({ children }) {
     };
 
     return (
-      <div className="relative flex min-h-screen items-center justify-center bg-[#F8FAFC] px-4 py-12 text-slate-900">
-        <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-75 [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_80%)]" />
-        <div className="relative w-full max-w-lg rounded-3xl border border-slate-200 bg-white p-7 shadow-xl sm:p-8">
+      <div className="relative flex min-h-screen items-center justify-center bg-transparent px-4 py-12 text-[var(--cb-text)]">
+        <div className="fixed right-4 top-4 z-40">
+          <CorbelThemeControls compact />
+        </div>
+        <div className="cb-pane-float relative w-full max-w-lg p-7 sm:p-8">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 ring-1 ring-amber-200">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--cb-warn-soft)] text-[var(--cb-warn)] ring-1 ring-[var(--cb-line)]">
               <Clock className="h-5 w-5" />
             </div>
             <div>
-              <h1 className="text-xl font-extrabold text-slate-900">
+              <h1 className="text-xl font-extrabold text-[var(--cb-text)]">
                 Pending Super Admin Approval
               </h1>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[var(--cb-muted)]">
                 Signed in as {userProfile?.email || user.email}
               </p>
             </div>
           </div>
 
-          <p className="mt-5 text-sm leading-relaxed text-slate-600">
+          <p className="mt-5 text-sm leading-relaxed text-[var(--cb-muted)]">
             Your admin account is registered with{" "}
-            <code className="rounded bg-amber-50 px-1.5 py-0.5 font-mono text-amber-700">
+            <code className="rounded bg-[var(--cb-warn-soft)] px-1.5 py-0.5 font-mono text-[var(--cb-warn)]">
               role: &quot;admin&quot;
             </code>{" "}
             and is waiting for Super Admin approval before you can open the
@@ -207,9 +210,9 @@ export default function AdminShell({ children }) {
           </p>
 
           {isLegacyPreRbacAdmin && (
-            <div className="mt-4 rounded-2xl border border-indigo-200 bg-indigo-50/70 p-4 text-xs text-indigo-900">
+            <div className="cb-well mt-4 p-4 text-xs text-[var(--cb-text)]">
               <p className="font-bold">Initial Super Admin Setup</p>
-              <p className="mt-1 leading-relaxed text-indigo-800">
+              <p className="mt-1 leading-relaxed text-[var(--cb-muted)]">
                 If this is the primary owner account, you can claim initial
                 Super Admin access now (or set <code>SUPER_ADMIN_EMAIL</code> in{" "}
                 <code>.env.local</code>).
@@ -218,7 +221,7 @@ export default function AdminShell({ children }) {
                 type="button"
                 disabled={claimingSuper}
                 onClick={handleClaimSuperAdmin}
-                className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-indigo-700 disabled:opacity-60"
+                className="cb-btn cb-btn-primary mt-3 px-3.5 py-2 text-xs font-bold disabled:opacity-60"
               >
                 <ShieldCheck className="h-3.5 w-3.5" />
                 <span>
@@ -233,7 +236,7 @@ export default function AdminShell({ children }) {
               type="button"
               onClick={handleRefresh}
               disabled={refreshing}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-4 py-2.5 text-sm font-bold text-white shadow-md hover:brightness-110 disabled:opacity-60"
+              className="cb-btn cb-btn-primary flex-1 px-4 py-2.5 text-sm font-bold disabled:opacity-60"
             >
               <RefreshCw
                 className={`h-4 w-4 ${refreshing ? "animate-spin" : ""}`}
@@ -248,7 +251,7 @@ export default function AdminShell({ children }) {
                 await logout();
                 router.replace("/admin/login");
               }}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-semibold text-rose-700 hover:bg-rose-100"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--cb-line)] bg-[var(--cb-down-soft)] px-4 py-2.5 text-sm font-semibold text-[var(--cb-down)] hover:brightness-105"
             >
               <LogOut className="h-4 w-4" />
               <span>Sign Out</span>
@@ -261,23 +264,26 @@ export default function AdminShell({ children }) {
 
   if (isRevokedAdmin(userProfile)) {
     return (
-      <div className="relative flex min-h-screen items-center justify-center bg-[#F8FAFC] px-4 py-12 text-slate-900">
-        <div className="relative w-full max-w-lg rounded-3xl border border-rose-200 bg-white p-7 shadow-xl sm:p-8">
+      <div className="relative flex min-h-screen items-center justify-center bg-transparent px-4 py-12 text-[var(--cb-text)]">
+        <div className="fixed right-4 top-4 z-40">
+          <CorbelThemeControls compact />
+        </div>
+        <div className="cb-pane-float relative w-full max-w-lg p-7 sm:p-8">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-rose-50 text-rose-600 ring-1 ring-rose-200">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--cb-down-soft)] text-[var(--cb-down)] ring-1 ring-[var(--cb-line)]">
               <ShieldAlert className="h-5 w-5" />
             </div>
             <div>
-              <h1 className="text-xl font-extrabold text-slate-900">
+              <h1 className="text-xl font-extrabold text-[var(--cb-text)]">
                 Admin Access{" "}
                 {userProfile.status === "rejected" ? "Rejected" : "Revoked"}
               </h1>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[var(--cb-muted)]">
                 {userProfile?.email || user.email}
               </p>
             </div>
           </div>
-          <p className="mt-4 text-sm text-slate-600">
+          <p className="mt-4 text-sm text-[var(--cb-muted)]">
             This admin account does not have active approval from the Super
             Admin.
           </p>
@@ -288,7 +294,7 @@ export default function AdminShell({ children }) {
                 await logout();
                 router.replace("/admin/login");
               }}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-semibold text-rose-700 hover:bg-rose-100"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[var(--cb-line)] bg-[var(--cb-down-soft)] px-4 py-2.5 text-sm font-semibold text-[var(--cb-down)] hover:brightness-105"
             >
               <LogOut className="h-4 w-4" />
               <span>Sign Out</span>
@@ -309,53 +315,55 @@ export default function AdminShell({ children }) {
     };
 
     return (
-      <div className="relative flex min-h-screen items-center justify-center bg-[#F8FAFC] px-4 py-12 text-slate-900">
-        <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-75 [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_80%)]" />
-        <div className="relative w-full max-w-lg rounded-3xl border border-slate-200 bg-white p-7 shadow-xl sm:p-8">
+      <div className="relative flex min-h-screen items-center justify-center bg-transparent px-4 py-12 text-[var(--cb-text)]">
+        <div className="fixed right-4 top-4 z-40">
+          <CorbelThemeControls compact />
+        </div>
+        <div className="cb-pane-float relative w-full max-w-lg p-7 sm:p-8">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 ring-1 ring-amber-200">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--cb-warn-soft)] text-[var(--cb-warn)] ring-1 ring-[var(--cb-line)]">
               <ShieldAlert className="h-5 w-5" />
             </div>
             <div>
-              <h1 className="text-xl font-extrabold text-slate-900">
+              <h1 className="text-xl font-extrabold text-[var(--cb-text)]">
                 Admin Access Required
               </h1>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[var(--cb-muted)]">
                 Signed in as {userProfile?.email || user.email} (
                 {userProfile?.role || "user"})
               </p>
             </div>
           </div>
 
-          <p className="mt-5 text-sm leading-relaxed text-slate-600">
+          <p className="mt-5 text-sm leading-relaxed text-[var(--cb-muted)]">
             Regular user accounts cannot access the Admin CMS. Sign in via the{" "}
             <Link
               href="/admin/login"
-              className="font-bold text-indigo-600 underline"
+              className="font-bold text-[var(--cb-primary)] underline"
             >
               Admin Portal (/admin/login)
             </Link>{" "}
             or set your email in{" "}
-            <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-indigo-700">
+            <code className="rounded bg-[var(--cb-well)] px-1.5 py-0.5 font-mono text-[var(--cb-primary)]">
               SUPER_ADMIN_EMAIL
             </code>
             .
           </p>
 
-          <div className="mt-4 space-y-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-600">
+          <div className="cb-well mt-4 space-y-3 p-4 text-xs text-[var(--cb-muted)]">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 font-semibold text-slate-800">
-                <Database className="h-3.5 w-3.5 text-indigo-600" />
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--cb-text)]">
+                <Database className="h-3.5 w-3.5 text-[var(--cb-primary)]" />
                 User UID:
               </span>
               <button
                 type="button"
                 onClick={handleCopyUid}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-mono text-[11px] font-semibold text-indigo-600 hover:bg-indigo-50"
+                className="cb-btn cb-btn-ghost px-2.5 py-1 font-mono text-[11px] font-semibold text-[var(--cb-primary)]"
               >
                 {copiedUid ? (
                   <>
-                    <Check className="h-3 w-3 text-emerald-600" />
+                    <Check className="h-3 w-3 text-[var(--cb-up)]" />
                     Copied
                   </>
                 ) : (
@@ -373,7 +381,7 @@ export default function AdminShell({ children }) {
               type="button"
               onClick={handleRefresh}
               disabled={refreshing}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-4 py-2.5 text-sm font-bold text-white shadow-md hover:brightness-110 disabled:opacity-60"
+              className="cb-btn cb-btn-primary flex-1 px-4 py-2.5 text-sm font-bold disabled:opacity-60"
             >
               <RefreshCw
                 className={`h-4 w-4 ${refreshing ? "animate-spin" : ""}`}
@@ -383,7 +391,7 @@ export default function AdminShell({ children }) {
 
             <Link
               href="/dashboard"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              className="cb-btn cb-btn-ghost px-4 py-2.5 text-sm font-semibold"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Student Dashboard</span>
@@ -395,7 +403,7 @@ export default function AdminShell({ children }) {
                 await logout();
                 router.replace("/admin/login");
               }}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-semibold text-rose-700 hover:bg-rose-100"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--cb-line)] bg-[var(--cb-down-soft)] px-4 py-2.5 text-sm font-semibold text-[var(--cb-down)] hover:brightness-105"
             >
               <LogOut className="h-4 w-4" />
               <span>Sign Out</span>
@@ -432,7 +440,7 @@ export default function AdminShell({ children }) {
     <div className="flex h-full flex-col justify-between p-5">
       <div>
         <Link href="/admin" className="flex items-center gap-3 px-2 py-1">
-          <div className="h-9 w-9 overflow-hidden rounded-xl shadow-xs ring-1 ring-slate-200">
+          <div className="h-9 w-9 overflow-hidden rounded-xl shadow-xs ring-1 ring-[var(--cb-line)]">
             <Image
               src={siteConfig.logo}
               alt={siteConfig.brandName}
@@ -442,11 +450,11 @@ export default function AdminShell({ children }) {
             />
           </div>
           <div>
-            <span className="block text-base font-extrabold tracking-tight text-slate-900">
+            <span className="block text-base font-extrabold tracking-tight text-[var(--cb-text)]">
               {siteConfig.brandName}
             </span>
-            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-indigo-600">
-              <Sparkles className="h-3 w-3 text-amber-500" />
+            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--cb-primary)]">
+              <Sparkles className="h-3 w-3 text-[var(--cb-warn)]" />
               {superAdmin ? "Super Admin CMS" : "Owner CMS"}
             </span>
           </div>
@@ -461,17 +469,17 @@ export default function AdminShell({ children }) {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileNavOpen(false)}
-                className={`group flex min-h-[44px] items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${
+                className={`group flex min-h-[44px] items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all ${
                   active
-                    ? "bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200/80"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                    ? "bg-[var(--cb-well)] text-[var(--cb-primary)] ring-1 ring-[var(--cb-line)]"
+                    : "text-[var(--cb-muted)] hover:bg-[var(--cb-well)] hover:text-[var(--cb-text)]"
                 }`}
               >
                 <Icon
                   className={`h-4 w-4 shrink-0 ${
                     active
-                      ? "text-indigo-600"
-                      : "text-indigo-500/80 group-hover:text-indigo-600"
+                      ? "text-[var(--cb-primary)]"
+                      : "text-[var(--cb-muted)] group-hover:text-[var(--cb-primary)]"
                   }`}
                 />
                 <span>{item.label}</span>
@@ -481,21 +489,21 @@ export default function AdminShell({ children }) {
         </nav>
       </div>
 
-      <div className="space-y-2.5 border-t border-slate-200/80 pt-5">
+      <div className="space-y-2.5 border-t border-[var(--cb-line)] pt-5">
         <Link
           href="/dashboard"
-          className="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:text-indigo-700"
+          className="cb-btn cb-btn-ghost w-full justify-between px-3.5 py-2.5 text-xs"
         >
           <span>Student Dashboard</span>
-          <GraduationCap className="h-3.5 w-3.5 text-amber-500" />
+          <GraduationCap className="h-3.5 w-3.5 text-[var(--cb-warn)]" />
         </Link>
 
         <Link
           href="/"
-          className="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:text-indigo-700"
+          className="cb-btn cb-btn-ghost w-full justify-between px-3.5 py-2.5 text-xs"
         >
           <span>View Live Homepage</span>
-          <ExternalLink className="h-3.5 w-3.5 text-indigo-600" />
+          <ExternalLink className="h-3.5 w-3.5 text-[var(--cb-primary)]" />
         </Link>
 
         <button
@@ -504,7 +512,7 @@ export default function AdminShell({ children }) {
             await logout();
             router.replace("/admin/login");
           }}
-          className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-600 transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700"
+          className="flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--cb-line)] bg-[var(--cb-glass-2)] px-3.5 py-2.5 text-xs font-semibold text-[var(--cb-muted)] transition-colors hover:border-[var(--cb-down)] hover:bg-[var(--cb-down-soft)] hover:text-[var(--cb-down)]"
         >
           <LogOut className="h-3.5 w-3.5" />
           <span>Sign Out</span>
@@ -514,8 +522,8 @@ export default function AdminShell({ children }) {
   );
 
   return (
-    <div className="flex min-h-screen bg-[#F8FAFC] text-slate-900">
-      <aside className="sticky top-0 hidden h-screen w-68 shrink-0 border-r border-slate-200/90 bg-white shadow-[1px_0_16px_rgba(15,23,42,0.03)] lg:block">
+    <div className="flex min-h-screen bg-transparent text-[var(--cb-text)]">
+      <aside className="sticky top-0 hidden h-screen w-68 shrink-0 border-r border-[var(--cb-line)] bg-[var(--cb-float)] backdrop-blur-2xl lg:block">
         {SidebarContent}
       </aside>
 
@@ -526,15 +534,15 @@ export default function AdminShell({ children }) {
           aria-modal="true"
         >
           <div
-            className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs"
+            className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"
             onClick={() => setMobileNavOpen(false)}
           />
-          <aside className="relative z-10 w-72 max-w-[85vw] overflow-y-auto border-r border-slate-200 bg-white shadow-2xl">
+          <aside className="relative z-10 w-72 max-w-[85vw] overflow-y-auto border-r border-[var(--cb-line)] bg-[var(--cb-float)] shadow-2xl backdrop-blur-2xl">
             <button
               type="button"
               onClick={() => setMobileNavOpen(false)}
               aria-label="Close admin sidebar"
-              className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+              className="cb-btn cb-btn-ghost absolute right-3 top-3 h-11 w-11 p-0"
             >
               <X className="h-5 w-5" />
             </button>
@@ -544,21 +552,21 @@ export default function AdminShell({ children }) {
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b border-slate-200/80 bg-white/85 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b border-[var(--cb-line)] bg-[var(--cb-float)] px-4 backdrop-blur-2xl sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileNavOpen(true)}
               aria-label="Open admin sidebar"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 lg:hidden"
+              className="cb-btn cb-btn-ghost h-11 w-11 shrink-0 p-0 lg:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
             <div className="min-w-0">
-              <p className="truncate text-sm font-bold text-slate-900">
+              <p className="truncate text-sm font-bold text-[var(--cb-text)]">
                 {activeNav.label}
               </p>
-              <p className="hidden text-xs text-slate-500 sm:block">
+              <p className="hidden text-xs text-[var(--cb-muted)] sm:block">
                 {superAdmin
                   ? "Super Admin Control • Full Access & Admin Approvals"
                   : "Approved Admin • Cloud Firestore Synced"}
@@ -566,17 +574,17 @@ export default function AdminShell({ children }) {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <CorbelThemeControls compact />
+
             <span
-              className={`hidden items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold sm:inline-flex ${
-                superAdmin
-                  ? "border-purple-200 bg-purple-50 text-purple-700"
-                  : "border-emerald-200 bg-emerald-50 text-emerald-700"
+              className={`cb-badge hidden sm:inline-flex ${
+                superAdmin ? "cb-badge-primary" : "cb-badge-up"
               }`}
             >
               <span
                 className={`h-2 w-2 rounded-full ${
-                  superAdmin ? "bg-purple-500" : "bg-emerald-500"
+                  superAdmin ? "bg-[var(--cb-primary)]" : "bg-[var(--cb-up)]"
                 }`}
               />
               {superAdmin ? "Super Admin" : "Admin"}:{" "}
@@ -589,19 +597,19 @@ export default function AdminShell({ children }) {
           {hasRouteAccess ? (
             children
           ) : (
-            <div className="rounded-3xl border border-amber-200 bg-white p-10 text-center shadow-xs">
-              <ShieldAlert className="mx-auto h-10 w-10 text-amber-500" />
-              <h2 className="mt-3 text-xl font-extrabold text-slate-900">
+            <div className="cb-pane p-10 text-center">
+              <ShieldAlert className="mx-auto h-10 w-10 text-[var(--cb-warn)]" />
+              <h2 className="mt-3 text-xl font-extrabold text-[var(--cb-text)]">
                 Section Permission Required
               </h2>
-              <p className="mt-1.5 text-sm text-slate-600">
+              <p className="mt-1.5 text-sm text-[var(--cb-muted)]">
                 Your Admin account does not currently have permission for{" "}
                 <code>{requiredPerm}</code>. Ask the Super Admin to enable it in{" "}
                 <strong>Manage Admins</strong>.
               </p>
               <Link
                 href="/admin"
-                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-xs font-bold text-white"
+                className="cb-btn cb-btn-ink mt-5 px-5 py-2.5 text-xs font-bold"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>Back to Admin Overview</span>

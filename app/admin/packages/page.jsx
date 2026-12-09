@@ -191,10 +191,10 @@ export default function AdminPackagesPage() {
     <div className="space-y-6 overflow-x-clip">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900">
+          <h1 className="text-2xl font-extrabold text-[var(--cb-text)]">
             Package Manager
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-[var(--cb-muted)]">
             Create, edit, and price skill bundles in Cloud Firestore. Updates
             sync live to the homepage.
           </p>
@@ -209,7 +209,7 @@ export default function AdminPackagesPage() {
                 const res = await seedStarterData();
                 if (res.ok) showToast("Seeded starter packages to Firestore!");
               }}
-              className="inline-flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm font-bold text-amber-800 hover:bg-amber-100"
+              className="inline-flex items-center gap-2 rounded-xl border border-[var(--cb-line)] bg-[var(--cb-warn-soft)] px-4 py-2.5 text-sm font-bold text-[var(--cb-warn)] hover:brightness-105"
             >
               <Database className="h-4 w-4" />
               <span>Seed Starter Data</span>
@@ -218,7 +218,7 @@ export default function AdminPackagesPage() {
           <button
             type="button"
             onClick={openCreateModal}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-indigo-600/20 hover:brightness-110"
+            className="cb-btn cb-btn-primary px-5 py-2.5 text-sm font-bold"
           >
             <Plus className="h-4 w-4" />
             <span>Create New Package</span>
@@ -227,14 +227,14 @@ export default function AdminPackagesPage() {
       </div>
 
       {toast && (
-        <div className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
-          <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+        <div className="flex items-center gap-2 rounded-2xl border border-[var(--cb-line)] bg-[var(--cb-up-soft)] px-4 py-3 text-sm font-medium text-[var(--cb-up)]">
+          <CheckCircle2 className="h-4 w-4" />
           <span>{toast}</span>
         </div>
       )}
 
       {error && (
-        <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700">
+        <div className="rounded-2xl border border-[var(--cb-line)] bg-[var(--cb-down-soft)] px-4 py-3 text-sm font-medium text-[var(--cb-down)]">
           {error}
         </div>
       )}
@@ -243,10 +243,8 @@ export default function AdminPackagesPage() {
         <button
           type="button"
           onClick={() => setFilterCategory("all")}
-          className={`rounded-xl px-4 py-2 text-xs font-bold transition-all sm:text-sm ${
-            filterCategory === "all"
-              ? "bg-indigo-600 text-white"
-              : "border border-slate-200 bg-white text-slate-600 hover:text-slate-900"
+          className={`cb-btn px-4 py-2 text-xs font-bold sm:text-sm ${
+            filterCategory === "all" ? "cb-btn-ink" : "cb-btn-ghost"
           }`}
         >
           All Categories
@@ -256,10 +254,8 @@ export default function AdminPackagesPage() {
             key={cat.id}
             type="button"
             onClick={() => setFilterCategory(cat.id)}
-            className={`rounded-xl px-4 py-2 text-xs font-bold transition-all sm:text-sm ${
-              filterCategory === cat.id
-                ? "bg-indigo-600 text-white"
-                : "border border-slate-200 bg-white text-slate-600 hover:text-slate-900"
+            className={`cb-btn cb-tabular px-4 py-2 text-xs font-bold sm:text-sm ${
+              filterCategory === cat.id ? "cb-btn-ink" : "cb-btn-ghost"
             }`}
           >
             {cat.label} ({cat.packages.length})
@@ -270,18 +266,18 @@ export default function AdminPackagesPage() {
       <div className="space-y-8">
         {visibleCategories.map((category) => (
           <div key={category.id} className="space-y-4">
-            <div className="flex items-center gap-2.5 border-b border-slate-200 pb-3">
-              <Layers className="h-5 w-5 text-indigo-600" />
-              <h2 className="text-lg font-extrabold text-slate-900">
+            <div className="flex items-center gap-2.5 border-b border-[var(--cb-line)] pb-3">
+              <Layers className="h-5 w-5 text-[var(--cb-primary)]" />
+              <h2 className="text-lg font-extrabold text-[var(--cb-text)]">
                 {category.label}
               </h2>
-              <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">
+              <span className="cb-badge cb-tabular">
                 {category.packages.length} tiers
               </span>
             </div>
 
             {category.packages.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
+              <div className="cb-well border-dashed p-8 text-center text-sm text-[var(--cb-muted)]">
                 No packages in this category yet. Click &ldquo;Create New
                 Package&rdquo; to add one.
               </div>
@@ -295,107 +291,107 @@ export default function AdminPackagesPage() {
                     : featuresList.slice(0, 3);
                   const hiddenCount = Math.max(0, featuresList.length - 3);
                   return (
-                  <div
-                    key={pkg.id}
-                    className={`box-border flex min-w-0 max-w-full flex-col rounded-3xl border bg-white p-4 shadow-xs transition-[border-color,box-shadow] sm:p-5 lg:p-6 ${
-                      pkg.popular
-                        ? "border-amber-400 shadow-md shadow-amber-500/10"
-                        : "border-slate-200/90"
-                    }`}
-                  >
-                    <div className="flex min-w-0 items-start justify-between gap-2.5">
-                      <div className="min-w-0">
-                        <span className="inline-block max-w-full truncate rounded-lg bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">
-                          {pkg.badge}
-                        </span>
-                        <h3 className="mt-1.5 text-lg font-extrabold leading-snug text-slate-900 sm:mt-2.5 sm:text-xl">
-                          {pkg.name}
-                        </h3>
+                    <div
+                      key={pkg.id}
+                      className={`box-border flex min-w-0 max-w-full flex-col p-4 transition-[border-color,box-shadow] sm:p-5 lg:p-6 ${
+                        pkg.popular
+                          ? "cb-pane-strong border-[var(--cb-warn)]/50"
+                          : "cb-pane"
+                      }`}
+                    >
+                      <div className="flex min-w-0 items-start justify-between gap-2.5">
+                        <div className="min-w-0">
+                          <span className="cb-badge cb-badge-primary max-w-full truncate">
+                            {pkg.badge}
+                          </span>
+                          <h3 className="mt-1.5 text-lg font-extrabold leading-snug text-[var(--cb-text)] sm:mt-2.5 sm:text-xl">
+                            {pkg.name}
+                          </h3>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => handleTogglePopular(pkg.id, category.id)}
+                          title="Toggle Most Popular"
+                          className={`inline-flex min-h-[36px] shrink-0 items-center gap-1 rounded-full px-3 py-1 text-[11px] font-bold transition-colors ${
+                            pkg.popular
+                              ? "cb-badge-warn border border-[var(--cb-warn)]/40"
+                              : "border border-[var(--cb-line)] bg-[var(--cb-well)] text-[var(--cb-muted)] hover:text-[var(--cb-text)]"
+                          }`}
+                        >
+                          <Sparkles className="h-3 w-3" />
+                          <span>{pkg.popular ? "Most Popular" : "Standard"}</span>
+                        </button>
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() => handleTogglePopular(pkg.id, category.id)}
-                        title="Toggle Most Popular"
-                        className={`inline-flex min-h-[36px] shrink-0 items-center gap-1 rounded-full px-3 py-1 text-[11px] font-bold transition-colors ${
-                          pkg.popular
-                            ? "bg-amber-500 text-white"
-                            : "border border-slate-200 bg-slate-50 text-slate-600 hover:text-slate-900"
-                        }`}
-                      >
-                        <Sparkles className="h-3 w-3" />
-                        <span>{pkg.popular ? "Most Popular" : "Standard"}</span>
-                      </button>
-                    </div>
+                      <p className="mt-1.5 line-clamp-2 text-xs leading-snug text-[var(--cb-muted)] sm:mt-2 sm:line-clamp-none sm:leading-relaxed">
+                        {pkg.tagline}
+                      </p>
 
-                    <p className="mt-1.5 line-clamp-2 text-xs leading-snug text-slate-600 sm:mt-2 sm:line-clamp-none sm:leading-relaxed">
-                      {pkg.tagline}
-                    </p>
-
-                    <div className="mt-3 flex flex-wrap items-baseline gap-2 border-y border-slate-200/80 py-2.5 sm:mt-4 sm:gap-2.5 sm:py-3.5">
-                      <span className="text-xl font-extrabold text-slate-900 sm:text-2xl">
-                        {pkg.price}
-                      </span>
-                      <span className="text-xs text-slate-400 line-through">
-                        {pkg.originalPrice}
-                      </span>
-                      {pkg.discount && (
-                        <span className="ml-auto shrink-0 rounded bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700">
-                          {pkg.discount}
+                      <div className="mt-3 flex flex-wrap items-baseline gap-2 border-y border-[var(--cb-line)] py-2.5 sm:mt-4 sm:gap-2.5 sm:py-3.5">
+                        <span className="cb-tabular text-xl font-extrabold text-[var(--cb-text)] sm:text-2xl">
+                          {pkg.price}
                         </span>
-                      )}
-                    </div>
-
-                    <ul className="mt-3 flex-1 space-y-1.5 text-xs text-slate-700 sm:mt-4">
-                      {visibleFeatures.map((feat) => (
-                        <li key={feat} className="flex items-start gap-2">
-                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-indigo-600" />
-                          <span className={isExpanded ? "" : "line-clamp-1"}>
-                            {feat}
+                        <span className="cb-tabular text-xs text-[var(--cb-muted)] line-through opacity-70">
+                          {pkg.originalPrice}
+                        </span>
+                        {pkg.discount && (
+                          <span className="cb-badge cb-badge-up cb-tabular ml-auto shrink-0 text-[11px]">
+                            {pkg.discount}
                           </span>
-                        </li>
-                      ))}
-                      {hiddenCount > 0 && (
-                        <li>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setExpandedAdminPkg((prev) => ({
-                                ...prev,
-                                [pkg.id]: !prev[pkg.id],
-                              }))
-                            }
-                            className="py-0.5 text-[11px] font-bold text-indigo-600 hover:text-indigo-700"
-                          >
-                            {isExpanded
-                              ? "Show fewer features"
-                              : `+ ${hiddenCount} more feature${hiddenCount === 1 ? "" : "s"}`}
-                          </button>
-                        </li>
-                      )}
-                    </ul>
+                        )}
+                      </div>
 
-                    <div className="mt-4 flex items-center gap-2 border-t border-slate-200/80 pt-3 sm:mt-5 sm:pt-4">
-                      <button
-                        type="button"
-                        onClick={() => openEditModal(pkg, category.id)}
-                        className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-700 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
-                      >
-                        <Edit3 className="h-3.5 w-3.5" />
-                        <span>Edit Package</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handleDeletePackage(pkg.id, pkg.name, category.id)
-                        }
-                        aria-label={`Delete ${pkg.name}`}
-                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-100"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
+                      <ul className="mt-3 flex-1 space-y-1.5 text-xs text-[var(--cb-text)] sm:mt-4">
+                        {visibleFeatures.map((feat) => (
+                          <li key={feat} className="flex items-start gap-2">
+                            <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--cb-primary)]" />
+                            <span className={isExpanded ? "" : "line-clamp-1"}>
+                              {feat}
+                            </span>
+                          </li>
+                        ))}
+                        {hiddenCount > 0 && (
+                          <li>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setExpandedAdminPkg((prev) => ({
+                                  ...prev,
+                                  [pkg.id]: !prev[pkg.id],
+                                }))
+                              }
+                              className="py-0.5 text-[11px] font-bold text-[var(--cb-primary)] hover:underline"
+                            >
+                              {isExpanded
+                                ? "Show fewer features"
+                                : `+ ${hiddenCount} more feature${hiddenCount === 1 ? "" : "s"}`}
+                            </button>
+                          </li>
+                        )}
+                      </ul>
+
+                      <div className="mt-4 flex items-center gap-2 border-t border-[var(--cb-line)] pt-3 sm:mt-5 sm:pt-4">
+                        <button
+                          type="button"
+                          onClick={() => openEditModal(pkg, category.id)}
+                          className="cb-btn cb-btn-ghost min-h-[44px] flex-1 px-3 py-2 text-xs font-bold"
+                        >
+                          <Edit3 className="h-3.5 w-3.5" />
+                          <span>Edit Package</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleDeletePackage(pkg.id, pkg.name, category.id)
+                          }
+                          aria-label={`Delete ${pkg.name}`}
+                          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--cb-line)] bg-[var(--cb-down-soft)] text-[var(--cb-down)] hover:brightness-105"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      </div>
                     </div>
-                  </div>
                   );
                 })}
               </div>
@@ -410,25 +406,25 @@ export default function AdminPackagesPage() {
           role="dialog"
           aria-modal="true"
           onClick={() => setModalOpen(false)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl sm:p-7"
+            className="cb-pane-float max-h-[90vh] w-full max-w-2xl overflow-y-auto p-6 sm:p-7"
           >
-            <div className="flex items-center justify-between border-b border-slate-200 pb-4">
+            <div className="flex items-center justify-between border-b border-[var(--cb-line)] pb-4">
               <div>
-                <h2 className="text-xl font-extrabold text-slate-900">
+                <h2 className="text-xl font-extrabold text-[var(--cb-text)]">
                   {form.id ? `Edit Package: ${form.name}` : "Create New Package"}
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[var(--cb-muted)]">
                   Saves to Firestore <code>packages</code> collection.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-xl border border-slate-200 bg-slate-50 p-2 text-slate-500 hover:text-slate-900"
+                className="cb-btn cb-btn-ghost p-2"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -437,7 +433,7 @@ export default function AdminPackagesPage() {
             <form onSubmit={handleSavePackage} className="mt-5 space-y-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1.5 block text-xs font-semibold text-[var(--cb-text)]">
                     Category
                   </label>
                   <select
@@ -445,7 +441,7 @@ export default function AdminPackagesPage() {
                     onChange={(e) =>
                       setForm({ ...form, categoryId: e.target.value })
                     }
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+                    className="cb-input w-full"
                   >
                     {data.packageCategories.map((cat) => (
                       <option key={cat.id} value={cat.id}>
@@ -456,7 +452,7 @@ export default function AdminPackagesPage() {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1.5 block text-xs font-semibold text-[var(--cb-text)]">
                     Package Title *
                   </label>
                   <input
@@ -465,13 +461,13 @@ export default function AdminPackagesPage() {
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     placeholder="e.g. Creator Pro"
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+                    className="cb-input w-full"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                <label className="mb-1.5 block text-xs font-semibold text-[var(--cb-text)]">
                   Subtitle / Tagline *
                 </label>
                 <input
@@ -480,13 +476,13 @@ export default function AdminPackagesPage() {
                   value={form.tagline}
                   onChange={(e) => setForm({ ...form, tagline: e.target.value })}
                   placeholder="Short one-line pitch for this bundle"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+                  className="cb-input w-full"
                 />
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1.5 block text-xs font-semibold text-[var(--cb-text)]">
                     Discounted Price (₹) *
                   </label>
                   <input
@@ -497,12 +493,12 @@ export default function AdminPackagesPage() {
                     onChange={(e) =>
                       setForm({ ...form, priceNumber: e.target.value })
                     }
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+                    className="cb-input cb-tabular w-full"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1.5 block text-xs font-semibold text-[var(--cb-text)]">
                     Original MRP (₹)
                   </label>
                   <input
@@ -512,14 +508,14 @@ export default function AdminPackagesPage() {
                     onChange={(e) =>
                       setForm({ ...form, originalPriceNumber: e.target.value })
                     }
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+                    className="cb-input cb-tabular w-full"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1.5 block text-xs font-semibold text-[var(--cb-text)]">
                     Badge Label
                   </label>
                   <input
@@ -529,11 +525,11 @@ export default function AdminPackagesPage() {
                       setForm({ ...form, badge: e.target.value })
                     }
                     placeholder="Career Accelerator"
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+                    className="cb-input w-full"
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1.5 block text-xs font-semibold text-[var(--cb-text)]">
                     Courses Summary
                   </label>
                   <input
@@ -543,11 +539,11 @@ export default function AdminPackagesPage() {
                       setForm({ ...form, coursesCount: e.target.value })
                     }
                     placeholder="14 Practical Courses"
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+                    className="cb-input w-full"
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1.5 block text-xs font-semibold text-[var(--cb-text)]">
                     Access Type
                   </label>
                   <input
@@ -557,18 +553,18 @@ export default function AdminPackagesPage() {
                       setForm({ ...form, access: e.target.value })
                     }
                     placeholder="Lifetime Access"
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+                    className="cb-input w-full"
                   />
                 </div>
               </div>
 
-              <label className="flex cursor-pointer items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3">
+              <label className="cb-well flex cursor-pointer items-center justify-between px-4 py-3">
                 <div>
-                  <p className="text-sm font-bold text-slate-900">
+                  <p className="text-sm font-bold text-[var(--cb-text)]">
                     Mark as &ldquo;Most Popular&rdquo;
                   </p>
-                  <p className="text-xs text-slate-500">
-                    Highlights this tier with an amber badge and gradient frame.
+                  <p className="text-xs text-[var(--cb-muted)]">
+                    Highlights this tier with an amber badge and accent frame.
                   </p>
                 </div>
                 <input
@@ -577,12 +573,12 @@ export default function AdminPackagesPage() {
                   onChange={(e) =>
                     setForm({ ...form, popular: e.target.checked })
                   }
-                  className="h-5 w-5 accent-amber-500"
+                  className="h-5 w-5 accent-[var(--cb-primary)]"
                 />
               </label>
 
               <div>
-                <label className="mb-2 block text-xs font-semibold text-slate-700">
+                <label className="mb-2 block text-xs font-semibold text-[var(--cb-text)]">
                   Features Bullet List
                 </label>
                 <div className="flex gap-2">
@@ -597,12 +593,12 @@ export default function AdminPackagesPage() {
                       }
                     }}
                     placeholder="Add a feature bullet and press Add..."
-                    className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+                    className="cb-input flex-1"
                   />
                   <button
                     type="button"
                     onClick={handleAddFeature}
-                    className="rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2 text-xs font-bold text-indigo-700 hover:bg-indigo-100"
+                    className="cb-btn cb-btn-ink px-4 py-2 text-xs font-bold"
                   >
                     Add
                   </button>
@@ -612,13 +608,13 @@ export default function AdminPackagesPage() {
                   {form.features.map((feat, idx) => (
                     <div
                       key={`${feat}-${idx}`}
-                      className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700"
+                      className="cb-well flex items-center justify-between gap-2 px-3 py-2 text-xs text-[var(--cb-text)]"
                     >
                       <span className="truncate">{feat}</span>
                       <button
                         type="button"
                         onClick={() => handleRemoveFeature(idx)}
-                        className="text-slate-400 hover:text-rose-600"
+                        className="text-[var(--cb-muted)] hover:text-[var(--cb-down)]"
                         aria-label="Remove feature"
                       >
                         <X className="h-3.5 w-3.5" />
@@ -628,18 +624,18 @@ export default function AdminPackagesPage() {
                 </div>
               </div>
 
-              <div className="flex justify-end gap-3 border-t border-slate-200 pt-4">
+              <div className="flex justify-end gap-3 border-t border-[var(--cb-line)] pt-4">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600 hover:text-slate-900"
+                  className="cb-btn cb-btn-ghost px-4 py-2.5 text-sm font-semibold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-2.5 text-sm font-bold text-white shadow-md hover:brightness-110 disabled:opacity-60"
+                  className="cb-btn cb-btn-primary px-6 py-2.5 text-sm font-bold disabled:opacity-60"
                 >
                   {saving ? "Saving..." : "Save Package"}
                 </button>

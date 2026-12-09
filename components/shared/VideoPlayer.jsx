@@ -75,21 +75,21 @@ export default function VideoPlayer({
         onContextMenu={(e) => e.preventDefault()}
         onDragStart={(e) => e.preventDefault()}
         onKeyDown={handleBlockedShortcut}
-        className="relative aspect-video w-full select-none overflow-hidden rounded-2xl border border-slate-200 bg-black shadow-xl"
+        className="relative aspect-video w-full select-none overflow-hidden rounded-2xl border border-[var(--cb-line)] bg-black shadow-xl"
       >
         {mediaNode}
         {watermarkText && (
           <div
             aria-hidden="true"
-            className={`pointer-events-none absolute z-20 select-none rounded-md bg-slate-950/45 px-2.5 py-1 font-mono text-[11px] font-semibold tracking-wide text-white/60 backdrop-blur-[1px] transition-all duration-700 ${WATERMARK_POSITIONS[slotIndex]}`}
+            className={`pointer-events-none absolute z-20 select-none rounded-md bg-slate-950/55 px-2.5 py-1 font-mono text-[11px] font-semibold tracking-wide text-white/70 backdrop-blur-[1px] transition-all duration-700 ${WATERMARK_POSITIONS[slotIndex]}`}
           >
             {watermarkText}
           </div>
         )}
       </div>
       {watermarkText && (
-        <p className="flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
-          <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+        <p className="flex items-center gap-1.5 text-[11px] font-medium text-[var(--cb-muted)]">
+          <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[var(--cb-up)]" />
           <span>
             Protected stream licensed to {watermarkText}. Downloading or
             re-distributing is strictly prohibited.
@@ -151,14 +151,14 @@ export default function VideoPlayer({
   }
 
   return (
-    <div className="flex aspect-video w-full flex-col items-center justify-center rounded-2xl border border-dashed border-indigo-200 bg-slate-50 p-6 text-center">
-      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 ring-1 ring-indigo-200">
+    <div className="cb-well flex aspect-video w-full flex-col items-center justify-center rounded-2xl border-dashed p-6 text-center">
+      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--cb-float)] text-[var(--cb-primary)] ring-1 ring-[var(--cb-line)]">
         <Video className="h-6 w-6" />
       </div>
-      <p className="mt-4 text-sm font-bold text-slate-900">
+      <p className="mt-4 text-sm font-bold text-[var(--cb-text)]">
         Video Lesson Ready for Upload
       </p>
-      <p className="mt-1.5 max-w-md text-xs leading-relaxed text-slate-600">
+      <p className="mt-1.5 max-w-md text-xs leading-relaxed text-[var(--cb-muted)]">
         {emptyHint ||
           "Upload a video to Cloudinary or add a direct MP4 / YouTube video URL in the Admin Curriculum Builder to play this lecture."}
       </p>

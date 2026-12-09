@@ -47,14 +47,14 @@ function CourseLmsPlayerInner({ params }) {
 
   if (!loading && !course) {
     return (
-      <div className="rounded-3xl border border-slate-200 bg-white p-10 text-center shadow-xs">
-        <p className="text-lg font-bold text-slate-900">Course not found</p>
-        <p className="mt-1 text-sm text-slate-500">
+      <div className="cb-pane p-10 text-center">
+        <p className="text-lg font-bold text-[var(--cb-text)]">Course not found</p>
+        <p className="mt-1 text-sm text-[var(--cb-muted)]">
           This course may have been unpublished or removed.
         </p>
         <Link
           href="/dashboard/courses"
-          className="mt-5 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white"
+          className="cb-btn cb-btn-ink mt-5 gap-2 px-4 py-2 text-sm"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to My Courses</span>
@@ -65,7 +65,7 @@ function CourseLmsPlayerInner({ params }) {
 
   if (!course) {
     return (
-      <div className="py-16 text-center text-sm font-medium text-slate-500">
+      <div className="py-16 text-center text-sm font-medium text-[var(--cb-muted)]">
         Loading course player...
       </div>
     );
@@ -171,18 +171,18 @@ function CourseLmsPlayerInner({ params }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/dashboard/courses"
-          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-xs hover:bg-slate-50"
+          className="cb-btn cb-btn-ghost gap-2 px-3.5 py-2 text-xs"
         >
-          <ArrowLeft className="h-4 w-4 text-indigo-600" />
+          <ArrowLeft className="h-4 w-4 text-[var(--cb-primary)]" />
           <span>Back to My Courses</span>
         </Link>
 
-        <div className="flex items-center gap-3 text-xs font-medium text-slate-500">
+        <div className="flex items-center gap-3 text-xs font-medium text-[var(--cb-muted)]">
           <span>{course.instructor}</span>
           <span>•</span>
           <span>{course.language}</span>
           <span>•</span>
-          <span className="font-bold text-indigo-600">
+          <span className="cb-tabular font-bold text-[var(--cb-primary)]">
             {progress.percent}% Completed
           </span>
         </div>
@@ -190,9 +190,9 @@ function CourseLmsPlayerInner({ params }) {
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
         <div className="space-y-5 xl:col-span-8">
-          <div className="rounded-3xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-5">
+          <div className="cb-pane p-4 sm:p-5">
             {!activeLesson ? (
-              <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-12 text-center text-sm text-slate-500">
+              <div className="cb-well border-dashed p-12 text-center text-sm text-[var(--cb-muted)]">
                 No lessons have been published inside this course yet.
               </div>
             ) : canWatchActiveLesson ? (
@@ -206,23 +206,23 @@ function CourseLmsPlayerInner({ params }) {
                 }
               />
             ) : (
-              <div className="flex aspect-video w-full flex-col items-center justify-center rounded-2xl border border-amber-200 bg-amber-50/50 p-6 text-center">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-100 text-amber-600">
+              <div className="flex aspect-video w-full flex-col items-center justify-center rounded-2xl border border-[var(--cb-line)] bg-[var(--cb-warn-soft)] p-6 text-center">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--cb-float)] text-[var(--cb-warn)] ring-1 ring-[var(--cb-line)]">
                   <Lock className="h-6 w-6" />
                 </div>
-                <h2 className="mt-4 text-lg font-extrabold text-slate-900">
+                <h2 className="mt-4 text-lg font-extrabold text-[var(--cb-text)]">
                   This Lesson Is Locked
                 </h2>
-                <p className="mt-1.5 max-w-md text-xs leading-relaxed text-slate-600">
+                <p className="mt-1.5 max-w-md text-xs leading-relaxed text-[var(--cb-muted)]">
                   Upgrade your account to{" "}
-                  <strong className="text-amber-700">
+                  <strong className="text-[var(--cb-warn)]">
                     {requiredNames || "an eligible package"}
                   </strong>{" "}
                   to unlock all modules, resources, and completion tracking.
                 </p>
                 <Link
                   href="/#packages"
-                  className="mt-5 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-5 py-2.5 text-xs font-extrabold text-white shadow-sm hover:brightness-110"
+                  className="cb-btn cb-btn-primary mt-5 gap-2 px-5 py-2.5 text-xs font-extrabold"
                 >
                   <span>Upgrade / Buy Package</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -232,25 +232,25 @@ function CourseLmsPlayerInner({ params }) {
           </div>
 
           {activeLesson && (
-            <div className="rounded-3xl border border-slate-200/90 bg-white p-5 shadow-sm sm:p-6">
+            <div className="cb-pane p-5 sm:p-6">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                 <div>
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-indigo-600">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--cb-primary)]">
                     <span className="font-bold">
                       {activeLesson.moduleTitle}
                     </span>
-                    <span className="text-slate-300">•</span>
-                    <span className="font-mono font-semibold text-slate-500">
+                    <span className="text-[var(--cb-muted)]">•</span>
+                    <span className="cb-tabular font-mono font-semibold text-[var(--cb-muted)]">
                       {activeLesson.duration}
                     </span>
                     {activeLesson.isFreePreview && !unlocked && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700 ring-1 ring-amber-200">
+                      <span className="cb-badge cb-badge-warn text-[10px]">
                         <Eye className="h-3 w-3" />
                         Free Preview
                       </span>
                     )}
                   </div>
-                  <h1 className="mt-2 text-xl font-extrabold text-slate-900 sm:text-2xl">
+                  <h1 className="mt-2 text-xl font-extrabold text-[var(--cb-text)] sm:text-2xl">
                     {activeLesson.title}
                   </h1>
                 </div>
@@ -262,8 +262,8 @@ function CourseLmsPlayerInner({ params }) {
                     onClick={handleToggleCompleted}
                     className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-all ${
                       isLessonCompleted
-                        ? "border border-emerald-200 bg-emerald-50 text-emerald-700"
-                        : "bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md shadow-indigo-600/20 hover:brightness-110"
+                        ? "border border-[var(--cb-line)] bg-[var(--cb-up-soft)] text-[var(--cb-up)]"
+                        : "cb-btn cb-btn-primary"
                     }`}
                   >
                     <CheckCircle2 className="h-4 w-4" />
@@ -278,20 +278,20 @@ function CourseLmsPlayerInner({ params }) {
                 )}
               </div>
 
-              <div className="mt-5 space-y-4 border-t border-slate-200/80 pt-5">
+              <div className="mt-5 space-y-4 border-t border-[var(--cb-line)] pt-5">
                 <div>
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--cb-muted)]">
                     Course Overview &amp; Notes
                   </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--cb-muted)]">
                     {course.description}
                   </p>
                 </div>
 
                 {activeLesson.resourceUrl && canWatchActiveLesson && (
-                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3">
-                    <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-700">
-                      <FileText className="h-4 w-4 text-indigo-600" />
+                  <div className="cb-well flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+                    <div className="flex items-center gap-2.5 text-xs font-semibold text-[var(--cb-text)]">
+                      <FileText className="h-4 w-4 text-[var(--cb-primary)]" />
                       <span>
                         {activeLesson.resourceLabel ||
                           "Downloadable Lesson Resource"}
@@ -301,7 +301,7 @@ function CourseLmsPlayerInner({ params }) {
                       href={activeLesson.resourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 hover:bg-indigo-600 hover:text-white"
+                      className="cb-btn cb-btn-primary px-3 py-1.5 text-xs"
                     >
                       <span>Open Resource</span>
                       <ExternalLink className="h-3.5 w-3.5" />
@@ -314,7 +314,7 @@ function CourseLmsPlayerInner({ params }) {
                     type="button"
                     disabled={!prevLesson}
                     onClick={() => prevLesson && handleSelectLesson(prevLesson)}
-                    className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-35"
+                    className="cb-btn cb-btn-ghost gap-2 px-4 py-2 text-xs disabled:opacity-35"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" />
                     <span>Previous Lesson</span>
@@ -324,7 +324,7 @@ function CourseLmsPlayerInner({ params }) {
                     type="button"
                     disabled={!nextLesson}
                     onClick={() => nextLesson && handleSelectLesson(nextLesson)}
-                    className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-35"
+                    className="cb-btn cb-btn-ghost gap-2 px-4 py-2 text-xs disabled:opacity-35"
                   >
                     <span>Next Lesson</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -336,30 +336,30 @@ function CourseLmsPlayerInner({ params }) {
         </div>
 
         <aside className="xl:col-span-4">
-          <div className="sticky top-22 overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-sm">
-            <div className="border-b border-slate-200/80 p-5">
-              <h2 className="text-base font-extrabold text-slate-900">
+          <div className="cb-pane sticky top-22 overflow-hidden">
+            <div className="border-b border-[var(--cb-line)] p-5">
+              <h2 className="text-base font-extrabold text-[var(--cb-text)]">
                 {course.title}
               </h2>
               <div className="mt-3">
-                <div className="flex justify-between text-xs text-slate-500">
-                  <span>
+                <div className="flex justify-between text-xs text-[var(--cb-muted)]">
+                  <span className="cb-tabular">
                     {progress.completedCount} / {progress.totalLessons} lessons
                   </span>
-                  <span className="font-mono font-bold text-indigo-600">
+                  <span className="cb-tabular font-mono font-bold text-[var(--cb-primary)]">
                     {progress.percent}%
                   </span>
                 </div>
-                <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[var(--cb-well)]">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-indigo-600 to-emerald-500 transition-all duration-300"
+                    className="h-full rounded-full bg-gradient-to-r from-[var(--cb-primary)] to-[var(--cb-up)] transition-all duration-300"
                     style={{ width: `${progress.percent}%` }}
                   />
                 </div>
               </div>
             </div>
 
-            <div className="max-h-[68vh] divide-y divide-slate-200/80 overflow-y-auto">
+            <div className="max-h-[68vh] divide-y divide-[var(--cb-line)] overflow-y-auto">
               {(course.modules || []).map((mod, mIdx) => {
                 const isCollapsed = Boolean(collapsedModules[mod.id]);
                 const modLessons = mod.lessons || [];
@@ -370,25 +370,25 @@ function CourseLmsPlayerInner({ params }) {
                       type="button"
                       onClick={() => toggleModuleCollapse(mod.id)}
                       aria-expanded={!isCollapsed}
-                      className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left transition-colors hover:bg-slate-50"
+                      className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left transition-colors hover:bg-[var(--cb-well)]"
                     >
                       <div className="min-w-0">
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-indigo-600">
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--cb-primary)]">
                           Module {mIdx + 1}
                         </p>
-                        <p className="mt-0.5 truncate text-sm font-bold text-slate-900">
+                        <p className="mt-0.5 truncate text-sm font-bold text-[var(--cb-text)]">
                           {mod.title}
                         </p>
                       </div>
                       <ChevronDown
-                        className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${
+                        className={`h-4 w-4 shrink-0 text-[var(--cb-muted)] transition-transform ${
                           isCollapsed ? "" : "rotate-180"
                         }`}
                       />
                     </button>
 
                     {!isCollapsed && (
-                      <div className="space-y-1 bg-slate-50/70 px-3 pb-3 pt-1">
+                      <div className="space-y-1 bg-[var(--cb-well)] px-3 pb-3 pt-1.5">
                         {modLessons.map((lesson) => {
                           const isActive = activeLesson?.id === lesson.id;
                           const isDone = progress.completedIds.has(lesson.id);
@@ -407,23 +407,23 @@ function CourseLmsPlayerInner({ params }) {
                               }
                               className={`flex w-full items-center justify-between gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs transition-all ${
                                 isActive
-                                  ? "bg-indigo-50 font-bold text-indigo-800 ring-1 ring-indigo-200"
-                                  : "text-slate-700 hover:bg-white"
+                                  ? "bg-[var(--cb-glass-3)] font-bold text-[var(--cb-primary)] ring-1 ring-[var(--cb-primary)]/40"
+                                  : "text-[var(--cb-text)] hover:bg-[var(--cb-glass-2)]"
                               }`}
                             >
                               <div className="flex min-w-0 items-center gap-2.5">
                                 {isDone ? (
-                                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--cb-up)]" />
                                 ) : accessible ? (
-                                  <PlayCircle className="h-4 w-4 shrink-0 text-indigo-600" />
+                                  <PlayCircle className="h-4 w-4 shrink-0 text-[var(--cb-primary)]" />
                                 ) : (
-                                  <Lock className="h-4 w-4 shrink-0 text-slate-400" />
+                                  <Lock className="h-4 w-4 shrink-0 text-[var(--cb-muted)]" />
                                 )}
                                 <span className="truncate font-medium">
                                   {lesson.title}
                                 </span>
                               </div>
-                              <span className="shrink-0 font-mono text-[11px] text-slate-500">
+                              <span className="cb-tabular shrink-0 font-mono text-[11px] text-[var(--cb-muted)]">
                                 {lesson.duration}
                               </span>
                             </button>
@@ -446,7 +446,7 @@ export default function DashboardCoursePlayerPage({ params }) {
   return (
     <Suspense
       fallback={
-        <div className="py-16 text-center text-sm font-medium text-slate-500">
+        <div className="py-16 text-center text-sm font-medium text-[var(--cb-muted)]">
           Loading course player...
         </div>
       }

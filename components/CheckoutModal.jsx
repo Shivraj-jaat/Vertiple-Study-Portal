@@ -186,22 +186,22 @@ export default function CheckoutModal({ pkg, onClose }) {
       onClick={() => {
         if (!processing) onClose?.();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl sm:p-7"
+        className="cb-pane-float w-full max-w-md p-6 sm:p-7"
       >
-        <div className="flex items-start justify-between gap-4 border-b border-slate-200 pb-4">
+        <div className="flex items-start justify-between gap-4 border-b border-[var(--cb-line)] pb-4">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-2.5 py-1 text-[11px] font-bold text-indigo-700 ring-1 ring-indigo-200">
-              <Sparkles className="h-3 w-3 text-amber-500" />
+            <span className="cb-badge-primary inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold">
+              <Sparkles className="h-3 w-3 text-[var(--cb-warn)]" />
               {siteConfig.brandName} Checkout
             </span>
-            <h2 className="mt-2.5 text-xl font-extrabold text-slate-900">
+            <h2 className="mt-2.5 text-xl font-extrabold text-[var(--cb-text)]">
               {pkg.name}
             </h2>
-            <p className="text-xs font-medium text-slate-500">
+            <p className="text-xs font-medium text-[var(--cb-muted)]">
               {pkg.categoryLabel} • {pkg.coursesCount}
             </p>
           </div>
@@ -211,7 +211,7 @@ export default function CheckoutModal({ pkg, onClose }) {
             disabled={processing}
             onClick={() => onClose?.()}
             aria-label="Close checkout"
-            className="rounded-xl border border-slate-200 bg-slate-50 p-2 text-slate-500 hover:text-slate-900 disabled:opacity-40"
+            className="cb-btn cb-btn-ghost h-10 w-10 p-0 disabled:opacity-40"
           >
             <X className="h-4 w-4" />
           </button>
@@ -219,43 +219,43 @@ export default function CheckoutModal({ pkg, onClose }) {
 
         {/* Buyer & Price Breakdown */}
         <div className="mt-5 space-y-4">
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-xs">
-            <p className="font-semibold text-slate-500">Enrolling Account</p>
-            <p className="mt-1 text-sm font-bold text-slate-900">
+          <div className="cb-well p-4 text-xs">
+            <p className="font-semibold text-[var(--cb-muted)]">Enrolling Account</p>
+            <p className="mt-1 text-sm font-bold text-[var(--cb-text)]">
               {userProfile?.name || user.displayName || "Student"}
             </p>
-            <p className="text-slate-600">{userProfile?.email || user.email}</p>
+            <p className="text-[var(--cb-muted)]">{userProfile?.email || user.email}</p>
           </div>
 
-          <div className="space-y-2 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-xs">
-            <div className="flex justify-between text-slate-600">
+          <div className="cb-well space-y-2 p-4 text-xs">
+            <div className="flex justify-between text-[var(--cb-muted)]">
               <span>Course Value (Excl. GST)</span>
-              <span className="font-mono font-semibold">
+              <span className="cb-tabular font-mono font-semibold text-[var(--cb-text)]">
                 ₹{baseAmount.toLocaleString("en-IN")}
               </span>
             </div>
-            <div className="flex justify-between text-slate-600">
+            <div className="flex justify-between text-[var(--cb-muted)]">
               <span>18% GST (Included)</span>
-              <span className="font-mono font-semibold">
+              <span className="cb-tabular font-mono font-semibold text-[var(--cb-text)]">
                 ₹{gstAmount.toLocaleString("en-IN")}
               </span>
             </div>
-            <div className="flex items-baseline justify-between border-t border-slate-200 pt-2.5 text-sm font-extrabold text-slate-900">
+            <div className="flex items-baseline justify-between border-t border-[var(--cb-line)] pt-2.5 text-sm font-extrabold text-[var(--cb-text)]">
               <span>Total Payable (GST-Inclusive)</span>
-              <span className="text-lg text-indigo-700">{pkg.price}</span>
+              <span className="cb-tabular text-lg text-[var(--cb-primary)]">{pkg.price}</span>
             </div>
           </div>
 
           {error && (
-            <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-500" />
+            <div className="cb-badge-down flex items-start gap-2 rounded-xl px-3.5 py-2.5 text-xs font-medium">
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
           )}
 
           {statusMessage && (
-            <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-700">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+            <div className="cb-badge-up flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-xs font-medium">
+              <CheckCircle2 className="h-4 w-4 shrink-0" />
               <span>{statusMessage}</span>
             </div>
           )}
@@ -264,7 +264,7 @@ export default function CheckoutModal({ pkg, onClose }) {
             type="button"
             disabled={processing}
             onClick={handlePayNow}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 py-3.5 text-sm font-bold text-white shadow-lg shadow-indigo-600/25 hover:brightness-110 disabled:opacity-60"
+            className="cb-btn cb-btn-primary w-full gap-2 py-3.5 text-sm font-bold disabled:opacity-60"
           >
             <CreditCard className="h-4 w-4" />
             <span>
@@ -274,13 +274,13 @@ export default function CheckoutModal({ pkg, onClose }) {
             </span>
           </button>
 
-          <div className="flex items-center justify-center gap-4 text-[11px] font-medium text-slate-500">
+          <div className="flex items-center justify-center gap-4 text-[11px] font-medium text-[var(--cb-muted)]">
             <span className="inline-flex items-center gap-1">
-              <Lock className="h-3 w-3 text-emerald-600" />
+              <Lock className="h-3 w-3 text-[var(--cb-up)]" />
               256-bit SSL
             </span>
             <span className="inline-flex items-center gap-1">
-              <ShieldCheck className="h-3 w-3 text-indigo-600" />
+              <ShieldCheck className="h-3 w-3 text-[var(--cb-primary)]" />
               UPI • Cards • Netbanking
             </span>
           </div>

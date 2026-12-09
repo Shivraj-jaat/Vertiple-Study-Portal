@@ -78,35 +78,31 @@ export default function CareerPaths({ careerPaths = careerPathsData }) {
   return (
     <section
       id="career-paths"
-      className="relative overflow-x-clip border-t border-indigo-100/90 bg-gradient-to-b from-[#F5F3FF]/65 via-[#FAFAFF] to-[#F5F3FF]/50 py-16 sm:py-24"
+      className="relative overflow-x-clip border-t border-[var(--cb-line)] bg-[var(--cb-glass)] py-16 backdrop-blur-sm sm:py-24"
     >
-      <div className="pointer-events-none absolute -right-24 top-12 h-80 w-80 rounded-full bg-purple-300/20 blur-[130px]" />
-      <div className="pointer-events-none absolute -left-24 bottom-12 h-80 w-80 rounded-full bg-indigo-300/20 blur-[130px]" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-700">
+            <span className="cb-badge-warn inline-flex items-center rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider">
               In-Demand Digital Careers
             </span>
-            <h2 className="mt-4 text-[clamp(1.75rem,3.5vw,2.25rem)] font-extrabold tracking-tight text-slate-900">
+            <h2 className="mt-4 text-[clamp(1.75rem,3.5vw,2.25rem)] font-extrabold tracking-tight text-[var(--cb-text)]">
               Explore {items.length} High-Growth{" "}
-              <span className="bg-gradient-to-r from-indigo-600 via-purple-600 to-amber-500 bg-clip-text text-transparent">
-                Career Paths
-              </span>
+              <span className="cb-text-gradient">Career Paths</span>
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-slate-600 sm:text-base">
+          <p className="max-w-md text-sm leading-relaxed text-[var(--cb-muted)] sm:text-base">
             Click any role card to inspect the core skill pillars and potential
             monthly earning trajectory.
           </p>
         </div>
 
-        <div className="mt-8 flex items-center justify-between text-xs font-semibold text-indigo-600 md:hidden">
+        <div className="mt-8 flex items-center justify-between text-xs font-semibold text-[var(--cb-primary)] md:hidden">
           <span className="inline-flex items-center gap-1.5">
             <span>Swipe to explore {items.length} careers</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </span>
-          <span className="font-mono text-[11px] text-slate-500">
+          <span className="cb-tabular font-mono text-[11px] text-[var(--cb-muted)]">
             {mobileCareerIdx + 1} / {items.length}
           </span>
         </div>
@@ -145,14 +141,14 @@ export default function CareerPaths({ careerPaths = careerPathsData }) {
                     }
                   }}
                   aria-pressed={isSelected}
-                  className={`group flex h-full cursor-pointer flex-col overflow-hidden rounded-3xl border bg-white text-left transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+                  className={`cb-pane group flex h-full cursor-pointer flex-col overflow-hidden text-left transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cb-primary)] ${
                     isSelected
-                      ? theme.ring
-                      : "border-slate-200/90 shadow-xs hover:border-indigo-300 hover:shadow-[0_20px_45px_rgba(99,102,241,0.16)]"
+                      ? "ring-2 ring-[var(--cb-primary)]"
+                      : "hover:border-[color-mix(in_srgb,var(--cb-primary)_40%,var(--cb-line))]"
                   }`}
                 >
                 {/* 16:9 Cover Image Banner */}
-                <div className="relative aspect-video w-full shrink-0 overflow-hidden border-b border-slate-200/80 bg-slate-100">
+                <div className="relative aspect-video w-full shrink-0 overflow-hidden border-b border-[var(--cb-line)] bg-[var(--cb-well)]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={coverSrc}
@@ -166,17 +162,15 @@ export default function CareerPaths({ careerPaths = careerPathsData }) {
                     }
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-900/35 via-transparent to-slate-900/20" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/25" />
 
                   <div className="absolute inset-x-4 top-3.5 flex items-center justify-between gap-2">
                     <div
-                      className={`flex h-10 w-10 items-center justify-center rounded-xl bg-white/95 shadow-sm ring-1 backdrop-blur-md transition-transform duration-300 group-hover:scale-105 ${theme.iconBg}`}
+                      className={`cb-pane-float flex h-10 w-10 items-center justify-center !rounded-xl transition-transform duration-300 group-hover:scale-105 ${theme.iconBg}`}
                     >
                       <Icon className="h-5 w-5" />
                     </div>
-                    <span
-                      className={`rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold shadow-sm ring-1 ring-slate-200/70 backdrop-blur-md ${theme.tag}`}
-                    >
+                    <span className="cb-pane-float rounded-full px-3 py-1 text-[11px] font-bold text-[var(--cb-text)]">
                       {role.demandTag}
                     </span>
                   </div>
@@ -185,13 +179,13 @@ export default function CareerPaths({ careerPaths = careerPathsData }) {
                 {/* Card Body */}
                 <div className="flex flex-1 flex-col p-6">
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-xl font-extrabold text-slate-900">
+                    <h3 className="text-xl font-extrabold text-[var(--cb-text)]">
                       {role.title}
                     </h3>
-                    <ArrowUpRight className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-indigo-600" />
+                    <ArrowUpRight className="h-4 w-4 text-[var(--cb-muted)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--cb-primary)]" />
                   </div>
 
-                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-slate-600">
+                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[var(--cb-muted)]">
                     {role.description}
                   </p>
 
@@ -199,18 +193,18 @@ export default function CareerPaths({ careerPaths = careerPathsData }) {
                     {(role.skills || []).map((skill) => (
                       <span
                         key={skill}
-                        className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700"
+                        className="cb-well rounded-lg px-2.5 py-1 text-xs font-semibold text-[var(--cb-text)]"
                       >
                         {skill}
                       </span>
                     ))}
                   </div>
 
-                  <div className="mt-5 flex items-center justify-between border-t border-slate-200/80 pt-4 text-xs">
-                    <span className="font-medium text-slate-500">
+                  <div className="mt-5 flex items-center justify-between border-t border-[var(--cb-line)] pt-4 text-xs">
+                    <span className="font-medium text-[var(--cb-muted)]">
                       Potential Trajectory
                     </span>
-                    <span className="font-bold text-indigo-700">
+                    <span className="cb-tabular font-bold text-[var(--cb-primary)]">
                       {role.earningRange}
                     </span>
                   </div>
@@ -235,8 +229,8 @@ export default function CareerPaths({ careerPaths = careerPathsData }) {
                 <span
                   className={`block h-2 rounded-full transition-[width,background-color] duration-200 ${
                     mobileCareerIdx === idx
-                      ? "w-7 bg-indigo-600"
-                      : "w-2 bg-slate-300"
+                      ? "w-7 bg-[var(--cb-primary)]"
+                      : "w-2 bg-[var(--cb-line)]"
                   }`}
                 />
               </button>

@@ -86,21 +86,22 @@ export default function DashboardOverviewPage() {
           ? `${purchasedPackages.length} bundle${purchasedPackages.length > 1 ? "s" : ""} active`
           : "Explore bundles to unlock courses",
       icon: Package,
-      accent: "bg-indigo-50 text-indigo-600 ring-indigo-200",
+      accent: "cb-badge-primary",
     },
     {
       label: "Enrolled Courses",
       value: `${unlockedCourses.length} / ${publishedCourses.length}`,
       sub: "Published tracks unlocked in your plan",
       icon: BookOpen,
-      accent: "bg-purple-50 text-purple-600 ring-purple-200",
+      accent:
+        "border border-[color-mix(in_srgb,var(--cb-accent-2)_28%,transparent)] bg-[color-mix(in_srgb,var(--cb-accent-2)_13%,transparent)] text-[var(--cb-accent-2)]",
     },
     {
       label: "Overall Completion",
       value: `${overallPercent}%`,
       sub: `${totalCompletedAcrossUnlocked} of ${totalLessonsAcrossUnlocked} lessons completed`,
       icon: Award,
-      accent: "bg-emerald-50 text-emerald-600 ring-emerald-200",
+      accent: "cb-badge-up",
     },
   ];
 
@@ -113,22 +114,22 @@ export default function DashboardOverviewPage() {
           return (
             <div
               key={kpi.label}
-              className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_4px_20px_rgba(15,23,42,0.04)]"
+              className="cb-pane p-5"
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                <span className="text-xs font-bold uppercase tracking-wider text-[var(--cb-muted)]">
                   {kpi.label}
                 </span>
                 <div
-                  className={`flex h-10 w-10 items-center justify-center rounded-xl ring-1 ${kpi.accent}`}
+                  className={`flex h-10 w-10 items-center justify-center rounded-xl ${kpi.accent}`}
                 >
                   <Icon className="h-5 w-5" />
                 </div>
               </div>
-              <p className="mt-3 truncate text-2xl font-extrabold text-slate-900">
+              <p className="cb-tabular mt-3 truncate text-2xl font-extrabold text-[var(--cb-text)]">
                 {loading ? "—" : kpi.value}
               </p>
-              <p className="mt-1 text-xs font-medium text-slate-500">
+              <p className="mt-1 text-xs font-medium text-[var(--cb-muted)]">
                 {kpi.sub}
               </p>
             </div>
@@ -137,18 +138,18 @@ export default function DashboardOverviewPage() {
       </div>
 
       {/* Continue Watching Card */}
-      <div className="relative overflow-hidden rounded-3xl border border-indigo-200/80 bg-gradient-to-r from-indigo-50 via-white to-purple-50 p-6 shadow-sm sm:p-8">
+      <div className="cb-pane-strong relative overflow-hidden p-6 sm:p-8">
         {lastWatched && lastWatchedCourse ? (
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-white px-3 py-1 text-xs font-bold text-indigo-700">
-                <Play className="h-3 w-3 fill-indigo-600" />
+              <span className="cb-badge-primary inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold">
+                <Play className="h-3 w-3 fill-current" />
                 Continue Watching
               </span>
-              <h2 className="mt-3 text-xl font-extrabold text-slate-900 sm:text-2xl">
+              <h2 className="mt-3 text-xl font-extrabold text-[var(--cb-text)] sm:text-2xl">
                 {lastWatched.lessonTitle}
               </h2>
-              <p className="mt-1 text-sm text-slate-600">
+              <p className="mt-1 text-sm text-[var(--cb-muted)]">
                 {lastWatchedCourse.title} • {lastWatched.moduleTitle}
               </p>
             </div>
@@ -156,46 +157,46 @@ export default function DashboardOverviewPage() {
               href={`/dashboard/courses/${lastWatchedCourse.id}?lesson=${encodeURIComponent(
                 lastWatched.lessonId
               )}`}
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-3 text-sm font-bold text-white shadow-md shadow-indigo-600/20 hover:brightness-110"
+              className="cb-btn cb-btn-ink shrink-0 gap-2 px-6 py-3 text-sm font-bold"
             >
-              <Play className="h-4 w-4 fill-white" />
+              <Play className="h-4 w-4 fill-current" />
               <span>Resume Lesson</span>
             </Link>
           </div>
         ) : unlockedCourses.length > 0 ? (
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700">
+              <span className="cb-badge-warn inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold">
                 <Sparkles className="h-3.5 w-3.5" />
                 Ready to Start
               </span>
-              <h2 className="mt-3 text-xl font-extrabold text-slate-900 sm:text-2xl">
+              <h2 className="mt-3 text-xl font-extrabold text-[var(--cb-text)] sm:text-2xl">
                 Start {unlockedCourses[0].title}
               </h2>
-              <p className="mt-1 text-sm text-slate-600">
+              <p className="mt-1 text-sm text-[var(--cb-muted)]">
                 Jump into your first module and track your progress lesson by
                 lesson.
               </p>
             </div>
             <Link
               href={`/dashboard/courses/${unlockedCourses[0].id}`}
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-3 text-sm font-bold text-white shadow-md shadow-indigo-600/20 hover:brightness-110"
+              className="cb-btn cb-btn-ink shrink-0 gap-2 px-6 py-3 text-sm font-bold"
             >
-              <Play className="h-4 w-4 fill-white" />
+              <Play className="h-4 w-4 fill-current" />
               <span>Start Learning</span>
             </Link>
           </div>
         ) : (
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700">
+              <span className="cb-badge-warn inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold">
                 <Compass className="h-3.5 w-3.5" />
                 Explore Learning Bundles
               </span>
-              <h2 className="mt-3 text-xl font-extrabold text-slate-900 sm:text-2xl">
+              <h2 className="mt-3 text-xl font-extrabold text-[var(--cb-text)] sm:text-2xl">
                 Unlock Your First Skill Package
               </h2>
-              <p className="mt-1 max-w-2xl text-sm text-slate-600">
+              <p className="mt-1 max-w-2xl text-sm text-[var(--cb-muted)]">
                 You don&apos;t have an active course package yet. Browse our
                 curated Digital Income &amp; Business Builder bundles, or watch
                 free preview lessons inside My Courses.
@@ -204,13 +205,13 @@ export default function DashboardOverviewPage() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/dashboard/courses"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50"
+                className="cb-btn cb-btn-ghost px-5 py-3 text-sm"
               >
                 <span>Browse Free Previews</span>
               </Link>
               <Link
                 href="/#packages"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-3 text-sm font-bold text-white shadow-md hover:brightness-110"
+                className="cb-btn cb-btn-ink gap-2 px-6 py-3 text-sm font-bold"
               >
                 <span>Explore Packages</span>
                 <ArrowRight className="h-4 w-4" />
@@ -223,12 +224,12 @@ export default function DashboardOverviewPage() {
       {/* Course Progress Grid */}
       <div>
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-extrabold text-slate-900">
+          <h2 className="text-lg font-extrabold text-[var(--cb-text)]">
             Your Learning Library
           </h2>
           <Link
             href="/dashboard/courses"
-            className="text-xs font-bold text-indigo-600 hover:text-indigo-700"
+            className="text-xs font-bold text-[var(--cb-primary)] hover:underline"
           >
             View all courses →
           </Link>
@@ -249,18 +250,16 @@ export default function DashboardOverviewPage() {
             return (
               <div
                 key={course.id}
-                className="flex w-[84vw] max-w-[340px] shrink-0 snap-start flex-col justify-between rounded-3xl border border-slate-200/90 bg-white p-6 shadow-[0_4px_20px_rgba(15,23,42,0.04)] transition-[border-color,box-shadow] hover:border-indigo-300 hover:shadow-md md:w-auto md:max-w-none md:shrink"
+                className="cb-pane flex w-[84vw] max-w-[340px] shrink-0 snap-start flex-col justify-between p-6 transition-[border-color,box-shadow] hover:border-[color-mix(in_srgb,var(--cb-primary)_40%,var(--cb-line))] md:w-auto md:max-w-none md:shrink"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-700">
+                    <span className="cb-well rounded-lg px-2.5 py-1 text-[11px] font-semibold text-[var(--cb-text)]">
                       {course.language} • {course.level}
                     </span>
                     <span
                       className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
-                        unlocked
-                          ? "border border-emerald-200 bg-emerald-50 text-emerald-700"
-                          : "border border-slate-200 bg-slate-100 text-slate-500"
+                        unlocked ? "cb-badge-up" : "cb-badge text-[var(--cb-muted)]"
                       }`}
                     >
                       {unlocked ? (
@@ -277,10 +276,10 @@ export default function DashboardOverviewPage() {
                     </span>
                   </div>
 
-                  <h3 className="mt-3 text-lg font-extrabold text-slate-900">
+                  <h3 className="mt-3 text-lg font-extrabold text-[var(--cb-text)]">
                     {course.title}
                   </h3>
-                  <p className="mt-1 text-xs font-medium text-slate-500">
+                  <p className="cb-tabular mt-1 text-xs font-medium text-[var(--cb-muted)]">
                     Instructor: {course.instructor} • {progress.totalLessons}{" "}
                     lessons
                   </p>
@@ -289,15 +288,15 @@ export default function DashboardOverviewPage() {
                 <div className="mt-5">
                   {unlocked && (
                     <div className="mb-4">
-                      <div className="flex justify-between text-xs text-slate-500">
+                      <div className="flex justify-between text-xs text-[var(--cb-muted)]">
                         <span>Progress</span>
-                        <span className="font-mono font-bold text-indigo-600">
+                        <span className="cb-tabular font-mono font-bold text-[var(--cb-primary)]">
                           {progress.percent}%
                         </span>
                       </div>
-                      <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                      <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[var(--cb-well)] ring-1 ring-[var(--cb-line)]">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-indigo-600 to-emerald-500"
+                          className="h-full rounded-full bg-gradient-to-r from-[var(--cb-primary)] to-[var(--cb-up)]"
                           style={{ width: `${progress.percent}%` }}
                         />
                       </div>
@@ -307,7 +306,7 @@ export default function DashboardOverviewPage() {
                   {unlocked ? (
                     <Link
                       href={`/dashboard/courses/${course.id}`}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-50 py-2.5 text-xs font-bold text-indigo-700 ring-1 ring-indigo-200 transition-colors hover:bg-indigo-600 hover:text-white"
+                      className="cb-btn cb-btn-primary w-full gap-2 py-2.5 text-xs font-bold"
                     >
                       <Play className="h-3.5 w-3.5" />
                       <span>
@@ -319,7 +318,7 @@ export default function DashboardOverviewPage() {
                   ) : (
                     <Link
                       href="/#packages"
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-amber-200 bg-amber-50 py-2.5 text-xs font-bold text-amber-700 transition-colors hover:bg-amber-500 hover:text-white"
+                      className="cb-btn cb-badge-warn w-full gap-2 py-2.5 text-xs font-bold"
                     >
                       <Lock className="h-3.5 w-3.5" />
                       <span>Upgrade / Buy Package</span>
@@ -344,8 +343,8 @@ export default function DashboardOverviewPage() {
                 <span
                   className={`block h-2 rounded-full transition-[width,background-color] duration-200 ${
                     mobileLibraryIdx === idx
-                      ? "w-7 bg-indigo-600"
-                      : "w-2 bg-slate-300"
+                      ? "w-7 bg-[var(--cb-primary)]"
+                      : "w-2 bg-[var(--cb-line)]"
                   }`}
                 />
               </button>

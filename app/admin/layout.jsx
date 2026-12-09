@@ -5,7 +5,7 @@ export default function AdminLayout({ children }) {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#F8FAFC] text-sm font-medium text-slate-500">
+        <div className="flex min-h-screen items-center justify-center bg-transparent text-sm font-medium text-[var(--cb-muted)]">
           Loading Owner CMS...
         </div>
       }

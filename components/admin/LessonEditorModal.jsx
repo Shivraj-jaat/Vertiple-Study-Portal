@@ -288,25 +288,25 @@ function LessonEditorModalInner({
       role="dialog"
       aria-modal="true"
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl"
+        className="cb-pane-float max-h-[92vh] w-full max-w-xl overflow-y-auto p-6"
       >
-        <div className="flex items-center justify-between border-b border-slate-200 pb-4">
+        <div className="flex items-center justify-between border-b border-[var(--cb-line)] pb-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-indigo-600">
+            <p className="text-xs font-bold uppercase tracking-wider text-[var(--cb-primary)]">
               {moduleTitle}
             </p>
-            <h2 className="mt-0.5 text-lg font-extrabold text-slate-900">
+            <h2 className="mt-0.5 text-lg font-extrabold text-[var(--cb-text)]">
               {initialLesson ? "Edit Video Lesson" : "Add Video Lesson"}
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl border border-slate-200 bg-slate-50 p-2 text-slate-500 hover:text-slate-900"
+            className="cb-btn cb-btn-ghost p-2"
           >
             <X className="h-4 w-4" />
           </button>
@@ -314,7 +314,7 @@ function LessonEditorModalInner({
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+            <label className="mb-1.5 block text-xs font-semibold text-[var(--cb-text)]">
               Lesson Title *
             </label>
             <input
@@ -323,15 +323,15 @@ function LessonEditorModalInner({
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
               placeholder="e.g. Structuring High-Converting Ad Hooks"
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+              className="cb-input w-full"
             />
           </div>
 
           <div>
-            <label className="mb-2 block text-xs font-semibold text-slate-700">
+            <label className="mb-2 block text-xs font-semibold text-[var(--cb-text)]">
               Video Source (Cloudinary Upload or Direct Video URL)
             </label>
-            <div className="grid grid-cols-2 gap-2 rounded-xl border border-slate-200 bg-slate-50 p-1">
+            <div className="cb-well grid grid-cols-2 gap-2 p-1">
               <button
                 type="button"
                 onClick={() =>
@@ -339,8 +339,8 @@ function LessonEditorModalInner({
                 }
                 className={`flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-bold transition-colors ${
                   form.videoSourceType === "cloudinary"
-                    ? "bg-indigo-600 text-white"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-[var(--cb-pill)] text-[var(--cb-on-pill)]"
+                    : "text-[var(--cb-muted)] hover:text-[var(--cb-text)]"
                 }`}
               >
                 <CloudUpload className="h-3.5 w-3.5" />
@@ -351,8 +351,8 @@ function LessonEditorModalInner({
                 onClick={() => setForm({ ...form, videoSourceType: "url" })}
                 className={`flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-bold transition-colors ${
                   form.videoSourceType === "url"
-                    ? "bg-indigo-600 text-white"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-[var(--cb-pill)] text-[var(--cb-on-pill)]"
+                    : "text-[var(--cb-muted)] hover:text-[var(--cb-text)]"
                 }`}
               >
                 <LinkIcon className="h-3.5 w-3.5" />
@@ -361,23 +361,23 @@ function LessonEditorModalInner({
             </div>
 
             {form.videoSourceType === "cloudinary" && (
-              <div className="mt-3 rounded-2xl border border-dashed border-indigo-300 bg-indigo-50/40 p-4">
+              <div className="cb-well mt-3 border-dashed p-4">
                 <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--cb-float)] text-[var(--cb-primary)] ring-1 ring-[var(--cb-line)]">
                       <Video className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-xs font-bold text-slate-900">
+                      <p className="text-xs font-bold text-[var(--cb-text)]">
                         Upload Video to Cloudinary (.mp4, .mov, .webm)
                       </p>
-                      <p className="text-[11px] text-slate-500">
+                      <p className="text-[11px] text-[var(--cb-muted)]">
                         Saved permanently on Cloudinary CDN when configured, or
                         local storage in offline dev.
                       </p>
                     </div>
                   </div>
-                  <label className="cursor-pointer rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-800 shadow-2xs hover:bg-slate-50">
+                  <label className="cb-btn cb-btn-ghost cursor-pointer px-3.5 py-2 text-xs font-bold">
                     <span>{uploading ? "Uploading..." : "Choose Video"}</span>
                     <input
                       type="file"
@@ -391,15 +391,15 @@ function LessonEditorModalInner({
 
                 {(uploading || uploadProgress > 0) && (
                   <div className="mt-3 space-y-1.5">
-                    <div className="flex justify-between text-[11px] text-slate-600">
+                    <div className="flex justify-between text-[11px] text-[var(--cb-muted)]">
                       <span>{uploadStatus}</span>
-                      <span className="font-mono font-bold text-indigo-600">
+                      <span className="cb-tabular font-mono font-bold text-[var(--cb-primary)]">
                         {uploadProgress}%
                       </span>
                     </div>
-                    <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--cb-float)]">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-indigo-600 to-amber-500 transition-all duration-150"
+                        className="h-full rounded-full bg-gradient-to-r from-[var(--cb-primary)] to-[var(--cb-warn)] transition-all duration-150"
                         style={{ width: `${uploadProgress}%` }}
                       />
                     </div>
@@ -407,12 +407,12 @@ function LessonEditorModalInner({
                 )}
 
                 {uploadError && (
-                  <p className="mt-2 text-xs font-medium text-rose-600">
+                  <p className="mt-2 text-xs font-medium text-[var(--cb-down)]">
                     {uploadError}
                   </p>
                 )}
                 {!uploading && uploadProgress === 100 && !uploadError && (
-                  <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-emerald-700">
+                  <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-[var(--cb-up)]">
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     <span>{uploadStatus}</span>
                   </p>
@@ -424,7 +424,7 @@ function LessonEditorModalInner({
               <div className="mt-3 space-y-2.5">
                 <div>
                   <div className="mb-1 flex items-center justify-between">
-                    <label className="block text-[11px] font-semibold text-slate-600">
+                    <label className="block text-[11px] font-semibold text-[var(--cb-muted)]">
                       Cloudinary Permanent Video URL (`secure_url`)
                     </label>
                     {(form.videoUrl || form.cloudinaryPublicId) && (
@@ -437,7 +437,7 @@ function LessonEditorModalInner({
                             cloudinaryPublicId: "",
                           }))
                         }
-                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-rose-600 hover:text-rose-700"
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--cb-down)] hover:underline"
                       >
                         <Trash2 className="h-3 w-3" />
                         <span>Clear Video</span>
@@ -451,26 +451,26 @@ function LessonEditorModalInner({
                       setForm({ ...form, videoUrl: e.target.value })
                     }
                     placeholder="Auto-filled after uploading to Cloudinary (https://res.cloudinary.com/...)"
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+                    className="cb-input w-full px-3.5 py-2 text-xs"
                   />
                 </div>
                 {form.cloudinaryPublicId && (
                   <div>
-                    <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+                    <label className="mb-1 block text-[11px] font-semibold text-[var(--cb-muted)]">
                       Cloudinary Public ID
                     </label>
                     <input
                       type="text"
                       readOnly
                       value={form.cloudinaryPublicId}
-                      className="w-full rounded-xl border border-slate-200 bg-slate-100 px-3.5 py-2 font-mono text-[11px] text-slate-600"
+                      className="cb-input w-full px-3.5 py-2 font-mono text-[11px] opacity-80"
                     />
                   </div>
                 )}
               </div>
             ) : (
               <div className="mt-3">
-                <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+                <label className="mb-1 block text-[11px] font-semibold text-[var(--cb-muted)]">
                   Direct Video URL (.mp4, .mov, .webm, or YouTube)
                 </label>
                 <input
@@ -487,7 +487,7 @@ function LessonEditorModalInner({
                     }));
                   }}
                   placeholder="https://res.cloudinary.com/... or https://www.youtube.com/watch?v=... or .mp4"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+                  className="cb-input w-full px-3.5 py-2 text-xs"
                 />
               </div>
             )}
@@ -495,7 +495,7 @@ function LessonEditorModalInner({
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+              <label className="mb-1.5 block text-xs font-semibold text-[var(--cb-text)]">
                 Video Duration
               </label>
               <input
@@ -503,13 +503,13 @@ function LessonEditorModalInner({
                 value={form.duration}
                 onChange={(e) => setForm({ ...form, duration: e.target.value })}
                 placeholder="e.g. 16:40"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+                className="cb-input cb-tabular w-full"
               />
             </div>
 
-            <label className="mt-5 flex cursor-pointer items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700">
-                <Eye className="h-4 w-4 text-amber-500" />
+            <label className="cb-well mt-5 flex cursor-pointer items-center justify-between px-3.5 py-2.5">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--cb-text)]">
+                <Eye className="h-4 w-4 text-[var(--cb-warn)]" />
                 Free Preview
               </span>
               <input
@@ -518,14 +518,14 @@ function LessonEditorModalInner({
                 onChange={(e) =>
                   setForm({ ...form, isFreePreview: e.target.checked })
                 }
-                className="h-4 w-4 accent-amber-500"
+                className="h-4 w-4 accent-[var(--cb-warn)]"
               />
             </label>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-            <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
-              <FileText className="h-3.5 w-3.5 text-indigo-600" />
+          <div className="cb-well p-4">
+            <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-[var(--cb-text)]">
+              <FileText className="h-3.5 w-3.5 text-[var(--cb-primary)]" />
               <span>Downloadable Resource / PDF (Optional)</span>
             </div>
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -536,7 +536,7 @@ function LessonEditorModalInner({
                   setForm({ ...form, resourceLabel: e.target.value })
                 }
                 placeholder="Label (e.g. Prompt Sheet PDF)"
-                className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 focus:border-indigo-500 focus:outline-none"
+                className="cb-input px-3 py-2 text-xs"
               />
               <input
                 type="text"
@@ -545,23 +545,23 @@ function LessonEditorModalInner({
                   setForm({ ...form, resourceUrl: e.target.value })
                 }
                 placeholder="https://...pdf"
-                className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 focus:border-indigo-500 focus:outline-none"
+                className="cb-input px-3 py-2 text-xs"
               />
             </div>
           </div>
 
-          <div className="flex justify-end gap-3 border-t border-slate-200 pt-4">
+          <div className="flex justify-end gap-3 border-t border-[var(--cb-line)] pt-4">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50"
+              className="cb-btn cb-btn-ghost px-4 py-2.5 text-sm font-semibold"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={uploading}
-              className="rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-indigo-600/20 hover:brightness-110 disabled:opacity-50"
+              className="cb-btn cb-btn-primary px-5 py-2.5 text-sm font-bold disabled:opacity-50"
             >
               {initialLesson ? "Save Lesson" : "Add Lesson"}
             </button>

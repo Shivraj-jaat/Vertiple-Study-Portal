@@ -16,6 +16,7 @@ import {
   Mail,
   Sparkles,
 } from "lucide-react";
+import CorbelThemeControls from "@/components/shared/CorbelThemeControls";
 import { useAuth } from "@/context/AuthContext";
 import { siteConfig } from "@/data/siteData";
 import { isApprovedAdmin, isPendingAdmin } from "@/lib/rbac";
@@ -140,15 +141,13 @@ function LoginFormContent() {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center bg-[#F8FAFC] px-4 py-12 text-slate-900">
-      <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-75 [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_80%)]" />
-      <div className="pointer-events-none absolute -left-24 top-16 h-80 w-80 rounded-full bg-indigo-200/45 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-24 bottom-16 h-80 w-80 rounded-full bg-purple-200/45 blur-[120px]" />
+    <div className="relative z-10 flex min-h-screen items-center justify-center bg-transparent px-4 py-12 text-[var(--cb-text)]">
+      <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_80%)]" />
 
-      <div className="relative w-full max-w-md rounded-3xl border border-slate-200/90 bg-white p-7 shadow-xl shadow-slate-900/8 sm:p-8">
-        <div className="flex items-center justify-between">
+      <div className="cb-pane-strong relative w-full max-w-md p-7 sm:p-8">
+        <div className="flex items-center justify-between gap-2">
           <Link href="/" className="flex items-center gap-3">
-            <div className="h-9 w-9 overflow-hidden rounded-xl shadow-xs ring-1 ring-slate-200">
+            <div className="h-9 w-9 overflow-hidden rounded-xl border border-[var(--cb-line)] shadow-xs">
               <Image
                 src={siteConfig.logo}
                 alt={siteConfig.brandName}
@@ -157,26 +156,29 @@ function LoginFormContent() {
                 className="h-full w-full object-cover"
               />
             </div>
-            <span className="text-lg font-extrabold tracking-tight text-slate-900">
+            <span className="text-lg font-extrabold tracking-tight text-[var(--cb-text)]">
               {siteConfig.brandName}
             </span>
           </Link>
 
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-indigo-600"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Home</span>
-          </Link>
+          <div className="flex items-center gap-2">
+            <CorbelThemeControls compact />
+            <Link
+              href="/"
+              className="cb-btn cb-btn-ghost gap-1 px-2.5 py-1.5 text-xs"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>Home</span>
+            </Link>
+          </div>
         </div>
 
         {!isFirebaseConfigured && (
-          <div className="mt-5 flex items-start gap-2.5 rounded-2xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-800">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+          <div className="cb-badge-warn mt-5 flex items-start gap-2.5 rounded-2xl p-3.5 text-xs">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>
               Firebase keys are empty. Paste your Firebase credentials in{" "}
-              <code className="rounded bg-white px-1 py-0.5 font-mono">
+              <code className="cb-well rounded px-1 py-0.5 font-mono">
                 .env.local
               </code>{" "}
               and restart the dev server.
@@ -186,21 +188,21 @@ function LoginFormContent() {
 
         {loading || (user && !userProfile) ? (
           <div className="mt-8 flex flex-col items-center justify-center py-8 text-center">
-            <div className="h-7 w-7 animate-spin rounded-full border-2 border-indigo-600 border-t-transparent" />
-            <p className="mt-3 text-sm font-medium text-slate-500">
+            <div className="h-7 w-7 animate-spin rounded-full border-2 border-[var(--cb-primary)] border-t-transparent" />
+            <p className="mt-3 text-sm font-medium text-[var(--cb-muted)]">
               Verifying your session...
             </p>
           </div>
         ) : user && userProfile ? (
           <div className="mt-7 space-y-5">
-            <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
-              <div className="flex items-center gap-2 text-sm font-bold text-emerald-800">
-                <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+            <div className="cb-badge-up rounded-2xl p-4">
+              <div className="flex items-center gap-2 text-sm font-bold">
+                <CheckCircle2 className="h-4 w-4 shrink-0" />
                 <span>Signed in as {userProfile?.name || user.email}</span>
               </div>
-              <p className="mt-1 text-xs text-slate-600">
+              <p className="mt-1 text-xs opacity-85">
                 Email:{" "}
-                <span className="font-semibold text-slate-900">
+                <span className="font-semibold">
                   {userProfile?.email || user.email}
                 </span>
               </p>
@@ -210,7 +212,7 @@ function LoginFormContent() {
               {isApprovedAdmin(userProfile) && (
                 <Link
                   href="/admin"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-amber-200 bg-amber-50 py-3 text-sm font-bold text-amber-800 hover:bg-amber-100"
+                  className="cb-btn cb-badge-warn gap-2 py-3 text-sm font-bold"
                 >
                   <span>Open Owner Admin CMS</span>
                   <ArrowRight className="h-4 w-4" />
@@ -218,7 +220,7 @@ function LoginFormContent() {
               )}
               <Link
                 href="/dashboard"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 py-3 text-sm font-bold text-white shadow-md shadow-indigo-600/20"
+                className="cb-btn cb-btn-ink gap-2 py-3 text-sm font-bold"
               >
                 <span>Go to Learning Dashboard</span>
                 <ArrowRight className="h-4 w-4" />
@@ -226,7 +228,7 @@ function LoginFormContent() {
               <button
                 type="button"
                 onClick={logout}
-                className="rounded-xl border border-slate-200 bg-slate-50 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100"
+                className="cb-btn cb-btn-ghost py-2.5 text-sm"
               >
                 Sign Out
               </button>
@@ -235,14 +237,14 @@ function LoginFormContent() {
         ) : (
           <>
             <div className="mt-6">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-[11px] font-bold text-indigo-700 ring-1 ring-indigo-200">
-                <Sparkles className="h-3 w-3 text-amber-500" />
+              <span className="cb-badge-primary inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold">
+                <Sparkles className="h-3 w-3 text-[var(--cb-warn)]" />
                 {resetMode ? "Account Recovery" : "Student Learning Portal"}
               </span>
-              <h1 className="mt-3 text-2xl font-extrabold text-slate-900">
+              <h1 className="mt-3 text-2xl font-extrabold text-[var(--cb-text)]">
                 {resetMode ? "Reset Your Password" : "Welcome Back"}
               </h1>
-              <p className="mt-1 text-sm text-slate-600">
+              <p className="mt-1 text-sm text-[var(--cb-muted)]">
                 {resetMode
                   ? "Enter your registered email and we will send a password reset link."
                   : "Sign in to access your courses, packages, and learning progress."}
@@ -250,14 +252,14 @@ function LoginFormContent() {
             </div>
 
             {displayedError && (
-              <div className="mt-5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
+              <div className="cb-badge-down mt-5 rounded-xl px-3.5 py-2.5 text-xs font-medium">
                 {displayedError}
               </div>
             )}
 
             {successMsg && (
-              <div className="mt-5 flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-800">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+              <div className="cb-badge-up mt-5 flex items-start gap-2 rounded-xl px-3.5 py-2.5 text-xs font-medium">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>{successMsg}</span>
               </div>
             )}
@@ -265,18 +267,18 @@ function LoginFormContent() {
             {resetMode ? (
               <form onSubmit={handleResetPassword} className="mt-6 space-y-4">
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1.5 block text-xs font-semibold text-[var(--cb-text)]">
                     Email Address
                   </label>
                   <div className="relative">
-                    <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                    <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--cb-muted)]" />
                     <input
                       type="email"
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none"
+                      className="cb-input w-full py-2.5 pl-10 pr-4 text-sm"
                     />
                   </div>
                 </div>
@@ -284,7 +286,7 @@ function LoginFormContent() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 py-3 text-sm font-bold text-white shadow-md shadow-indigo-600/20 hover:brightness-110 disabled:opacity-60"
+                  className="cb-btn cb-btn-primary w-full gap-2 py-3 text-sm font-bold disabled:opacity-60"
                 >
                   <span>{submitting ? "Sending..." : "Send Reset Link"}</span>
                 </button>
@@ -296,7 +298,7 @@ function LoginFormContent() {
                     setError("");
                     setSuccessMsg("");
                   }}
-                  className="w-full text-center text-xs font-bold text-indigo-600 hover:text-indigo-700"
+                  className="w-full text-center text-xs font-bold text-[var(--cb-primary)] hover:underline"
                 >
                   Back to Login
                 </button>
@@ -305,25 +307,25 @@ function LoginFormContent() {
               <>
                 <form onSubmit={handleLogin} className="mt-6 space-y-4">
                   <div>
-                    <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                    <label className="mb-1.5 block text-xs font-semibold text-[var(--cb-text)]">
                       Email Address
                     </label>
                     <div className="relative">
-                      <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                      <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--cb-muted)]" />
                       <input
                         type="email"
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@example.com"
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none"
+                        className="cb-input w-full py-2.5 pl-10 pr-4 text-sm"
                       />
                     </div>
                   </div>
 
                   <div>
                     <div className="mb-1.5 flex items-center justify-between">
-                      <label className="text-xs font-semibold text-slate-700">
+                      <label className="text-xs font-semibold text-[var(--cb-text)]">
                         Password
                       </label>
                       <button
@@ -333,20 +335,20 @@ function LoginFormContent() {
                           setError("");
                           setSuccessMsg("");
                         }}
-                        className="text-xs font-bold text-indigo-600 hover:text-indigo-700"
+                        className="text-xs font-bold text-[var(--cb-primary)] hover:underline"
                       >
                         Forgot Password?
                       </button>
                     </div>
                     <div className="relative">
-                      <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                      <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--cb-muted)]" />
                       <input
                         type={showPassword ? "text" : "password"}
                         required
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="••••••••"
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-10 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none"
+                        className="cb-input w-full py-2.5 pl-10 pr-10 text-sm"
                       />
                       <button
                         type="button"
@@ -354,7 +356,7 @@ function LoginFormContent() {
                         aria-label={
                           showPassword ? "Hide password" : "Show password"
                         }
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--cb-muted)] hover:text-[var(--cb-text)]"
                       >
                         {showPassword ? (
                           <EyeOff className="h-4 w-4" />
@@ -368,43 +370,43 @@ function LoginFormContent() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-600/20 hover:brightness-110 disabled:opacity-60"
+                    className="cb-btn cb-btn-ink w-full gap-2 py-3 text-sm font-bold disabled:opacity-60"
                   >
                     <LogIn className="h-4 w-4" />
                     <span>{submitting ? "Signing In..." : "Sign In"}</span>
                   </button>
                 </form>
 
-                <div className="my-5 flex items-center gap-3 text-xs font-semibold text-slate-400">
-                  <div className="h-px flex-1 bg-slate-200" />
+                <div className="my-5 flex items-center gap-3 text-xs font-semibold text-[var(--cb-muted)]">
+                  <div className="h-px flex-1 bg-[var(--cb-line)]" />
                   <span>OR</span>
-                  <div className="h-px flex-1 bg-slate-200" />
+                  <div className="h-px flex-1 bg-[var(--cb-line)]" />
                 </div>
 
                 <button
                   type="button"
                   disabled={submitting}
                   onClick={handleGoogleSignIn}
-                  className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl border border-slate-200 bg-white py-2.5 text-sm font-semibold text-slate-700 shadow-2xs transition-colors hover:bg-slate-50 disabled:opacity-60"
+                  className="cb-btn cb-btn-ghost w-full gap-2.5 py-2.5 text-sm disabled:opacity-60"
                 >
                   <GoogleGlyph />
                   <span>Continue with Google</span>
                 </button>
 
-                <p className="mt-6 text-center text-xs text-slate-500">
+                <p className="mt-6 text-center text-xs text-[var(--cb-muted)]">
                   Don&apos;t have an account yet?{" "}
                   <Link
                     href="/register"
-                    className="font-bold text-indigo-600 hover:text-indigo-700"
+                    className="font-bold text-[var(--cb-primary)] hover:underline"
                   >
                     Register Now
                   </Link>
                 </p>
-                <p className="mt-2 text-center text-[11px] text-slate-400">
+                <p className="mt-2 text-center text-[11px] text-[var(--cb-muted)]">
                   Team or Admin?{" "}
                   <Link
                     href="/admin/login"
-                    className="font-semibold text-slate-600 hover:text-indigo-600"
+                    className="font-semibold text-[var(--cb-text)] hover:text-[var(--cb-primary)]"
                   >
                     Admin Portal Login →
                   </Link>
@@ -422,7 +424,7 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#F8FAFC] text-sm font-medium text-slate-500">
+        <div className="flex min-h-screen items-center justify-center bg-transparent text-sm font-medium text-[var(--cb-muted)]">
           Loading login...
         </div>
       }
