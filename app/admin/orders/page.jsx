@@ -1,17 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   CheckCircle2,
   Download,
   IndianRupee,
   PackageCheck,
   Receipt,
+  RefreshCw,
   Search,
   TrendingUp,
 } from "lucide-react";
-import { collection, onSnapshot, orderBy, query } from "firebase/firestore";
-import { db, isFirebaseConfigured } from "@/lib/firebase";
+import { auth, isFirebaseConfigured } from "@/lib/firebase";
 import { formatInrValue } from "@/lib/cmsHelpers";
 
 function formatOrderDate(createdAt) {
@@ -40,26 +40,37 @@ export default function AdminOrdersPage() {
   const [statusFilter, setStatusFilter] = useState("all");
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    if (!isFirebaseConfigured || !db) {
-      return undefined;
+  const fetchOrders = useCallback(async () => {
+    if (!isFirebaseConfigured || !auth?.currentUser) {
+      setLoading(false);
+      return;
     }
 
-    const q = query(collection(db, "orders"), orderBy("createdAt", "desc"));
-    const unsub = onSnapshot(
-      q,
-      (snap) => {
-        setOrders(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
-        setLoading(false);
-      },
-      (err) => {
-        setError(err?.message || "Could not load orders from Firestore.");
-        setLoading(false);
+    setLoading(true);
+    setError("");
+    try {
+      const idToken = await auth.currentUser.getIdToken();
+      const res = await fetch("/api/admin/orders", {
+        headers: { Authorization: `Bearer ${idToken}` },
+        cache: "no-store",
+      });
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok || !result.ok) {
+        throw new Error(
+          result.error || result.message || "Could not load orders."
+        );
       }
-    );
-
-    return () => unsub();
+      setOrders(result.orders || []);
+    } catch (err) {
+      setError(err?.message || "Could not load orders from server.");
+    } finally {
+      setLoading(false);
+    }
   }, []);
+
+  useEffect(() => {
+    fetchOrders();
+  }, [fetchOrders]);
 
   const paidOrders = orders.filter((o) => o.status === "paid");
   const totalRevenue = paidOrders.reduce(
@@ -174,15 +185,27 @@ export default function AdminOrdersPage() {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={handleExportCsv}
-          disabled={filteredOrders.length === 0}
-          className="cb-btn cb-btn-ghost px-4 py-2.5 text-xs font-bold disabled:opacity-40"
-        >
-          <Download className="h-4 w-4 text-[var(--cb-primary)]" />
-          <span>Export Orders CSV</span>
-        </button>
+        <div className="flex flex-wrap gap-2.5">
+          <button
+            type="button"
+            onClick={fetchOrders}
+            disabled={loading}
+            className="cb-btn cb-btn-ghost px-4 py-2.5 text-xs font-bold disabled:opacity-40"
+          >
+            <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
+            <span>Refresh</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleExportCsv}
+            disabled={filteredOrders.length === 0}
+            className="cb-btn cb-btn-ghost px-4 py-2.5 text-xs font-bold disabled:opacity-40"
+          >
+            <Download className="h-4 w-4 text-[var(--cb-primary)]" />
+            <span>Export Orders CSV</span>
+          </button>
+        </div>
       </div>
 
       {error && (
