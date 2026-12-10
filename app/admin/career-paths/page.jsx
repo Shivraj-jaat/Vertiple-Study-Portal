@@ -36,14 +36,18 @@ function CareerPathEditorCard({ career, saving, onSave }) {
     skillsText: (career.skills || []).join(", "),
   }));
   const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState("");
 
   const handleImageUpload = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
     setUploading(true);
+    setUploadError("");
     try {
       const uploaded = await uploadMediaFile({ file, kind: "images" });
       setForm((prev) => ({ ...prev, imageUrl: uploaded.url }));
+    } catch (err) {
+      setUploadError(err?.message || "Cover image upload failed. Please try again.");
     } finally {
       setUploading(false);
     }
@@ -83,7 +87,7 @@ function CareerPathEditorCard({ career, saving, onSave }) {
       className="cb-pane flex flex-col overflow-hidden"
     >
       {/* Live 16:9 Cover Preview */}
-      <div className="relative h-40 w-full overflow-hidden border-b border-[var(--cb-line)] bg-[var(--cb-well)]">
+      <div className="relative h-40 w-full overflow-hidden border-b border-[var(--cb-line)]">
         <SafeImage
           src={form.imageUrl}
           alt={form.title}
@@ -94,20 +98,17 @@ function CareerPathEditorCard({ career, saving, onSave }) {
             </div>
           }
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-900/35 via-transparent to-slate-900/15" />
-        <div className="absolute inset-x-4 top-3.5 flex items-center justify-between gap-2">
-          <span className="cb-pane-float rounded-lg px-2.5 py-1 font-mono text-[10px] font-bold text-[var(--cb-text)]">
-            {career.id}
-          </span>
-          <span
-            className={`cb-badge border px-3 py-1 text-[11px] font-bold shadow-xs backdrop-blur-md ${badgeStyle}`}
-          >
-            {form.demandTag}
-          </span>
-        </div>
       </div>
 
       <div className="flex flex-1 flex-col space-y-4 p-5 sm:p-6">
+        <div className="flex items-center justify-between gap-2 text-xs">
+          <span className="font-mono font-semibold text-[var(--cb-muted)]">
+            {career.id}
+          </span>
+          <span className={`font-bold ${badgeStyle.replace(/cb-badge-\w+/, "") || "text-[var(--cb-primary)]"}`}>
+            {form.demandTag}
+          </span>
+        </div>
         {/* Career Path Cover Image Controls */}
         <div>
           <label className="mb-1.5 block text-xs font-bold text-[var(--cb-text)]">
@@ -143,6 +144,11 @@ function CareerPathEditorCard({ career, saving, onSave }) {
               <span>Default Visual</span>
             </button>
           </div>
+          {uploadError && (
+            <p className="mt-2 text-xs font-medium text-[var(--cb-down)]">
+              {uploadError}
+            </p>
+          )}
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -285,8 +291,12 @@ export default function AdminCareerPathsPage() {
       </div>
 
       {toast && (
-        <div className="flex items-center gap-2 rounded-2xl border border-[var(--cb-line)] bg-[var(--cb-up-soft)] px-4 py-3 text-sm font-medium text-[var(--cb-up)]">
-          <CheckCircle2 className="h-4 w-4" />
+        <div
+          role="status"
+          aria-live="polite"
+          className="cb-pane-float fixed bottom-5 right-5 z-50 flex items-center gap-2 px-4 py-3 text-sm font-semibold text-[var(--cb-up)]"
+        >
+          <CheckCircle2 className="h-4 w-4 shrink-0" />
           <span>{toast}</span>
         </div>
       )}

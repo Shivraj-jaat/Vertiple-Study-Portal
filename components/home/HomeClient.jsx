@@ -34,6 +34,7 @@ export default function HomeClient() {
   const [selectedCategory, setSelectedCategory] = useState(
     liveCategories[0].id
   );
+  const [highlightedPkgId, setHighlightedPkgId] = useState(null);
   const [checkoutPackage, setCheckoutPackage] = useState(null);
 
   useEffect(() => {
@@ -47,10 +48,39 @@ export default function HomeClient() {
     }
   }, []);
 
+  useEffect(() => {
+    if (loading || !user || typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const checkoutId = params.get("checkout");
+    if (!checkoutId) return;
+
+    for (const cat of liveCategories) {
+      const matched = (cat.packages || []).find((p) => p.id === checkoutId);
+      if (matched) {
+        setSelectedCategory(cat.id);
+        if (!(userProfile?.purchasedPackages || []).includes(matched.id)) {
+          setCheckoutPackage({ ...matched, categoryLabel: cat.label });
+        }
+        params.delete("checkout");
+        const nextQuery = params.toString();
+        const nextUrl = `${window.location.pathname}${nextQuery ? `?${nextQuery}` : ""}${window.location.hash}`;
+        window.history.replaceState(null, "", nextUrl);
+        break;
+      }
+    }
+  }, [loading, user, userProfile, liveCategories]);
+
+  const handleSelectPackage = (pkgId, categoryId) => {
+    if (categoryId) setSelectedCategory(categoryId);
+    setHighlightedPkgId(pkgId);
+    setTimeout(() => setHighlightedPkgId(null), 2200);
+  };
+
   const handleBuyPackage = (pkg) => {
     if (loading) return;
     if (!user) {
-      router.push("/login?redirect=/#packages");
+      const redirectTarget = `/?checkout=${encodeURIComponent(pkg.id)}#packages`;
+      router.push(`/login?redirect=${encodeURIComponent(redirectTarget)}`);
       return;
     }
     setCheckoutPackage(pkg);
@@ -61,6 +91,7 @@ export default function HomeClient() {
       <Navbar
         packageCategories={liveCategories}
         onSelectCategory={setSelectedCategory}
+        onSelectPackage={handleSelectPackage}
       />
 
       <main className="min-w-0 flex-1 overflow-x-clip">
@@ -71,6 +102,7 @@ export default function HomeClient() {
           courses={data.courses}
           purchasedPackages={userProfile?.purchasedPackages || []}
           selectedCategory={selectedCategory}
+          highlightedPkgId={highlightedPkgId}
           onSelectCategory={setSelectedCategory}
           onBuyPackage={handleBuyPackage}
         />

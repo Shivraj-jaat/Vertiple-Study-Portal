@@ -122,7 +122,7 @@ function DashboardShellInner({ children }) {
         {isApprovedAdmin(userProfile) && (
           <Link
             href="/admin"
-            className="flex w-full items-center justify-between rounded-xl border border-[var(--cb-line)] bg-[var(--cb-warn-soft)] px-3.5 py-2.5 text-xs font-bold text-[var(--cb-warn)] transition-colors hover:brightness-105"
+            className="flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-bold text-[var(--cb-warn)] transition-colors hover:bg-[var(--cb-well)]"
           >
             <span>Owner Admin CMS</span>
             <ShieldCheck className="h-3.5 w-3.5" />
@@ -143,7 +143,7 @@ function DashboardShellInner({ children }) {
             await logout();
             router.replace("/login");
           }}
-          className="flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--cb-line)] bg-[var(--cb-glass-2)] px-3.5 py-2.5 text-xs font-semibold text-[var(--cb-muted)] transition-colors hover:border-[var(--cb-down)] hover:bg-[var(--cb-down-soft)] hover:text-[var(--cb-down)]"
+          className="flex w-full items-center justify-center gap-2 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-[var(--cb-muted)] transition-colors hover:text-[var(--cb-down)]"
         >
           <LogOut className="h-3.5 w-3.5" />
           <span>Sign Out</span>
@@ -163,6 +163,9 @@ function DashboardShellInner({ children }) {
           className="fixed inset-0 z-50 flex lg:hidden"
           role="dialog"
           aria-modal="true"
+          onKeyDown={(e) => {
+            if (e.key === "Escape") setMobileNavOpen(false);
+          }}
         >
           <div
             className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"

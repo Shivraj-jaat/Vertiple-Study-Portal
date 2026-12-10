@@ -24,39 +24,6 @@ const roleIcons = {
   LineChart,
 };
 
-const accentThemes = {
-  indigo: {
-    iconBg: "bg-indigo-50 text-indigo-600 ring-indigo-200",
-    tag: "bg-indigo-50 text-indigo-700",
-    ring: "border-indigo-400 shadow-[0_12px_32px_rgba(79,70,229,0.12)]",
-  },
-  purple: {
-    iconBg: "bg-purple-50 text-purple-600 ring-purple-200",
-    tag: "bg-purple-50 text-purple-700",
-    ring: "border-purple-400 shadow-[0_12px_32px_rgba(147,51,234,0.12)]",
-  },
-  rose: {
-    iconBg: "bg-rose-50 text-rose-600 ring-rose-200",
-    tag: "bg-rose-50 text-rose-700",
-    ring: "border-rose-400 shadow-[0_12px_32px_rgba(225,29,72,0.12)]",
-  },
-  amber: {
-    iconBg: "bg-amber-50 text-amber-600 ring-amber-200",
-    tag: "bg-amber-50 text-amber-700",
-    ring: "border-amber-400 shadow-[0_12px_32px_rgba(245,158,11,0.14)]",
-  },
-  emerald: {
-    iconBg: "bg-emerald-50 text-emerald-600 ring-emerald-200",
-    tag: "bg-emerald-50 text-emerald-700",
-    ring: "border-emerald-400 shadow-[0_12px_32px_rgba(16,185,129,0.12)]",
-  },
-  sky: {
-    iconBg: "bg-sky-50 text-sky-600 ring-sky-200",
-    tag: "bg-sky-50 text-sky-700",
-    ring: "border-sky-400 shadow-[0_12px_32px_rgba(14,165,233,0.12)]",
-  },
-};
-
 const defaultCoverById = Object.fromEntries(
   careerPathsData.map((item) => [item.id, item.imageUrl])
 );
@@ -75,6 +42,8 @@ export default function CareerPaths({ careerPaths = careerPathsData }) {
     scrollToIndex: scrollToCareer,
   } = useMobileSlider(items.length);
 
+  const activeRole = items.find((role) => role.id === activeRoleId) || items[0];
+
   return (
     <section
       id="career-paths"
@@ -83,16 +52,16 @@ export default function CareerPaths({ careerPaths = careerPathsData }) {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <span className="cb-badge-warn inline-flex items-center rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider">
+            <p className="text-xs font-bold uppercase tracking-widest text-[var(--cb-warn)]">
               In-Demand Digital Careers
-            </span>
-            <h2 className="mt-4 text-[clamp(1.75rem,3.5vw,2.25rem)] font-extrabold tracking-tight text-[var(--cb-text)]">
+            </p>
+            <h2 className="mt-3 text-[clamp(1.75rem,3.5vw,2.25rem)] font-extrabold tracking-tight text-[var(--cb-text)]">
               Explore {items.length} High-Growth{" "}
               <span className="cb-text-gradient">Career Paths</span>
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-[var(--cb-muted)] sm:text-base">
-            Click any role card to inspect the core skill pillars and potential
+            Select any role card to inspect its core skill pillars and potential
             monthly earning trajectory.
           </p>
         </div>
@@ -114,7 +83,6 @@ export default function CareerPaths({ careerPaths = careerPathsData }) {
         >
           {items.map((role, idx) => {
             const Icon = roleIcons[role.icon] || Video;
-            const theme = accentThemes[role.accentColor] || accentThemes.indigo;
             const isSelected = activeRoleId === role.id;
             const fallbackCover =
               defaultCoverById[role.id] || "/images/careers/video-editor.jpg";
@@ -141,79 +109,94 @@ export default function CareerPaths({ careerPaths = careerPathsData }) {
                     }
                   }}
                   aria-pressed={isSelected}
-                  className={`cb-pane group flex h-full cursor-pointer flex-col overflow-hidden text-left transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cb-primary)] ${
+                  className={`cb-pane group flex h-full cursor-pointer flex-col overflow-hidden text-left transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cb-primary)] ${
                     isSelected
                       ? "ring-2 ring-[var(--cb-primary)]"
                       : "hover:border-[color-mix(in_srgb,var(--cb-primary)_40%,var(--cb-line))]"
                   }`}
                 >
-                {/* 16:9 Cover Image Banner */}
-                <div className="relative aspect-video w-full shrink-0 overflow-hidden border-b border-[var(--cb-line)] bg-[var(--cb-well)]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={coverSrc}
-                    alt={`${role.title} cover`}
-                    width={640}
-                    height={360}
-                    loading="lazy"
-                    decoding="async"
-                    onError={() =>
-                      setFailedImages((prev) => ({ ...prev, [role.id]: true }))
-                    }
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/25" />
-
-                  <div className="absolute inset-x-4 top-3.5 flex items-center justify-between gap-2">
-                    <div
-                      className={`cb-pane-float flex h-10 w-10 items-center justify-center !rounded-xl transition-transform duration-300 group-hover:scale-105 ${theme.iconBg}`}
-                    >
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <span className="cb-pane-float rounded-full px-3 py-1 text-[11px] font-bold text-[var(--cb-text)]">
-                      {role.demandTag}
-                    </span>
+                  {/* 16:9 Cover Image Banner */}
+                  <div className="relative aspect-video w-full shrink-0 overflow-hidden border-b border-[var(--cb-line)]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={coverSrc}
+                      alt={`${role.title} cover`}
+                      width={640}
+                      height={360}
+                      loading="lazy"
+                      decoding="async"
+                      onError={() =>
+                        setFailedImages((prev) => ({ ...prev, [role.id]: true }))
+                      }
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
                   </div>
-                </div>
 
-                {/* Card Body */}
-                <div className="flex flex-1 flex-col p-6">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-xl font-extrabold text-[var(--cb-text)]">
+                  {/* Card Body */}
+                  <div className="flex flex-1 flex-col p-6">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[var(--cb-primary)]">
+                        <Icon className="h-3.5 w-3.5" />
+                        {role.demandTag}
+                      </span>
+                      <ArrowUpRight className="h-4 w-4 text-[var(--cb-muted)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--cb-primary)]" />
+                    </div>
+
+                    <h3 className="mt-2 text-xl font-extrabold text-[var(--cb-text)]">
                       {role.title}
                     </h3>
-                    <ArrowUpRight className="h-4 w-4 text-[var(--cb-muted)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--cb-primary)]" />
-                  </div>
 
-                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[var(--cb-muted)]">
-                    {role.description}
-                  </p>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-[var(--cb-muted)]">
+                      {role.description}
+                    </p>
 
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {(role.skills || []).map((skill) => (
-                      <span
-                        key={skill}
-                        className="cb-well rounded-lg px-2.5 py-1 text-xs font-semibold text-[var(--cb-text)]"
-                      >
-                        {skill}
+                    {(role.skills || []).length > 0 && (
+                      <p className="mt-4 text-xs font-medium text-[var(--cb-text)] opacity-85">
+                        {(role.skills || []).join(" • ")}
+                      </p>
+                    )}
+
+                    <div className="mt-5 flex items-center justify-between border-t border-[var(--cb-line)] pt-4 text-xs">
+                      <span className="font-medium text-[var(--cb-muted)]">
+                        Potential Trajectory
                       </span>
-                    ))}
-                  </div>
-
-                  <div className="mt-5 flex items-center justify-between border-t border-[var(--cb-line)] pt-4 text-xs">
-                    <span className="font-medium text-[var(--cb-muted)]">
-                      Potential Trajectory
-                    </span>
-                    <span className="cb-tabular font-bold text-[var(--cb-primary)]">
-                      {role.earningRange}
-                    </span>
+                      <span className="cb-tabular font-bold text-[var(--cb-primary)]">
+                        {role.earningRange}
+                      </span>
+                    </div>
                   </div>
                 </div>
-              </div>
               </RevealOnScroll>
             );
           })}
         </div>
+
+        {/* Selected Role Inspection Strip */}
+        {activeRole && (
+          <div className="mt-6 flex flex-col justify-between gap-4 border-t border-[var(--cb-line)] pt-6 sm:flex-row sm:items-center">
+            <div className="min-w-0">
+              <p className="text-[11px] font-bold uppercase tracking-widest text-[var(--cb-primary)]">
+                Selected Path • {activeRole.demandTag}
+              </p>
+              <h3 className="mt-1 text-lg font-extrabold text-[var(--cb-text)]">
+                {activeRole.title} —{" "}
+                <span className="cb-tabular text-[var(--cb-primary)]">
+                  {activeRole.earningRange}
+                </span>
+              </h3>
+              <p className="mt-1 text-sm text-[var(--cb-muted)]">
+                Core Pillars: {(activeRole.skills || []).join(" · ")}
+              </p>
+            </div>
+            <a
+              href="#packages"
+              className="cb-btn cb-btn-ink shrink-0 gap-2 px-5 py-2.5 text-xs sm:text-sm"
+            >
+              <span>View Matching Packages</span>
+              <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
+        )}
 
         {/* Mobile Slider Pagination Dots */}
         {items.length > 1 && (

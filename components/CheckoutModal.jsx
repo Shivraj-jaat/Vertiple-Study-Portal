@@ -6,9 +6,9 @@ import {
   AlertTriangle,
   CheckCircle2,
   CreditCard,
+  Loader2,
   Lock,
   ShieldCheck,
-  Sparkles,
   X,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
@@ -194,11 +194,10 @@ export default function CheckoutModal({ pkg, onClose }) {
       >
         <div className="flex items-start justify-between gap-4 border-b border-[var(--cb-line)] pb-4">
           <div>
-            <span className="cb-badge-primary inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold">
-              <Sparkles className="h-3 w-3 text-[var(--cb-warn)]" />
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--cb-primary)]">
               {siteConfig.brandName} Checkout
-            </span>
-            <h2 className="mt-2.5 text-xl font-extrabold text-[var(--cb-text)]">
+            </p>
+            <h2 className="mt-1 text-xl font-extrabold text-[var(--cb-text)]">
               {pkg.name}
             </h2>
             <p className="text-xs font-medium text-[var(--cb-muted)]">
@@ -211,23 +210,27 @@ export default function CheckoutModal({ pkg, onClose }) {
             disabled={processing}
             onClick={() => onClose?.()}
             aria-label="Close checkout"
-            className="cb-btn cb-btn-ghost h-10 w-10 p-0 disabled:opacity-40"
+            className="cb-btn cb-btn-ghost h-11 w-11 p-0 disabled:opacity-40"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Buyer & Price Breakdown */}
-        <div className="mt-5 space-y-4">
-          <div className="cb-well p-4 text-xs">
-            <p className="font-semibold text-[var(--cb-muted)]">Enrolling Account</p>
+        <div className="mt-4 divide-y divide-[var(--cb-line)]">
+          <div className="pb-4 text-xs">
+            <p className="font-semibold text-[var(--cb-muted)]">
+              Enrolling Account
+            </p>
             <p className="mt-1 text-sm font-bold text-[var(--cb-text)]">
               {userProfile?.name || user.displayName || "Student"}
             </p>
-            <p className="text-[var(--cb-muted)]">{userProfile?.email || user.email}</p>
+            <p className="text-[var(--cb-muted)]">
+              {userProfile?.email || user.email}
+            </p>
           </div>
 
-          <div className="cb-well space-y-2 p-4 text-xs">
+          <div className="space-y-2 py-4 text-xs">
             <div className="flex justify-between text-[var(--cb-muted)]">
               <span>Course Value (Excl. GST)</span>
               <span className="cb-tabular font-mono font-semibold text-[var(--cb-text)]">
@@ -240,49 +243,68 @@ export default function CheckoutModal({ pkg, onClose }) {
                 ₹{gstAmount.toLocaleString("en-IN")}
               </span>
             </div>
-            <div className="flex items-baseline justify-between border-t border-[var(--cb-line)] pt-2.5 text-sm font-extrabold text-[var(--cb-text)]">
+            <div className="flex items-baseline justify-between pt-2 text-sm font-extrabold text-[var(--cb-text)]">
               <span>Total Payable (GST-Inclusive)</span>
-              <span className="cb-tabular text-lg text-[var(--cb-primary)]">{pkg.price}</span>
+              <span className="cb-tabular text-lg text-[var(--cb-primary)]">
+                {pkg.price}
+              </span>
             </div>
           </div>
 
-          {error && (
-            <div className="cb-badge-down flex items-start gap-2 rounded-xl px-3.5 py-2.5 text-xs font-medium">
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-              <span>{error}</span>
+          <div className="space-y-3 pt-4">
+            {error && (
+              <div className="space-y-1 text-xs font-medium text-[var(--cb-down)]">
+                <div className="flex items-start gap-2">
+                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                  <span>{error}</span>
+                </div>
+                <p className="pl-6 text-[11px] text-[var(--cb-muted)]">
+                  Need help? Email{" "}
+                  <a
+                    href={`mailto:${siteConfig.supportEmail}`}
+                    className="font-semibold text-[var(--cb-primary)] underline"
+                  >
+                    {siteConfig.supportEmail}
+                  </a>
+                </p>
+              </div>
+            )}
+
+            {statusMessage && (
+              <div className="flex items-center gap-2 text-xs font-medium text-[var(--cb-up)]">
+                <CheckCircle2 className="h-4 w-4 shrink-0" />
+                <span>{statusMessage}</span>
+              </div>
+            )}
+
+            <button
+              type="button"
+              disabled={processing}
+              onClick={handlePayNow}
+              className="cb-btn cb-btn-primary w-full gap-2 py-3.5 text-sm font-bold disabled:opacity-60"
+            >
+              {processing ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <CreditCard className="h-4 w-4" />
+              )}
+              <span>
+                {processing
+                  ? "Processing Checkout..."
+                  : `Pay ${pkg.price} via Razorpay`}
+              </span>
+            </button>
+
+            <div className="flex items-center justify-center gap-4 text-[11px] font-medium text-[var(--cb-muted)]">
+              <span className="inline-flex items-center gap-1">
+                <Lock className="h-3 w-3 text-[var(--cb-up)]" />
+                256-bit SSL
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <ShieldCheck className="h-3 w-3 text-[var(--cb-primary)]" />
+                UPI • Cards • Netbanking
+              </span>
             </div>
-          )}
-
-          {statusMessage && (
-            <div className="cb-badge-up flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-xs font-medium">
-              <CheckCircle2 className="h-4 w-4 shrink-0" />
-              <span>{statusMessage}</span>
-            </div>
-          )}
-
-          <button
-            type="button"
-            disabled={processing}
-            onClick={handlePayNow}
-            className="cb-btn cb-btn-primary w-full gap-2 py-3.5 text-sm font-bold disabled:opacity-60"
-          >
-            <CreditCard className="h-4 w-4" />
-            <span>
-              {processing
-                ? "Processing Checkout..."
-                : `Pay ${pkg.price} via Razorpay`}
-            </span>
-          </button>
-
-          <div className="flex items-center justify-center gap-4 text-[11px] font-medium text-[var(--cb-muted)]">
-            <span className="inline-flex items-center gap-1">
-              <Lock className="h-3 w-3 text-[var(--cb-up)]" />
-              256-bit SSL
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <ShieldCheck className="h-3 w-3 text-[var(--cb-primary)]" />
-              UPI • Cards • Netbanking
-            </span>
           </div>
         </div>
       </div>

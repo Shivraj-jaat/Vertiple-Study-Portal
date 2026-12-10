@@ -98,12 +98,12 @@ export default function Footer({
             </p>
 
             {/* Socials & Email */}
-            <div className="mt-3.5 flex flex-wrap items-center gap-2 md:mt-5 md:gap-2.5">
+            <div className="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-2 md:mt-5">
               <a
                 href={`mailto:${siteConfig.contact.email}`}
-                className="cb-btn cb-btn-ghost min-h-[40px] gap-1.5 px-3 py-1.5 text-xs sm:min-h-[38px] sm:gap-2 sm:px-3.5 sm:py-2"
+                className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-medium text-[var(--cb-muted)] transition-colors hover:text-[var(--cb-primary)]"
               >
-                <Mail className="h-3.5 w-3.5 shrink-0 text-[var(--cb-primary)] sm:h-4 sm:w-4" />
+                <Mail className="h-3.5 w-3.5 shrink-0 text-[var(--cb-primary)]" />
                 <span className="truncate">{siteConfig.contact.email}</span>
               </a>
 
@@ -112,11 +112,11 @@ export default function Footer({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="vertiple.co on Instagram"
-                className="cb-btn cb-btn-ghost min-h-[40px] gap-1.5 px-3 py-1.5 text-xs sm:min-h-[38px] sm:gap-2 sm:px-3.5 sm:py-2"
+                className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-medium text-[var(--cb-muted)] transition-colors hover:text-[var(--cb-primary)]"
               >
-                <InstagramIcon className="h-3.5 w-3.5 shrink-0 text-[var(--cb-down)] sm:h-4 sm:w-4" />
+                <InstagramIcon className="h-3.5 w-3.5 shrink-0 text-[var(--cb-down)]" />
                 <span>Instagram</span>
-                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[var(--cb-muted)]" />
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-60" />
               </a>
 
               <a
@@ -124,11 +124,11 @@ export default function Footer({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="vertiple.co on LinkedIn"
-                className="cb-btn cb-btn-ghost min-h-[40px] gap-1.5 px-3 py-1.5 text-xs sm:min-h-[38px] sm:gap-2 sm:px-3.5 sm:py-2"
+                className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-medium text-[var(--cb-muted)] transition-colors hover:text-[var(--cb-primary)]"
               >
-                <LinkedInIcon className="h-3.5 w-3.5 shrink-0 text-[var(--cb-primary)] sm:h-4 sm:w-4" />
+                <LinkedInIcon className="h-3.5 w-3.5 shrink-0 text-[var(--cb-primary)]" />
                 <span>LinkedIn</span>
-                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[var(--cb-muted)]" />
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-60" />
               </a>
             </div>
           </div>
@@ -212,10 +212,10 @@ export default function Footer({
                 aria-controls="footer-bundle-links"
                 className="flex min-h-[44px] w-full items-center justify-between gap-2 py-2 text-left md:hidden"
               >
-                <span className="inline-flex items-center gap-2">
+                <span className="inline-flex items-center gap-1.5">
                   <span>Skill Bundles</span>
-                  <span className="cb-badge cb-tabular rounded-full px-2 py-0.5 text-[10px] font-semibold text-[var(--cb-muted)]">
-                    {allPackages.length}
+                  <span className="cb-tabular text-[11px] font-semibold text-[var(--cb-muted)]">
+                    ({allPackages.length})
                   </span>
                 </span>
                 <ChevronDown
@@ -310,13 +310,13 @@ export default function Footer({
             © {siteConfig.copyrightYear} {siteConfig.brandName}. All rights
             reserved.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-2.5 text-center sm:justify-end sm:gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-4 text-center sm:justify-end">
             <span>Crafted for modern digital creators &amp; freelancers.</span>
             <Link
               href="/admin/login"
-              className="cb-btn cb-btn-ghost min-h-[38px] px-3 py-1 text-[11px] sm:min-h-[32px] sm:px-2.5"
+              className="text-[11px] font-medium text-[var(--cb-muted)] opacity-75 transition-opacity hover:text-[var(--cb-text)] hover:opacity-100"
             >
-              Admin Portal
+              Admin
             </Link>
           </div>
         </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   CheckCircle2,
   CloudUpload,
@@ -66,6 +66,32 @@ function LessonEditorModalInner({
   const [uploadProgress, setUploadProgress] = useState(0);
   const [uploadStatus, setUploadStatus] = useState("");
   const [uploadError, setUploadError] = useState("");
+  const activeXhrRef = useRef(null);
+
+  useEffect(() => {
+    const handleEsc = (e) => {
+      if (e.key === "Escape" && !uploading) {
+        onClose?.();
+      }
+    };
+    document.addEventListener("keydown", handleEsc);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", handleEsc);
+      document.body.style.overflow = "";
+    };
+  }, [uploading, onClose]);
+
+  const handleCancelUpload = () => {
+    if (activeXhrRef.current) {
+      activeXhrRef.current.abort();
+      activeXhrRef.current = null;
+    }
+    setUploading(false);
+    setUploadProgress(0);
+    setUploadStatus("");
+    setUploadError("Upload cancelled.");
+  };
 
   const uploadSingleFormToCloudinary = (file, signData) => {
     return new Promise((resolve, reject) => {
@@ -77,6 +103,7 @@ function LessonEditorModalInner({
       formData.append("folder", signData.folder);
 
       const xhr = new XMLHttpRequest();
+      activeXhrRef.current = xhr;
       xhr.open("POST", signData.uploadUrl, true);
 
       xhr.upload.onprogress = (evt) => {
@@ -312,7 +339,9 @@ function LessonEditorModalInner({
     <div
       role="dialog"
       aria-modal="true"
-      onClick={onClose}
+      onClick={() => {
+        if (!uploading) onClose?.();
+      }}
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
     >
       <div
@@ -330,8 +359,9 @@ function LessonEditorModalInner({
           </div>
           <button
             type="button"
+            disabled={uploading}
             onClick={onClose}
-            className="cb-btn cb-btn-ghost p-2"
+            className="cb-btn cb-btn-ghost p-2 disabled:opacity-40"
           >
             <X className="h-4 w-4" />
           </button>
@@ -356,7 +386,7 @@ function LessonEditorModalInner({
             <label className="mb-2 block text-xs font-semibold text-[var(--cb-text)]">
               Video Source (Cloudinary Upload or Direct Video URL)
             </label>
-            <div className="cb-well grid grid-cols-2 gap-2 p-1">
+            <div className="grid grid-cols-2 gap-2 border-b border-[var(--cb-line)] pb-3">
               <button
                 type="button"
                 onClick={() =>
@@ -386,12 +416,10 @@ function LessonEditorModalInner({
             </div>
 
             {form.videoSourceType === "cloudinary" && (
-              <div className="cb-well mt-3 border-dashed p-4">
+              <div className="mt-3 border-b border-dashed border-[var(--cb-line)] pb-4">
                 <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--cb-float)] text-[var(--cb-primary)] ring-1 ring-[var(--cb-line)]">
-                      <Video className="h-5 w-5" />
-                    </div>
+                    <Video className="h-5 w-5 shrink-0 text-[var(--cb-primary)]" />
                     <div>
                       <p className="text-xs font-bold text-[var(--cb-text)]">
                         Upload Video to Cloud Storage (.mp4, .mov, .webm)
@@ -402,16 +430,27 @@ function LessonEditorModalInner({
                       </p>
                     </div>
                   </div>
-                  <label className="cb-btn cb-btn-ghost cursor-pointer px-3.5 py-2 text-xs font-bold">
-                    <span>{uploading ? "Uploading..." : "Choose Video"}</span>
-                    <input
-                      type="file"
-                      accept="video/mp4,video/quicktime,video/webm,video/*"
-                      disabled={uploading}
-                      onChange={handleVideoFileSelect}
-                      className="hidden"
-                    />
-                  </label>
+                  <div className="flex items-center gap-2">
+                    {uploading && activeXhrRef.current && (
+                      <button
+                        type="button"
+                        onClick={handleCancelUpload}
+                        className="cb-btn cb-btn-ghost px-3 py-2 text-xs font-bold text-[var(--cb-down)]"
+                      >
+                        Cancel Upload
+                      </button>
+                    )}
+                    <label className="cb-btn cb-btn-ghost cursor-pointer px-3.5 py-2 text-xs font-bold">
+                      <span>{uploading ? "Uploading..." : "Choose Video"}</span>
+                      <input
+                        type="file"
+                        accept="video/mp4,video/quicktime,video/webm,video/*"
+                        disabled={uploading}
+                        onChange={handleVideoFileSelect}
+                        className="hidden"
+                      />
+                    </label>
+                  </div>
                 </div>
 
                 {(uploading || uploadProgress > 0) && (
@@ -532,7 +571,7 @@ function LessonEditorModalInner({
               />
             </div>
 
-            <label className="cb-well mt-5 flex cursor-pointer items-center justify-between px-3.5 py-2.5">
+            <label className="mt-5 flex cursor-pointer items-center justify-between border-b border-[var(--cb-line)] py-2.5">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--cb-text)]">
                 <Eye className="h-4 w-4 text-[var(--cb-warn)]" />
                 Free Preview
@@ -548,7 +587,7 @@ function LessonEditorModalInner({
             </label>
           </div>
 
-          <div className="cb-well p-4">
+          <div className="border-t border-[var(--cb-line)] pt-4">
             <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-[var(--cb-text)]">
               <FileText className="h-3.5 w-3.5 text-[var(--cb-primary)]" />
               <span>Downloadable Resource / PDF (Optional)</span>

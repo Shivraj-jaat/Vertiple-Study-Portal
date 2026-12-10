@@ -119,11 +119,11 @@ export default function AdminDashboardPage() {
       <div className="cb-pane-strong relative overflow-hidden p-6 sm:p-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div>
-            <span className="cb-badge cb-badge-primary">
+            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[var(--cb-primary)]">
               <Sparkles className="h-3.5 w-3.5 text-[var(--cb-warn)]" />
               vertiple.co EdTech CMS
-            </span>
-            <h1 className="mt-3 text-2xl font-extrabold text-[var(--cb-text)] sm:text-3xl">
+            </p>
+            <h1 className="mt-2 text-2xl font-extrabold text-[var(--cb-text)] sm:text-3xl">
               Owner Admin Dashboard
             </h1>
             <p className="mt-1.5 max-w-2xl text-sm text-[var(--cb-muted)]">
@@ -280,11 +280,11 @@ export default function AdminDashboardPage() {
               Manage all →
             </Link>
           </div>
-          <div className="mt-4 space-y-3">
+          <div className="mt-4 divide-y divide-[var(--cb-line)]">
             {allPackages.map((pkg) => (
               <div
                 key={pkg.id}
-                className="cb-well flex items-center justify-between gap-3 px-4 py-3"
+                className="flex items-center justify-between gap-3 py-3"
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
@@ -292,8 +292,8 @@ export default function AdminDashboardPage() {
                       {pkg.name}
                     </p>
                     {pkg.popular && (
-                      <span className="cb-badge cb-badge-warn text-[10px]">
-                        Popular
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--cb-warn)]">
+                        • Popular
                       </span>
                     )}
                   </div>
@@ -326,7 +326,7 @@ export default function AdminDashboardPage() {
               Open studio →
             </Link>
           </div>
-          <div className="mt-4 space-y-3">
+          <div className="mt-4 divide-y divide-[var(--cb-line)]">
             {data.courses.map((course) => {
               const lessonCount = (course.modules || []).reduce(
                 (acc, mod) => acc + (mod.lessons || []).length,
@@ -336,7 +336,7 @@ export default function AdminDashboardPage() {
                 <Link
                   key={course.id}
                   href={`/admin/courses/${course.id}`}
-                  className="cb-well flex items-center justify-between gap-3 px-4 py-3 transition-colors hover:border-[var(--cb-primary)]/40"
+                  className="flex items-center justify-between gap-3 py-3 transition-colors hover:text-[var(--cb-primary)]"
                 >
                   <div className="min-w-0">
                     <p className="truncate text-sm font-bold text-[var(--cb-text)]">
@@ -348,8 +348,8 @@ export default function AdminDashboardPage() {
                     </p>
                   </div>
                   <span
-                    className={`cb-badge shrink-0 text-[11px] ${
-                      course.published ? "cb-badge-up" : ""
+                    className={`inline-flex shrink-0 items-center gap-1 text-[11px] font-bold ${
+                      course.published ? "text-[var(--cb-up)]" : "text-[var(--cb-muted)]"
                     }`}
                   >
                     <CheckCircle2 className="h-3 w-3" />

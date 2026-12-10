@@ -82,8 +82,12 @@ export default function Testimonials({
     };
     if (activeVideo) {
       document.addEventListener("keydown", handleEsc);
+      document.body.style.overflow = "hidden";
     }
-    return () => document.removeEventListener("keydown", handleEsc);
+    return () => {
+      document.removeEventListener("keydown", handleEsc);
+      document.body.style.overflow = "";
+    };
   }, [activeVideo]);
 
   return (
@@ -95,17 +99,17 @@ export default function Testimonials({
         {/* Mentors Carousel Header */}
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
-            <span className="cb-badge-primary inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[var(--cb-primary)]">
               <GraduationCap className="h-3.5 w-3.5" />
               Learn From Practitioners
             </span>
-            <h2 className="mt-4 text-[clamp(1.75rem,3.5vw,2.25rem)] font-extrabold tracking-tight text-[var(--cb-text)]">
+            <h2 className="mt-3 text-[clamp(1.75rem,3.5vw,2.25rem)] font-extrabold tracking-tight text-[var(--cb-text)]">
               Meet Your{" "}
               <span className="cb-text-gradient">Industry Mentors</span>
             </h2>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="hidden items-center gap-2.5 md:flex">
             <button
               type="button"
               onClick={handlePrevMentor}
@@ -178,7 +182,7 @@ export default function Testimonials({
               </p>
 
               <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--cb-line)] pt-4 text-xs">
-                <span className="cb-well rounded-lg px-2.5 py-1 font-semibold text-[var(--cb-text)]">
+                <span className="font-semibold text-[var(--cb-text)]">
                   {mentor.specialty}
                 </span>
                 <span className="cb-tabular font-bold text-[var(--cb-warn)]">
@@ -238,11 +242,11 @@ export default function Testimonials({
         {/* Student Video Testimonials */}
         <div className="mt-20">
           <div className="mx-auto max-w-2xl text-center">
-            <span className="cb-badge-warn inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[var(--cb-warn)]">
               <Sparkles className="h-3.5 w-3.5" />
               Verified Learner Stories
             </span>
-            <h3 className="mt-4 text-3xl font-extrabold tracking-tight text-[var(--cb-text)]">
+            <h3 className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--cb-text)]">
               Real Outcomes From{" "}
               <span className="cb-text-gradient">vertiple.co Students</span>
             </h3>
@@ -260,65 +264,76 @@ export default function Testimonials({
                 disableOnMobile
                 className="h-auto w-[84vw] max-w-[335px] shrink-0 snap-start md:h-full md:w-auto md:max-w-none md:shrink"
               >
-                <div className="cb-pane flex h-full flex-col p-6 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-[color-mix(in_srgb,var(--cb-primary)_40%,var(--cb-line))]">
-                {/* Video Thumbnail Trigger */}
-                <button
-                  type="button"
-                  onClick={() => setActiveVideo(item)}
-                  className="cb-well group relative flex aspect-video w-full flex-col justify-between overflow-hidden !rounded-2xl p-4 text-left"
-                >
-                  <SafeImage
-                    src={item.thumbnailUrl}
-                    alt={item.videoTitle || item.name}
-                    width={640}
-                    height={360}
-                    loading="lazy"
-                    onLoadError={() =>
-                      setFailedVideoThumbs((prev) => ({
-                        ...prev,
-                        [item.id]: true,
-                      }))
-                    }
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    fallback={null}
-                  />
-                  {item.thumbnailUrl && !failedVideoThumbs[item.id] && (
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/40" />
-                  )}
-                  <div className="relative z-10 flex w-full items-center justify-between gap-2">
-                    <span className="cb-pane-float max-w-[70%] truncate rounded-full px-2.5 py-1 text-[11px] font-bold text-[var(--cb-primary)]">
-                      {item.packageTaken}
-                    </span>
-                    <span className="cb-tabular shrink-0 rounded-md bg-black/75 px-2 py-0.5 font-mono text-[11px] font-semibold text-white">
-                      {item.videoDuration || "02:00"}
-                    </span>
-                  </div>
-
-                  <div className="absolute inset-0 z-10 flex items-center justify-center">
-                    <span className="cb-btn-primary flex h-14 w-14 items-center justify-center rounded-full shadow-xl transition-transform duration-300 group-hover:scale-110">
-                      <Play className="ml-0.5 h-6 w-6 fill-current" />
-                    </span>
-                  </div>
-
-                  <div
-                    className={`relative z-10 flex w-full items-center justify-between text-xs ${
-                      item.thumbnailUrl && !failedVideoThumbs[item.id]
-                        ? "text-white"
-                        : "text-[var(--cb-text)]"
-                    }`}
+                <div className="cb-pane flex h-full flex-col p-6 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--cb-primary)_40%,var(--cb-line))]">
+                {/* Video Thumbnail Trigger (only interactive when videoUrl exists) */}
+                {item.videoUrl ? (
+                  <button
+                    type="button"
+                    onClick={() => setActiveVideo(item)}
+                    className="group relative flex aspect-video w-full flex-col justify-between overflow-hidden rounded-xl border border-[var(--cb-line)] p-4 text-left"
                   >
-                    <span className="line-clamp-1 font-bold">
-                      Watch Student Story
-                    </span>
-                    <Video
-                      className={`h-4 w-4 ${
+                    <SafeImage
+                      src={item.thumbnailUrl}
+                      alt={item.videoTitle || item.name}
+                      width={640}
+                      height={360}
+                      loading="lazy"
+                      onLoadError={() =>
+                        setFailedVideoThumbs((prev) => ({
+                          ...prev,
+                          [item.id]: true,
+                        }))
+                      }
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      fallback={null}
+                    />
+                    {item.thumbnailUrl && !failedVideoThumbs[item.id] && (
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/40" />
+                    )}
+                    <div className="relative z-10 flex w-full items-center justify-between gap-2 text-[11px] font-semibold text-white">
+                      <span className="max-w-[70%] truncate drop-shadow">
+                        {item.packageTaken}
+                      </span>
+                      <span className="cb-tabular shrink-0 font-mono drop-shadow">
+                        {item.videoDuration || "02:00"}
+                      </span>
+                    </div>
+
+                    <div className="absolute inset-0 z-10 flex items-center justify-center">
+                      <span className="cb-btn-primary flex h-12 w-12 items-center justify-center rounded-full shadow-xl transition-transform duration-300 group-hover:scale-110">
+                        <Play className="ml-0.5 h-5 w-5 fill-current" />
+                      </span>
+                    </div>
+
+                    <div
+                      className={`relative z-10 flex w-full items-center justify-between text-xs ${
                         item.thumbnailUrl && !failedVideoThumbs[item.id]
                           ? "text-white"
-                          : "text-[var(--cb-primary)]"
+                          : "text-[var(--cb-text)]"
                       }`}
-                    />
+                    >
+                      <span className="line-clamp-1 font-bold">
+                        Watch Student Story
+                      </span>
+                      <Video
+                        className={`h-4 w-4 ${
+                          item.thumbnailUrl && !failedVideoThumbs[item.id]
+                            ? "text-white"
+                            : "text-[var(--cb-primary)]"
+                        }`}
+                      />
+                    </div>
+                  </button>
+                ) : (
+                  <div className="flex items-center justify-between border-b border-[var(--cb-line)] pb-3 text-xs">
+                    <span className="font-bold text-[var(--cb-primary)]">
+                      {item.packageTaken}
+                    </span>
+                    <span className="font-medium text-[var(--cb-muted)]">
+                      Verified Learner
+                    </span>
                   </div>
-                </button>
+                )}
 
                 {/* Rating & Quote */}
                 <div className="mt-5 flex items-center gap-1">
@@ -360,7 +375,7 @@ export default function Testimonials({
                       <p className="text-xs text-[var(--cb-muted)]">{item.city}</p>
                     </div>
                   </div>
-                  <span className="cb-badge-up rounded-lg px-2.5 py-1 text-[11px] font-bold">
+                  <span className="text-xs font-bold text-[var(--cb-up)]">
                     {item.outcome}
                   </span>
                 </div>
@@ -427,34 +442,15 @@ export default function Testimonials({
             </div>
 
             <div className="p-6">
-              {activeVideo.videoUrl ? (
-                <VideoPlayer
-                  lesson={{
-                    title: activeVideo.videoTitle || activeVideo.name,
-                    videoSourceType: "url",
-                    videoUrl: activeVideo.videoUrl,
-                  }}
-                  poster={activeVideo.thumbnailUrl}
-                  autoPlay
-                />
-              ) : (
-                <div className="cb-well flex aspect-video w-full flex-col items-center justify-center border-dashed p-6 text-center">
-                  <div className="cb-badge-primary flex h-14 w-14 items-center justify-center rounded-full">
-                    <Video className="h-6 w-6" />
-                  </div>
-                  <p className="mt-4 text-sm font-bold text-[var(--cb-text)]">
-                    Video Testimonial Ready
-                  </p>
-                  <p className="mt-1.5 max-w-md text-xs leading-relaxed text-[var(--cb-muted)]">
-                    Add a YouTube or <code className="text-[var(--cb-primary)]">.mp4</code>{" "}
-                    video URL in{" "}
-                    <strong className="text-[var(--cb-text)]">
-                      Admin → Mentors &amp; Testimonials
-                    </strong>{" "}
-                    to stream this story directly here.
-                  </p>
-                </div>
-              )}
+              <VideoPlayer
+                lesson={{
+                  title: activeVideo.videoTitle || activeVideo.name,
+                  videoSourceType: "url",
+                  videoUrl: activeVideo.videoUrl,
+                }}
+                poster={activeVideo.thumbnailUrl}
+                autoPlay
+              />
 
               <p className="mt-4 text-sm leading-relaxed text-[var(--cb-muted)]">
                 &ldquo;{activeVideo.quote}&rdquo;

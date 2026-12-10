@@ -39,7 +39,7 @@ export default function CorbelThemeControls({ compact = false }) {
           theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
         }
         title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-        className="cb-btn cb-btn-ghost h-9 w-9 shrink-0 rounded-full p-0 text-[var(--cb-text)]"
+        className="cb-btn cb-btn-ghost h-10 w-10 shrink-0 rounded-full p-0 text-[var(--cb-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cb-primary)]"
       >
         {theme === "dark" ? (
           <Sun className="h-4 w-4 text-[var(--cb-warn)]" />
@@ -55,8 +55,8 @@ export default function CorbelThemeControls({ compact = false }) {
         aria-expanded={open}
         aria-label="Choose color palette"
         title={`Palette: ${activePalette.label}`}
-        className={`cb-btn cb-btn-ghost h-9 shrink-0 gap-1.5 rounded-full text-xs text-[var(--cb-text)] ${
-          compact ? "px-2.5" : "px-3"
+        className={`cb-btn cb-btn-ghost h-10 shrink-0 gap-1.5 rounded-full text-xs text-[var(--cb-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cb-primary)] ${
+          compact ? "w-10 px-0 sm:w-auto sm:px-2.5" : "px-3"
         }`}
       >
         <span
@@ -66,7 +66,7 @@ export default function CorbelThemeControls({ compact = false }) {
         {!compact && (
           <span className="hidden sm:inline">{activePalette.label}</span>
         )}
-        <Palette className="h-3.5 w-3.5 text-[var(--cb-muted)]" />
+        <Palette className={`h-3.5 w-3.5 text-[var(--cb-muted)] ${compact ? "hidden sm:inline" : ""}`} />
       </button>
 
       {open && (

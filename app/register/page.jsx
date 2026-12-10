@@ -42,6 +42,11 @@ function RegisterFormContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const urlRefCode = normalizeReferralCode(searchParams.get("ref") || "");
+  const rawRedirect = searchParams.get("redirect") || "";
+  const safeRedirect =
+    rawRedirect.startsWith("/") && !rawRedirect.startsWith("//")
+      ? rawRedirect
+      : "";
 
   const {
     user,
@@ -82,7 +87,7 @@ function RegisterFormContent() {
         password,
         referralCodeInput,
       });
-      router.push("/dashboard");
+      router.push(safeRedirect || "/dashboard");
     } catch (err) {
       setError(err?.message || "Registration failed.");
     } finally {
@@ -96,7 +101,7 @@ function RegisterFormContent() {
     setSubmitting(true);
     try {
       await loginWithGoogle(referralCodeInput, { createIfMissing: true });
-      router.push("/dashboard");
+      router.push(safeRedirect || "/dashboard");
     } catch (err) {
       setError(err?.message || "Google sign-up failed.");
     } finally {
@@ -192,11 +197,10 @@ function RegisterFormContent() {
         ) : (
           <>
             <div className="mt-6">
-              <span className="cb-badge-primary inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold">
-                <Sparkles className="h-3 w-3 text-[var(--cb-warn)]" />
+              <p className="text-[11px] font-bold uppercase tracking-widest text-[var(--cb-primary)]">
                 Create Student Account
-              </span>
-              <h1 className="mt-3 text-2xl font-extrabold text-[var(--cb-text)]">
+              </p>
+              <h1 className="mt-2 text-2xl font-extrabold text-[var(--cb-text)]">
                 Start Your Skill Journey
               </h1>
               <p className="mt-1 text-sm text-[var(--cb-muted)]">
@@ -221,6 +225,7 @@ function RegisterFormContent() {
                   <input
                     type="text"
                     required
+                    autoComplete="name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Enter your full name"
@@ -238,6 +243,7 @@ function RegisterFormContent() {
                   <input
                     type="email"
                     required
+                    autoComplete="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
@@ -255,6 +261,7 @@ function RegisterFormContent() {
                   <input
                     type="tel"
                     required
+                    autoComplete="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 98765 43210"
@@ -273,10 +280,11 @@ function RegisterFormContent() {
                     type={showPassword ? "text" : "password"}
                     required
                     minLength={6}
+                    autoComplete="new-password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Minimum 6 characters"
-                    className="cb-input w-full py-2.5 pl-10 pr-10 text-sm"
+                    className="cb-input w-full py-2.5 pl-10 pr-11 text-sm"
                   />
                   <button
                     type="button"
@@ -284,7 +292,7 @@ function RegisterFormContent() {
                     aria-label={
                       showPassword ? "Hide password" : "Show password"
                     }
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--cb-muted)] hover:text-[var(--cb-text)]"
+                    className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-[var(--cb-muted)] hover:text-[var(--cb-text)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cb-primary)]"
                   >
                     {showPassword ? (
                       <EyeOff className="h-4 w-4" />
@@ -301,7 +309,7 @@ function RegisterFormContent() {
                     Referral Code (Optional)
                   </label>
                   {referralCodeInput && (
-                    <span className="cb-badge-up inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--cb-up)]">
                       <CheckCircle2 className="h-3 w-3" />
                       Applied
                     </span>
@@ -353,7 +361,11 @@ function RegisterFormContent() {
             <p className="mt-6 text-center text-xs text-[var(--cb-muted)]">
               Already have an account?{" "}
               <Link
-                href="/login"
+                href={
+                  safeRedirect
+                    ? `/login?redirect=${encodeURIComponent(safeRedirect)}`
+                    : "/login"
+                }
                 className="font-bold text-[var(--cb-primary)] hover:underline"
               >
                 Sign In

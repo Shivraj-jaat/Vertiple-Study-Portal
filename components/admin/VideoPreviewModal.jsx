@@ -35,8 +35,8 @@ export default function VideoPreviewModal({ lesson, onClose }) {
               <Film className="h-3.5 w-3.5" />
               <span>Admin Video Preview</span>
               {lesson.duration && (
-                <span className="cb-badge cb-tabular font-mono text-[11px]">
-                  {lesson.duration}
+                <span className="cb-tabular font-mono text-[11px] text-[var(--cb-muted)]">
+                  • {lesson.duration}
                 </span>
               )}
             </div>
@@ -55,10 +55,14 @@ export default function VideoPreviewModal({ lesson, onClose }) {
         </div>
 
         <div className="p-6">
-          <VideoPlayer lesson={lesson} autoPlay />
+          <VideoPlayer
+            lesson={lesson}
+            autoPlay
+            emptyHint="Upload a video to Cloudflare R2 / Cloudinary or paste a YouTube / .mp4 URL in the lesson editor."
+          />
 
           {lesson.resourceUrl && (
-            <div className="cb-well mt-4 flex items-center justify-between px-4 py-2.5 text-xs">
+            <div className="mt-4 flex items-center justify-between border-t border-[var(--cb-line)] pt-3 text-xs">
               <span className="text-[var(--cb-muted)]">
                 Attached Resource:{" "}
                 <strong className="text-[var(--cb-text)]">

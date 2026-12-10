@@ -86,22 +86,21 @@ export default function DashboardOverviewPage() {
           ? `${purchasedPackages.length} bundle${purchasedPackages.length > 1 ? "s" : ""} active`
           : "Explore bundles to unlock courses",
       icon: Package,
-      accent: "cb-badge-primary",
+      accent: "text-[var(--cb-primary)]",
     },
     {
       label: "Enrolled Courses",
       value: `${unlockedCourses.length} / ${publishedCourses.length}`,
       sub: "Published tracks unlocked in your plan",
       icon: BookOpen,
-      accent:
-        "border border-[color-mix(in_srgb,var(--cb-accent-2)_28%,transparent)] bg-[color-mix(in_srgb,var(--cb-accent-2)_13%,transparent)] text-[var(--cb-accent-2)]",
+      accent: "text-[var(--cb-accent-2)]",
     },
     {
       label: "Overall Completion",
       value: `${overallPercent}%`,
       sub: `${totalCompletedAcrossUnlocked} of ${totalLessonsAcrossUnlocked} lessons completed`,
       icon: Award,
-      accent: "cb-badge-up",
+      accent: "text-[var(--cb-up)]",
     },
   ];
 
@@ -120,13 +119,9 @@ export default function DashboardOverviewPage() {
                 <span className="text-xs font-bold uppercase tracking-wider text-[var(--cb-muted)]">
                   {kpi.label}
                 </span>
-                <div
-                  className={`flex h-10 w-10 items-center justify-center rounded-xl ${kpi.accent}`}
-                >
-                  <Icon className="h-5 w-5" />
-                </div>
+                <Icon className={`h-4 w-4 ${kpi.accent}`} />
               </div>
-              <p className="cb-tabular mt-3 truncate text-2xl font-extrabold text-[var(--cb-text)]">
+              <p className="cb-tabular mt-3 line-clamp-2 text-xl font-extrabold text-[var(--cb-text)] sm:text-2xl">
                 {loading ? "—" : kpi.value}
               </p>
               <p className="mt-1 text-xs font-medium text-[var(--cb-muted)]">
@@ -142,11 +137,11 @@ export default function DashboardOverviewPage() {
         {lastWatched && lastWatchedCourse ? (
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div>
-              <span className="cb-badge-primary inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[var(--cb-primary)]">
                 <Play className="h-3 w-3 fill-current" />
                 Continue Watching
               </span>
-              <h2 className="mt-3 text-xl font-extrabold text-[var(--cb-text)] sm:text-2xl">
+              <h2 className="mt-2 text-xl font-extrabold text-[var(--cb-text)] sm:text-2xl">
                 {lastWatched.lessonTitle}
               </h2>
               <p className="mt-1 text-sm text-[var(--cb-muted)]">
@@ -166,11 +161,11 @@ export default function DashboardOverviewPage() {
         ) : unlockedCourses.length > 0 ? (
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div>
-              <span className="cb-badge-warn inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[var(--cb-warn)]">
                 <Sparkles className="h-3.5 w-3.5" />
                 Ready to Start
               </span>
-              <h2 className="mt-3 text-xl font-extrabold text-[var(--cb-text)] sm:text-2xl">
+              <h2 className="mt-2 text-xl font-extrabold text-[var(--cb-text)] sm:text-2xl">
                 Start {unlockedCourses[0].title}
               </h2>
               <p className="mt-1 text-sm text-[var(--cb-muted)]">
@@ -189,11 +184,11 @@ export default function DashboardOverviewPage() {
         ) : (
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div>
-              <span className="cb-badge-warn inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[var(--cb-warn)]">
                 <Compass className="h-3.5 w-3.5" />
                 Explore Learning Bundles
               </span>
-              <h2 className="mt-3 text-xl font-extrabold text-[var(--cb-text)] sm:text-2xl">
+              <h2 className="mt-2 text-xl font-extrabold text-[var(--cb-text)] sm:text-2xl">
                 Unlock Your First Skill Package
               </h2>
               <p className="mt-1 max-w-2xl text-sm text-[var(--cb-muted)]">
@@ -253,13 +248,13 @@ export default function DashboardOverviewPage() {
                 className="cb-pane flex w-[84vw] max-w-[340px] shrink-0 snap-start flex-col justify-between p-6 transition-[border-color,box-shadow] hover:border-[color-mix(in_srgb,var(--cb-primary)_40%,var(--cb-line))] md:w-auto md:max-w-none md:shrink"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="cb-well rounded-lg px-2.5 py-1 text-[11px] font-semibold text-[var(--cb-text)]">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-semibold">
+                    <span className="text-[var(--cb-muted)]">
                       {course.language} • {course.level}
                     </span>
                     <span
-                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
-                        unlocked ? "cb-badge-up" : "cb-badge text-[var(--cb-muted)]"
+                      className={`inline-flex items-center gap-1 font-bold ${
+                        unlocked ? "text-[var(--cb-up)]" : "text-[var(--cb-muted)]"
                       }`}
                     >
                       {unlocked ? (

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   CheckCircle2,
   Database,
@@ -19,6 +19,7 @@ import {
   slugifyId,
 } from "@/lib/cmsHelpers";
 import { useCmsStore } from "@/lib/useCmsStore";
+import ConfirmDialog from "@/components/admin/ConfirmDialog";
 
 const emptyPackageForm = {
   id: "",
@@ -43,6 +44,7 @@ export default function AdminPackagesPage() {
   const [editingOriginCategoryId, setEditingOriginCategoryId] = useState(null);
   const [form, setForm] = useState(emptyPackageForm);
   const [newFeatureInput, setNewFeatureInput] = useState("");
+  const [confirmDeletePkg, setConfirmDeletePkg] = useState(null);
   const [expandedAdminPkg, setExpandedAdminPkg] = useState({});
   const [toast, setToast] = useState("");
 
@@ -150,20 +152,32 @@ export default function AdminPackagesPage() {
     }
   };
 
-  const handleDeletePackage = async (pkgId, pkgName, categoryId) => {
-    if (
-      typeof window !== "undefined" &&
-      !window.confirm(`Delete package "${pkgName}"?`)
-    ) {
-      return;
-    }
+  useEffect(() => {
+    if (!modalOpen) return;
+    const handleEsc = (e) => {
+      if (e.key === "Escape") setModalOpen(false);
+    };
+    document.addEventListener("keydown", handleEsc);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", handleEsc);
+      document.body.style.overflow = "";
+    };
+  }, [modalOpen]);
 
+  const handleDeletePackage = (pkgId, pkgName, categoryId) => {
+    setConfirmDeletePkg({ pkgId, pkgName, categoryId });
+  };
+
+  const confirmDeletePackageAction = async () => {
+    if (!confirmDeletePkg) return;
+    const { pkgId, pkgName, categoryId } = confirmDeletePkg;
     const nextCategories = cloneData(data.packageCategories).map((cat) =>
       cat.id === categoryId
         ? { ...cat, packages: cat.packages.filter((p) => p.id !== pkgId) }
         : cat
     );
-
+    setConfirmDeletePkg(null);
     const res = await saveCmsData({ packageCategories: nextCategories });
     if (res.ok) showToast(`Deleted "${pkgName}".`);
   };
@@ -227,8 +241,12 @@ export default function AdminPackagesPage() {
       </div>
 
       {toast && (
-        <div className="flex items-center gap-2 rounded-2xl border border-[var(--cb-line)] bg-[var(--cb-up-soft)] px-4 py-3 text-sm font-medium text-[var(--cb-up)]">
-          <CheckCircle2 className="h-4 w-4" />
+        <div
+          role="status"
+          aria-live="polite"
+          className="cb-pane-float fixed bottom-5 right-5 z-50 flex items-center gap-2 px-4 py-3 text-sm font-semibold text-[var(--cb-up)]"
+        >
+          <CheckCircle2 className="h-4 w-4 shrink-0" />
           <span>{toast}</span>
         </div>
       )}
@@ -271,8 +289,8 @@ export default function AdminPackagesPage() {
               <h2 className="text-lg font-extrabold text-[var(--cb-text)]">
                 {category.label}
               </h2>
-              <span className="cb-badge cb-tabular">
-                {category.packages.length} tiers
+              <span className="cb-tabular text-xs font-semibold text-[var(--cb-muted)]">
+                • {category.packages.length} tiers
               </span>
             </div>
 
@@ -301,10 +319,10 @@ export default function AdminPackagesPage() {
                     >
                       <div className="flex min-w-0 items-start justify-between gap-2.5">
                         <div className="min-w-0">
-                          <span className="cb-badge cb-badge-primary max-w-full truncate">
+                          <span className="block max-w-full truncate text-[11px] font-bold uppercase tracking-wider text-[var(--cb-primary)]">
                             {pkg.badge}
                           </span>
-                          <h3 className="mt-1.5 text-lg font-extrabold leading-snug text-[var(--cb-text)] sm:mt-2.5 sm:text-xl">
+                          <h3 className="mt-1 text-lg font-extrabold leading-snug text-[var(--cb-text)] sm:mt-1.5 sm:text-xl">
                             {pkg.name}
                           </h3>
                         </div>
@@ -644,6 +662,19 @@ export default function AdminPackagesPage() {
           </div>
         </div>
       )}
+      <ConfirmDialog
+        open={Boolean(confirmDeletePkg)}
+        title="Delete Package"
+        message={
+          confirmDeletePkg
+            ? `Delete package "${confirmDeletePkg.pkgName}"?`
+            : ""
+        }
+        confirmLabel="Delete Package"
+        busy={saving}
+        onCancel={() => setConfirmDeletePkg(null)}
+        onConfirm={confirmDeletePackageAction}
+      />
     </div>
   );
 }

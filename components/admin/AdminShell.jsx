@@ -578,8 +578,8 @@ export default function AdminShell({ children }) {
             <CorbelThemeControls compact />
 
             <span
-              className={`cb-badge hidden sm:inline-flex ${
-                superAdmin ? "cb-badge-primary" : "cb-badge-up"
+              className={`hidden items-center gap-2 text-xs font-semibold sm:inline-flex ${
+                superAdmin ? "text-[var(--cb-primary)]" : "text-[var(--cb-up)]"
               }`}
             >
               <span

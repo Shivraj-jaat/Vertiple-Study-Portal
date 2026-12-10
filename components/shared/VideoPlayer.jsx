@@ -151,16 +151,14 @@ export default function VideoPlayer({
   }
 
   return (
-    <div className="cb-well flex aspect-video w-full flex-col items-center justify-center rounded-2xl border-dashed p-6 text-center">
-      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--cb-float)] text-[var(--cb-primary)] ring-1 ring-[var(--cb-line)]">
-        <Video className="h-6 w-6" />
-      </div>
-      <p className="mt-4 text-sm font-bold text-[var(--cb-text)]">
-        Video Lesson Ready for Upload
+    <div className="flex aspect-video w-full flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--cb-line)] p-6 text-center">
+      <Video className="h-7 w-7 text-[var(--cb-primary)]" />
+      <p className="mt-3 text-sm font-bold text-[var(--cb-text)]">
+        Video Lesson Coming Soon
       </p>
       <p className="mt-1.5 max-w-md text-xs leading-relaxed text-[var(--cb-muted)]">
         {emptyHint ||
-          "Upload a video to Cloudinary or add a direct MP4 / YouTube video URL in the Admin Curriculum Builder to play this lecture."}
+          "This lesson video is currently being prepared and will be available shortly."}
       </p>
     </div>
   );

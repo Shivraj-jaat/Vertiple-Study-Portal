@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { auth } from "@/lib/firebase";
+import ConfirmDialog from "@/components/admin/ConfirmDialog";
 import {
   ADMIN_PERMISSIONS,
   ALL_ADMIN_PERMISSION_KEYS,
@@ -170,7 +171,7 @@ function AdminRecordCard({ admin, busyUid, onAction }) {
               <button
                 type="button"
                 disabled={isBusy}
-                onClick={() => onAction(admin.uid, "reject", [])}
+                onClick={() => onAction(admin.uid, "reject", [], admin.name || admin.email)}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--cb-line)] bg-[var(--cb-down-soft)] px-4 py-2 text-xs font-bold text-[var(--cb-down)] hover:brightness-105 disabled:opacity-60"
               >
                 <UserX className="h-3.5 w-3.5" />
@@ -182,7 +183,7 @@ function AdminRecordCard({ admin, busyUid, onAction }) {
               <button
                 type="button"
                 disabled={isBusy}
-                onClick={() => onAction(admin.uid, "revoke", [])}
+                onClick={() => onAction(admin.uid, "revoke", [], admin.name || admin.email)}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--cb-line)] bg-[var(--cb-down-soft)] px-4 py-2 text-xs font-bold text-[var(--cb-down)] hover:brightness-105 disabled:opacity-60"
               >
                 <UserX className="h-3.5 w-3.5" />
@@ -192,6 +193,34 @@ function AdminRecordCard({ admin, busyUid, onAction }) {
           </div>
         </>
       )}
+
+      <ConfirmDialog
+        open={Boolean(confirmAdminAction)}
+        title={
+          confirmAdminAction?.action === "reject"
+            ? "Reject Admin Request"
+            : "Revoke Admin Access"
+        }
+        message={
+          confirmAdminAction
+            ? `Are you sure you want to ${confirmAdminAction.action} admin access for ${confirmAdminAction.label}?`
+            : ""
+        }
+        confirmLabel={
+          confirmAdminAction?.action === "reject"
+            ? "Reject Request"
+            : "Revoke Access"
+        }
+        busy={Boolean(busyUid)}
+        onCancel={() => setConfirmAdminAction(null)}
+        onConfirm={() => {
+          const pending = confirmAdminAction;
+          setConfirmAdminAction(null);
+          if (pending) {
+            executeAction(pending.targetUid, pending.action, pending.permissions);
+          }
+        }}
+      />
     </div>
   );
 }
@@ -261,7 +290,9 @@ export default function ManageAdminsPage() {
     );
   }
 
-  const handleAction = async (targetUid, action, permissions) => {
+  const [confirmAdminAction, setConfirmAdminAction] = useState(null);
+
+  const executeAction = async (targetUid, action, permissions) => {
     if (!auth?.currentUser) return;
     setBusyUid(targetUid);
     setError("");
@@ -296,6 +327,14 @@ export default function ManageAdminsPage() {
     } finally {
       setBusyUid("");
     }
+  };
+
+  const handleAction = (targetUid, action, permissions, label = "this admin") => {
+    if (action === "reject" || action === "revoke") {
+      setConfirmAdminAction({ targetUid, action, permissions, label });
+      return;
+    }
+    executeAction(targetUid, action, permissions);
   };
 
   const pendingCount = admins.filter((a) => a.status === "pending").length;
@@ -378,8 +417,12 @@ export default function ManageAdminsPage() {
       </div>
 
       {toast && (
-        <div className="flex items-center gap-2 rounded-2xl border border-[var(--cb-line)] bg-[var(--cb-up-soft)] px-4 py-3 text-sm font-medium text-[var(--cb-up)]">
-          <CheckCircle2 className="h-4 w-4" />
+        <div
+          role="status"
+          aria-live="polite"
+          className="cb-pane-float fixed bottom-5 right-5 z-50 flex items-center gap-2 px-4 py-3 text-sm font-semibold text-[var(--cb-up)]"
+        >
+          <CheckCircle2 className="h-4 w-4 shrink-0" />
           <span>{toast}</span>
         </div>
       )}
@@ -443,6 +486,34 @@ export default function ManageAdminsPage() {
           ))}
         </div>
       )}
+
+      <ConfirmDialog
+        open={Boolean(confirmAdminAction)}
+        title={
+          confirmAdminAction?.action === "reject"
+            ? "Reject Admin Request"
+            : "Revoke Admin Access"
+        }
+        message={
+          confirmAdminAction
+            ? `Are you sure you want to ${confirmAdminAction.action} admin access for ${confirmAdminAction.label}?`
+            : ""
+        }
+        confirmLabel={
+          confirmAdminAction?.action === "reject"
+            ? "Reject Request"
+            : "Revoke Access"
+        }
+        busy={Boolean(busyUid)}
+        onCancel={() => setConfirmAdminAction(null)}
+        onConfirm={() => {
+          const pending = confirmAdminAction;
+          setConfirmAdminAction(null);
+          if (pending) {
+            executeAction(pending.targetUid, pending.action, pending.permissions);
+          }
+        }}
+      />
     </div>
   );
 }

@@ -108,7 +108,7 @@ function DashboardCoursesContent() {
       )}
 
       {/* Filters */}
-      <div className="cb-pane flex flex-col gap-3 !rounded-2xl p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative flex-1">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--cb-muted)]" />
           <input
@@ -209,7 +209,7 @@ function DashboardCoursesContent() {
                       : ""
                   }`}
                 >
-                <div className="relative aspect-video w-full overflow-hidden border-b border-[var(--cb-line)] bg-[var(--cb-well)]">
+                <div className="relative aspect-video w-full overflow-hidden border-b border-[var(--cb-line)]">
                   <SafeImage
                     src={course.thumbnail}
                     alt={course.title}
@@ -225,17 +225,16 @@ function DashboardCoursesContent() {
                       </div>
                     }
                   />
+                </div>
 
-                  <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-2">
-                    <span className="cb-pane-float rounded-full px-3 py-1 text-[11px] font-bold text-[var(--cb-text)]">
+                <div className="flex flex-1 flex-col p-6">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
+                    <span className="uppercase tracking-wider text-[var(--cb-muted)]">
                       {course.level}
                     </span>
-
                     <span
-                      className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-bold backdrop-blur-md ${
-                        unlocked
-                          ? "cb-badge-up bg-[var(--cb-float)]"
-                          : "cb-badge-warn bg-[var(--cb-float)]"
+                      className={`inline-flex items-center gap-1 ${
+                        unlocked ? "text-[var(--cb-up)]" : "text-[var(--cb-warn)]"
                       }`}
                     >
                       {unlocked ? (
@@ -251,10 +250,8 @@ function DashboardCoursesContent() {
                       )}
                     </span>
                   </div>
-                </div>
 
-                <div className="flex flex-1 flex-col p-6">
-                  <h2 className="text-lg font-extrabold text-[var(--cb-text)]">
+                  <h2 className="mt-2 text-lg font-extrabold text-[var(--cb-text)]">
                     {course.title}
                   </h2>
                   <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[var(--cb-muted)]">
@@ -295,14 +292,14 @@ function DashboardCoursesContent() {
                       </div>
                     </div>
                   ) : (
-                    <div className="cb-well mt-4 px-3.5 py-2.5 text-xs text-[var(--cb-muted)]">
+                    <p className="mt-4 text-xs text-[var(--cb-muted)]">
                       Included in:{" "}
                       <span className="font-bold text-[var(--cb-warn)]">
                         {requiredNames.length > 0
                           ? requiredNames.join(", ")
                           : "Premium Packages"}
                       </span>
-                    </div>
+                    </p>
                   )}
 
                   <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-[var(--cb-line)] pt-4">

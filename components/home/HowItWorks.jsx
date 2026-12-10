@@ -33,10 +33,10 @@ export default function HowItWorks() {
     >
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="cb-badge-primary inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider">
+          <p className="text-xs font-bold uppercase tracking-widest text-[var(--cb-primary)]">
             Simple 4-Step Roadmap
-          </span>
-          <h2 className="mt-4 text-[clamp(1.75rem,3.5vw,2.25rem)] font-extrabold tracking-tight text-[var(--cb-text)]">
+          </p>
+          <h2 className="mt-3 text-[clamp(1.75rem,3.5vw,2.25rem)] font-extrabold tracking-tight text-[var(--cb-text)]">
             How{" "}
             <span className="cb-text-gradient">vertiple.co</span>{" "}
             Works
@@ -48,8 +48,6 @@ export default function HowItWorks() {
         </div>
 
         <div className="relative mt-10 md:mt-14">
-          <div className="pointer-events-none absolute left-10 right-10 top-14 hidden h-0.5 bg-gradient-to-r from-[var(--cb-primary)] via-[var(--cb-accent-2)] to-[var(--cb-primary)] opacity-35 lg:block" />
-
           <div className="mb-3 flex items-center justify-between text-xs font-semibold text-[var(--cb-primary)] md:hidden">
             <span className="inline-flex items-center gap-1.5">
               <span>Swipe {howItWorksSteps.length} steps</span>
@@ -74,17 +72,15 @@ export default function HowItWorks() {
                   disableOnMobile
                   className="h-auto w-[84vw] max-w-[335px] shrink-0 snap-start md:h-full md:w-auto md:max-w-none md:shrink"
                 >
-                  <div className="cb-pane group relative flex h-full flex-col p-6 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-[color-mix(in_srgb,var(--cb-primary)_40%,var(--cb-line))]">
+                  <div className="cb-pane group relative flex h-full flex-col p-6 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--cb-primary)_40%,var(--cb-line))]">
                     <div className="flex items-center justify-between">
-                      <div className="cb-btn-primary relative z-10 flex h-12 w-12 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-110">
-                        <Icon className="h-5 w-5" />
-                      </div>
-                      <span className="cb-tabular font-mono text-2xl font-extrabold text-[var(--cb-muted)] opacity-35 transition-opacity group-hover:text-[var(--cb-primary)] group-hover:opacity-80">
+                      <Icon className="h-5 w-5 text-[var(--cb-primary)]" />
+                      <span className="cb-tabular font-mono text-lg font-bold text-[var(--cb-muted)] opacity-55 transition-opacity group-hover:text-[var(--cb-primary)] group-hover:opacity-100">
                         {item.step}
                       </span>
                     </div>
 
-                    <h3 className="mt-6 text-lg font-extrabold text-[var(--cb-text)]">
+                    <h3 className="mt-5 text-lg font-extrabold text-[var(--cb-text)]">
                       {item.title}
                     </h3>
                     <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[var(--cb-muted)]">

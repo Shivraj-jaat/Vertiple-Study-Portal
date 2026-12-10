@@ -22,6 +22,7 @@ import {
 import { uploadMediaFile } from "@/lib/uploadMedia";
 import { useCmsStore } from "@/lib/useCmsStore";
 import SafeImage from "@/components/shared/SafeImage";
+import ConfirmDialog from "@/components/admin/ConfirmDialog";
 
 const GRADIENT_OPTIONS = [
   { label: "Indigo → Purple → Rose", value: "from-indigo-500 via-purple-500 to-rose-500" },
@@ -40,14 +41,18 @@ function TestimonialEditorCard({ item, saving, onSave, onDelete }) {
     rating: item.rating || 5,
   }));
   const [uploadingField, setUploadingField] = useState("");
+  const [uploadError, setUploadError] = useState("");
 
   const handleImagePick = async (field, e) => {
     const file = e.target.files?.[0];
     if (!file) return;
     setUploadingField(field);
+    setUploadError("");
     try {
       const uploaded = await uploadMediaFile({ file, kind: "images" });
       setForm((prev) => ({ ...prev, [field]: uploaded.url }));
+    } catch (err) {
+      setUploadError(err?.message || "Image upload failed. Please try again.");
     } finally {
       setUploadingField("");
     }
@@ -329,6 +334,10 @@ function TestimonialEditorCard({ item, saving, onSave, onDelete }) {
         </div>
       </div>
 
+      {uploadError && (
+        <p className="text-xs font-medium text-[var(--cb-down)]">{uploadError}</p>
+      )}
+
       <button
         type="submit"
         disabled={saving || Boolean(uploadingField)}
@@ -348,14 +357,18 @@ function MentorEditorCard({ mentor, saving, onSave, onDelete }) {
     gradient: mentor.gradient || GRADIENT_OPTIONS[0].value,
   }));
   const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState("");
 
   const handleAvatarUpload = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
     setUploading(true);
+    setUploadError("");
     try {
       const uploaded = await uploadMediaFile({ file, kind: "images" });
       setForm((prev) => ({ ...prev, avatarUrl: uploaded.url }));
+    } catch (err) {
+      setUploadError(err?.message || "Avatar upload failed. Please try again.");
     } finally {
       setUploading(false);
     }
@@ -538,6 +551,11 @@ function MentorEditorCard({ mentor, saving, onSave, onDelete }) {
               />
             </label>
           </div>
+          {uploadError && (
+            <p className="mt-1.5 text-xs font-medium text-[var(--cb-down)]">
+              {uploadError}
+            </p>
+          )}
         </div>
         <div>
           <label className="mb-1 block text-[11px] font-semibold text-[var(--cb-muted)]">
@@ -614,16 +632,8 @@ export default function AdminTestimonialsPage() {
     if (res.ok) showToast("Added new testimonial card — edit details below!");
   };
 
-  const handleDeleteTestimonial = async (item) => {
-    if (
-      typeof window !== "undefined" &&
-      !window.confirm(`Delete testimonial by "${item.name}"?`)
-    ) {
-      return;
-    }
-    const nextList = cloneData(testimonials).filter((t) => t.id !== item.id);
-    const res = await saveCmsData({ ...data, testimonials: nextList });
-    if (res.ok) showToast(`Deleted testimonial by "${item.name}".`);
+  const handleDeleteTestimonial = (item) => {
+    setConfirmDelete({ type: "testimonial", item });
   };
 
   const handleSaveMentor = async (updated) => {
@@ -652,16 +662,27 @@ export default function AdminTestimonialsPage() {
     if (res.ok) showToast("Added new mentor card — edit details below!");
   };
 
-  const handleDeleteMentor = async (mentor) => {
-    if (
-      typeof window !== "undefined" &&
-      !window.confirm(`Delete mentor "${mentor.name}"?`)
-    ) {
-      return;
+  const [confirmDelete, setConfirmDelete] = useState(null);
+
+  const handleDeleteMentor = (mentor) => {
+    setConfirmDelete({ type: "mentor", item: mentor });
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!confirmDelete) return;
+    if (confirmDelete.type === "testimonial") {
+      const item = confirmDelete.item;
+      const nextList = cloneData(testimonials).filter((t) => t.id !== item.id);
+      setConfirmDelete(null);
+      const res = await saveCmsData({ ...data, testimonials: nextList });
+      if (res.ok) showToast(`Deleted testimonial by "${item.name}".`);
+    } else {
+      const mentor = confirmDelete.item;
+      const nextList = cloneData(mentors).filter((m) => m.id !== mentor.id);
+      setConfirmDelete(null);
+      const res = await saveCmsData({ ...data, mentors: nextList });
+      if (res.ok) showToast(`Deleted mentor "${mentor.name}".`);
     }
-    const nextList = cloneData(mentors).filter((m) => m.id !== mentor.id);
-    const res = await saveCmsData({ ...data, mentors: nextList });
-    if (res.ok) showToast(`Deleted mentor "${mentor.name}".`);
   };
 
   const needsSeed =
@@ -749,8 +770,12 @@ export default function AdminTestimonialsPage() {
       </div>
 
       {toast && (
-        <div className="flex items-center gap-2 rounded-2xl border border-[var(--cb-line)] bg-[var(--cb-up-soft)] px-4 py-3 text-sm font-medium text-[var(--cb-up)]">
-          <CheckCircle2 className="h-4 w-4" />
+        <div
+          role="status"
+          aria-live="polite"
+          className="cb-pane-float fixed bottom-5 right-5 z-50 flex items-center gap-2 px-4 py-3 text-sm font-semibold text-[var(--cb-up)]"
+        >
+          <CheckCircle2 className="h-4 w-4 shrink-0" />
           <span>{toast}</span>
         </div>
       )}
@@ -786,6 +811,24 @@ export default function AdminTestimonialsPage() {
           ))}
         </div>
       )}
+
+      <ConfirmDialog
+        open={Boolean(confirmDelete)}
+        title={
+          confirmDelete?.type === "mentor"
+            ? "Delete Mentor"
+            : "Delete Testimonial"
+        }
+        message={
+          confirmDelete
+            ? `Delete ${confirmDelete.type} "${confirmDelete.item.name}"?`
+            : ""
+        }
+        confirmLabel="Delete"
+        busy={saving}
+        onCancel={() => setConfirmDelete(null)}
+        onConfirm={handleConfirmDelete}
+      />
     </div>
   );
 }

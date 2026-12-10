@@ -16,17 +16,14 @@ export default function MediaStrip() {
           </span>
         </div>
 
-        <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
           {mediaLogos.map((item, idx) => (
-            <RevealOnScroll key={item.id} delayMs={idx * 55}>
-              <div className="cb-pane-soft group flex flex-col items-center justify-center !rounded-2xl px-4 py-4 text-center opacity-85 grayscale transition-[transform,opacity,border-color,box-shadow,filter] duration-300 hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--cb-primary)_38%,var(--cb-line))] hover:opacity-100 hover:grayscale-0">
-                <div className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-tr from-[var(--cb-primary)] to-[var(--cb-accent-2)] transition-transform duration-300 group-hover:scale-125" />
-                  <span className="text-sm font-extrabold tracking-tight text-[var(--cb-text)] sm:text-base">
-                    {item.name}
-                  </span>
-                </div>
-                <span className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--cb-muted)] group-hover:text-[var(--cb-primary)]">
+            <RevealOnScroll key={item.id} delayMs={idx * 45}>
+              <div className="flex flex-col items-center justify-center py-2 text-center">
+                <span className="text-sm font-extrabold tracking-tight text-[var(--cb-text)] opacity-80 sm:text-base">
+                  {item.name}
+                </span>
+                <span className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--cb-muted)]">
                   {item.tagline}
                 </span>
               </div>

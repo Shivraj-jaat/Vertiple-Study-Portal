@@ -24,6 +24,7 @@ import {
   flattenAllPackages,
 } from "@/lib/cmsHelpers";
 import { useCmsStore } from "@/lib/useCmsStore";
+import ConfirmDialog from "@/components/admin/ConfirmDialog";
 
 const CourseFormModal = dynamic(
   () => import("@/components/admin/CourseFormModal"),
@@ -57,6 +58,7 @@ export default function CourseCurriculumEditorPage({ params }) {
   });
   const [previewLesson, setPreviewLesson] = useState(null);
   const [toast, setToast] = useState("");
+  const [confirmTarget, setConfirmTarget] = useState(null);
 
   const showToast = (msg) => {
     setToast(msg);
@@ -137,18 +139,8 @@ export default function CourseCurriculumEditorPage({ params }) {
     await persistCourse(nextCourse, "Module title updated.");
   };
 
-  const handleDeleteModule = async (mod) => {
-    if (
-      typeof window !== "undefined" &&
-      !window.confirm(`Delete module "${mod.title}" and its lessons?`)
-    ) {
-      return;
-    }
-    const nextCourse = {
-      ...cloneData(course),
-      modules: modules.filter((m) => m.id !== mod.id),
-    };
-    await persistCourse(nextCourse, `Deleted module "${mod.title}".`);
+  const handleDeleteModule = (mod) => {
+    setConfirmTarget({ type: "module", mod });
   };
 
   const handleReorderModule = async (fromIdx, toIdx) => {
@@ -187,18 +179,35 @@ export default function CourseCurriculumEditorPage({ params }) {
     );
   };
 
-  const handleDeleteLesson = async (moduleId, lesson) => {
-    const nextModules = modules.map((mod) => {
-      if (mod.id !== moduleId) return mod;
-      return {
-        ...mod,
-        lessons: (mod.lessons || []).filter((l) => l.id !== lesson.id),
+  const handleDeleteLesson = (moduleId, lesson) => {
+    setConfirmTarget({ type: "lesson", moduleId, lesson });
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!confirmTarget) return;
+    if (confirmTarget.type === "module") {
+      const { mod } = confirmTarget;
+      const nextCourse = {
+        ...cloneData(course),
+        modules: modules.filter((m) => m.id !== mod.id),
       };
-    });
-    await persistCourse(
-      { ...cloneData(course), modules: nextModules },
-      `Removed lesson "${lesson.title}".`
-    );
+      setConfirmTarget(null);
+      await persistCourse(nextCourse, `Deleted module "${mod.title}".`);
+    } else if (confirmTarget.type === "lesson") {
+      const { moduleId, lesson } = confirmTarget;
+      const nextModules = modules.map((mod) => {
+        if (mod.id !== moduleId) return mod;
+        return {
+          ...mod,
+          lessons: (mod.lessons || []).filter((l) => l.id !== lesson.id),
+        };
+      });
+      setConfirmTarget(null);
+      await persistCourse(
+        { ...cloneData(course), modules: nextModules },
+        `Removed lesson "${lesson.title}".`
+      );
+    }
   };
 
   const handleMoveLesson = async (moduleId, fromIdx, toIdx) => {
@@ -272,8 +281,12 @@ export default function CourseCurriculumEditorPage({ params }) {
       </div>
 
       {toast && (
-        <div className="flex items-center gap-2 rounded-2xl border border-[var(--cb-line)] bg-[var(--cb-up-soft)] px-4 py-3 text-sm font-medium text-[var(--cb-up)]">
-          <CheckCircle2 className="h-4 w-4" />
+        <div
+          role="status"
+          aria-live="polite"
+          className="cb-pane-float fixed bottom-5 right-5 z-50 flex items-center gap-2 px-4 py-3 text-sm font-semibold text-[var(--cb-up)]"
+        >
+          <CheckCircle2 className="h-4 w-4 shrink-0" />
           <span>{toast}</span>
         </div>
       )}
@@ -304,16 +317,17 @@ export default function CourseCurriculumEditorPage({ params }) {
             <p className="mt-1.5 max-w-3xl text-sm text-[var(--cb-muted)]">
               {course.description}
             </p>
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {(course.assignedPackages || []).map((pkgId) => (
-                <span key={pkgId} className="cb-badge cb-badge-primary">
-                  Unlocked in {pkgNameById[pkgId] || pkgId}
-                </span>
-              ))}
-            </div>
+            {(course.assignedPackages || []).length > 0 && (
+              <p className="mt-2.5 text-xs font-semibold text-[var(--cb-primary)]">
+                Unlocked in:{" "}
+                {course.assignedPackages
+                  .map((pkgId) => pkgNameById[pkgId] || pkgId)
+                  .join(" • ")}
+              </p>
+            )}
           </div>
 
-          <div className="cb-well flex shrink-0 gap-4 px-5 py-4 text-center">
+          <div className="flex shrink-0 gap-6 border-t border-[var(--cb-line)] pt-3 text-center lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
             <div>
               <p className="cb-tabular text-2xl font-extrabold text-[var(--cb-text)]">
                 {modules.length}
@@ -479,9 +493,9 @@ export default function CourseCurriculumEditorPage({ params }) {
                   </div>
                 </div>
 
-                <div className="mt-4 space-y-2.5">
+                <div className="mt-4 divide-y divide-[var(--cb-line)]">
                   {lessons.length === 0 ? (
-                    <div className="cb-well border-dashed px-4 py-6 text-center text-xs text-[var(--cb-muted)]">
+                    <div className="py-6 text-center text-xs text-[var(--cb-muted)]">
                       No video lessons inside this module yet. Click{" "}
                       <strong className="text-[var(--cb-primary)]">
                         Add Video
@@ -492,10 +506,10 @@ export default function CourseCurriculumEditorPage({ params }) {
                     lessons.map((lesson, lIdx) => (
                       <div
                         key={lesson.id}
-                        className="cb-well flex flex-col justify-between gap-3 p-3.5 transition-colors hover:border-[var(--cb-primary)]/40 sm:flex-row sm:items-center"
+                        className="flex flex-col justify-between gap-3 py-3.5 sm:flex-row sm:items-center"
                       >
                         <div className="flex min-w-0 items-center gap-3">
-                          <span className="cb-tabular flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[var(--cb-line)] bg-[var(--cb-float)] font-mono text-xs font-bold text-[var(--cb-text)]">
+                          <span className="cb-tabular font-mono text-xs font-bold text-[var(--cb-muted)]">
                             {mIdx + 1}.{lIdx + 1}
                           </span>
                           <div className="min-w-0">
@@ -504,8 +518,8 @@ export default function CourseCurriculumEditorPage({ params }) {
                                 {lesson.title}
                               </p>
                               {lesson.isFreePreview && (
-                                <span className="cb-badge cb-badge-warn text-[10px]">
-                                  <Eye className="h-2.5 w-2.5" />
+                                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--cb-warn)]">
+                                  <Eye className="h-3 w-3" />
                                   Free Preview
                                 </span>
                               )}
@@ -646,6 +660,26 @@ export default function CourseCurriculumEditorPage({ params }) {
       <VideoPreviewModal
         lesson={previewLesson}
         onClose={() => setPreviewLesson(null)}
+      />
+
+      <ConfirmDialog
+        open={Boolean(confirmTarget)}
+        title={
+          confirmTarget?.type === "module" ? "Delete Module" : "Remove Lesson"
+        }
+        message={
+          confirmTarget?.type === "module"
+            ? `Delete module "${confirmTarget.mod.title}" and all its lessons?`
+            : confirmTarget?.type === "lesson"
+              ? `Remove lesson "${confirmTarget.lesson.title}" from this module?`
+              : ""
+        }
+        confirmLabel={
+          confirmTarget?.type === "module" ? "Delete Module" : "Remove Lesson"
+        }
+        busy={saving}
+        onCancel={() => setConfirmTarget(null)}
+        onConfirm={handleConfirmDelete}
       />
     </div>
   );

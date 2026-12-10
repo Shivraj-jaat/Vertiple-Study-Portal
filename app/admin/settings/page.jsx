@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useCmsStore } from "@/lib/useCmsStore";
+import ConfirmDialog from "@/components/admin/ConfirmDialog";
 
 export default function AdminSettingsPage() {
   const { userProfile } = useAuth();
@@ -30,21 +31,33 @@ export default function AdminSettingsPage() {
     missingKeys: [],
   });
   const [statusMessage, setStatusMessage] = useState("");
+  const [confirmSeedOpen, setConfirmSeedOpen] = useState(false);
 
   useEffect(() => {
     fetch("/api/cloudinary/upload")
-      .then((res) => (res.ok ? res.json() : null))
+      .then((res) => {
+        if (!res.ok) throw new Error("Unable to inspect Cloudinary status.");
+        return res.json();
+      })
       .then((info) => {
         if (info) setCloudinaryStatus(info);
       })
-      .catch(() => {});
+      .catch((err) => {
+        setStatusMessage("");
+        console.warn(err?.message || "Cloudinary status check failed.");
+      });
 
     fetch("/api/r2/presign")
-      .then((res) => (res.ok ? res.json() : null))
+      .then((res) => {
+        if (!res.ok) throw new Error("Unable to inspect R2 status.");
+        return res.json();
+      })
       .then((info) => {
         if (info) setR2Status(info);
       })
-      .catch(() => {});
+      .catch((err) => {
+        console.warn(err?.message || "R2 status check failed.");
+      });
   }, []);
 
   const handleExportJson = () => {
@@ -59,15 +72,12 @@ export default function AdminSettingsPage() {
     URL.revokeObjectURL(url);
   };
 
-  const handleSeed = async () => {
-    if (
-      typeof window !== "undefined" &&
-      !window.confirm(
-        "Seed starter packages and 4 courses to Firestore (overwriting matching starter IDs)?"
-      )
-    ) {
-      return;
-    }
+  const handleSeed = () => {
+    setConfirmSeedOpen(true);
+  };
+
+  const confirmSeedAction = async () => {
+    setConfirmSeedOpen(false);
     const res = await seedStarterData();
     if (res.ok) {
       setStatusMessage(
@@ -104,9 +114,7 @@ export default function AdminSettingsPage() {
       <div className="cb-pane p-6 sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--cb-well)] text-[var(--cb-primary)] ring-1 ring-[var(--cb-line)]">
-              <HardDriveUpload className="h-5 w-5" />
-            </div>
+            <HardDriveUpload className="h-5 w-5 text-[var(--cb-primary)]" />
             <div>
               <h2 className="text-lg font-bold text-[var(--cb-text)]">
                 Cloudflare R2 Object Storage
@@ -301,6 +309,17 @@ CLOUDINARY_API_SECRET=your_cloudinary_api_secret`}
           </button>
         </div>
       </div>
+
+      <ConfirmDialog
+        open={confirmSeedOpen}
+        title="Seed Starter Data"
+        message="Seed starter packages and 4 courses to Firestore (overwriting matching starter IDs)?"
+        confirmLabel="Seed to Firestore"
+        destructive={false}
+        busy={saving}
+        onCancel={() => setConfirmSeedOpen(false)}
+        onConfirm={confirmSeedAction}
+      />
     </div>
   );
 }

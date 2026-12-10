@@ -20,6 +20,7 @@ import {
 import { cloneData, flattenAllPackages } from "@/lib/cmsHelpers";
 import { useCmsStore } from "@/lib/useCmsStore";
 import SafeImage from "@/components/shared/SafeImage";
+import ConfirmDialog from "@/components/admin/ConfirmDialog";
 
 const CourseFormModal = dynamic(
   () => import("@/components/admin/CourseFormModal"),
@@ -35,6 +36,7 @@ export default function AdminCoursesPage() {
   const [packageFilter, setPackageFilter] = useState("all");
   const [modalOpen, setModalOpen] = useState(false);
   const [editingCourse, setEditingCourse] = useState(null);
+  const [confirmDeleteCourse, setConfirmDeleteCourse] = useState(null);
   const [toast, setToast] = useState("");
 
   const { allPackages, pkgNameById } = useMemo(() => {
@@ -74,15 +76,16 @@ export default function AdminCoursesPage() {
     if (res.ok) showToast("Course publish status updated.");
   };
 
-  const handleDeleteCourse = async (course) => {
-    if (
-      typeof window !== "undefined" &&
-      !window.confirm(`Delete course "${course.title}" and all its modules?`)
-    ) {
-      return;
-    }
+  const handleDeleteCourse = (course) => {
+    setConfirmDeleteCourse(course);
+  };
+
+  const confirmDeleteCourseAction = async () => {
+    const course = confirmDeleteCourse;
+    if (!course) return;
     const nextCourses = data.courses.filter((c) => c.id !== course.id);
     const res = await saveCmsData({ ...data, courses: nextCourses });
+    setConfirmDeleteCourse(null);
     if (res.ok) showToast(`Deleted "${course.title}".`);
   };
 
@@ -156,8 +159,12 @@ export default function AdminCoursesPage() {
       </div>
 
       {toast && (
-        <div className="flex items-center gap-2 rounded-2xl border border-[var(--cb-line)] bg-[var(--cb-up-soft)] px-4 py-3 text-sm font-medium text-[var(--cb-up)]">
-          <CheckCircle2 className="h-4 w-4" />
+        <div
+          role="status"
+          aria-live="polite"
+          className="cb-pane-float fixed bottom-5 right-5 z-50 flex items-center gap-2 px-4 py-3 text-sm font-semibold text-[var(--cb-up)]"
+        >
+          <CheckCircle2 className="h-4 w-4 shrink-0" />
           <span>{toast}</span>
         </div>
       )}
@@ -228,7 +235,7 @@ export default function AdminCoursesPage() {
                 key={course.id}
                 className="cb-pane flex flex-col overflow-hidden transition-all hover:border-[var(--cb-primary)]/45"
               >
-                <div className="relative aspect-video w-full overflow-hidden border-b border-[var(--cb-line)] bg-[var(--cb-well)]">
+                <div className="relative aspect-video w-full overflow-hidden border-b border-[var(--cb-line)]">
                   <SafeImage
                     src={course.thumbnail}
                     alt={course.title}
@@ -245,28 +252,26 @@ export default function AdminCoursesPage() {
                       </div>
                     }
                   />
+                </div>
 
-                  <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-2">
-                    <span className="cb-pane-float rounded-full px-3 py-1 text-[11px] font-bold text-[var(--cb-text)]">
+                <div className="flex flex-1 flex-col p-6">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
+                    <span className="uppercase tracking-wider text-[var(--cb-muted)]">
                       {course.level}
                     </span>
-
                     <button
                       type="button"
                       onClick={() => handleTogglePublished(course.id)}
-                      className={`rounded-full px-3 py-1 text-[11px] font-bold backdrop-blur-md transition-colors ${
+                      className={`transition-colors hover:underline ${
                         course.published
-                          ? "cb-badge-up border border-[var(--cb-up)]/35"
-                          : "cb-pane-float text-[var(--cb-muted)]"
+                          ? "text-[var(--cb-up)]"
+                          : "text-[var(--cb-muted)]"
                       }`}
                     >
                       {course.published ? "Published" : "Draft"}
                     </button>
                   </div>
-                </div>
-
-                <div className="flex flex-1 flex-col p-6">
-                  <h2 className="text-lg font-extrabold text-[var(--cb-text)]">
+                  <h2 className="mt-2 text-lg font-extrabold text-[var(--cb-text)]">
                     {course.title}
                   </h2>
                   <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[var(--cb-muted)]">
@@ -292,19 +297,13 @@ export default function AdminCoursesPage() {
                     </span>
                   </div>
 
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {(course.assignedPackages || []).length === 0 ? (
-                      <span className="text-[11px] text-[var(--cb-muted)]">
-                        No package tier assigned yet
-                      </span>
-                    ) : (
-                      course.assignedPackages.map((pkgId) => (
-                        <span key={pkgId} className="cb-badge cb-badge-primary">
-                          {pkgNameById[pkgId] || pkgId}
-                        </span>
-                      ))
-                    )}
-                  </div>
+                  <p className="mt-4 text-[11px] font-medium text-[var(--cb-primary)]">
+                    {(course.assignedPackages || []).length === 0
+                      ? "No package tier assigned yet"
+                      : course.assignedPackages
+                          .map((pkgId) => pkgNameById[pkgId] || pkgId)
+                          .join(" • ")}
+                  </p>
 
                   <div className="mt-6 flex items-center gap-2.5 border-t border-[var(--cb-line)] pt-4">
                     <Link
@@ -351,6 +350,20 @@ export default function AdminCoursesPage() {
           setEditingCourse(null);
         }}
         onSave={handleSaveCourse}
+      />
+
+      <ConfirmDialog
+        open={Boolean(confirmDeleteCourse)}
+        title="Delete Course"
+        message={
+          confirmDeleteCourse
+            ? `Delete course "${confirmDeleteCourse.title}" and all its modules and lessons? This cannot be undone.`
+            : ""
+        }
+        confirmLabel="Delete Course"
+        busy={saving}
+        onCancel={() => setConfirmDeleteCourse(null)}
+        onConfirm={confirmDeleteCourseAction}
       />
     </div>
   );

@@ -237,11 +237,10 @@ function LoginFormContent() {
         ) : (
           <>
             <div className="mt-6">
-              <span className="cb-badge-primary inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold">
-                <Sparkles className="h-3 w-3 text-[var(--cb-warn)]" />
+              <p className="text-[11px] font-bold uppercase tracking-widest text-[var(--cb-primary)]">
                 {resetMode ? "Account Recovery" : "Student Learning Portal"}
-              </span>
-              <h1 className="mt-3 text-2xl font-extrabold text-[var(--cb-text)]">
+              </p>
+              <h1 className="mt-2 text-2xl font-extrabold text-[var(--cb-text)]">
                 {resetMode ? "Reset Your Password" : "Welcome Back"}
               </h1>
               <p className="mt-1 text-sm text-[var(--cb-muted)]">
@@ -315,6 +314,7 @@ function LoginFormContent() {
                       <input
                         type="email"
                         required
+                        autoComplete="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@example.com"
@@ -345,10 +345,11 @@ function LoginFormContent() {
                       <input
                         type={showPassword ? "text" : "password"}
                         required
+                        autoComplete="current-password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="••••••••"
-                        className="cb-input w-full py-2.5 pl-10 pr-10 text-sm"
+                        className="cb-input w-full py-2.5 pl-10 pr-11 text-sm"
                       />
                       <button
                         type="button"
@@ -356,7 +357,7 @@ function LoginFormContent() {
                         aria-label={
                           showPassword ? "Hide password" : "Show password"
                         }
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--cb-muted)] hover:text-[var(--cb-text)]"
+                        className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-[var(--cb-muted)] hover:text-[var(--cb-text)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cb-primary)]"
                       >
                         {showPassword ? (
                           <EyeOff className="h-4 w-4" />
@@ -396,7 +397,11 @@ function LoginFormContent() {
                 <p className="mt-6 text-center text-xs text-[var(--cb-muted)]">
                   Don&apos;t have an account yet?{" "}
                   <Link
-                    href="/register"
+                    href={
+                      safeRedirect
+                        ? `/register?redirect=${encodeURIComponent(safeRedirect)}`
+                        : "/register"
+                    }
                     className="font-bold text-[var(--cb-primary)] hover:underline"
                   >
                     Register Now

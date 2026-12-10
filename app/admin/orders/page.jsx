@@ -279,65 +279,102 @@ export default function AdminOrdersPage() {
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[780px] text-left text-xs">
-              <thead className="border-b border-[var(--cb-line)] bg-[var(--cb-well)] uppercase tracking-wider text-[var(--cb-muted)]">
-                <tr>
-                  <th className="px-5 py-3.5 font-bold">Student</th>
-                  <th className="px-5 py-3.5 font-bold">Package</th>
-                  <th className="px-5 py-3.5 font-bold">Order / Payment ID</th>
-                  <th className="px-5 py-3.5 font-bold">Amount (GST Incl.)</th>
-                  <th className="px-5 py-3.5 font-bold">Status</th>
-                  <th className="px-5 py-3.5 font-bold">Date</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[var(--cb-line)]">
-                {filteredOrders.map((order) => (
-                  <tr
-                    key={order.id}
-                    className="transition-colors hover:bg-[var(--cb-well)]"
-                  >
-                    <td className="px-5 py-4">
-                      <p className="font-bold text-[var(--cb-text)]">
+          <>
+            {/* Mobile Order Cards */}
+            <div className="divide-y divide-[var(--cb-line)] md:hidden">
+              {filteredOrders.map((order) => (
+                <div key={order.id} className="space-y-2 p-4 text-xs">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="truncate font-bold text-[var(--cb-text)]">
                         {order.userName || "Student"}
                       </p>
-                      <p className="text-[var(--cb-muted)]">{order.userEmail}</p>
-                    </td>
-                    <td className="px-5 py-4">
-                      <span className="cb-badge cb-badge-primary">
-                        {order.packageTitle || order.packageId}
-                      </span>
-                    </td>
-                    <td className="cb-tabular px-5 py-4 font-mono text-[11px] text-[var(--cb-text)]">
-                      <p>{order.orderId || order.id}</p>
-                      <p className="text-[var(--cb-muted)]">
-                        {order.razorpayPaymentId}
+                      <p className="truncate text-[var(--cb-muted)]">
+                        {order.userEmail}
                       </p>
-                    </td>
-                    <td className="cb-tabular px-5 py-4">
-                      <p className="font-extrabold text-[var(--cb-text)]">
-                        {formatInrValue(order.amount)}
-                      </p>
-                      {order.baseAmount != null && (
-                        <p className="text-[11px] text-[var(--cb-muted)]">
-                          Base ₹{order.baseAmount} + GST ₹{order.gstAmount}
-                        </p>
-                      )}
-                    </td>
-                    <td className="px-5 py-4">
-                      <span className="cb-badge cb-badge-up capitalize">
-                        <CheckCircle2 className="h-3 w-3" />
-                        {order.status || "paid"}
-                      </span>
-                    </td>
-                    <td className="cb-tabular px-5 py-4 text-[var(--cb-muted)]">
-                      {formatOrderDate(order.createdAt)}
-                    </td>
+                    </div>
+                    <span className="cb-tabular shrink-0 font-extrabold text-[var(--cb-text)]">
+                      {formatInrValue(order.amount)}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                    <span className="font-semibold text-[var(--cb-primary)]">
+                      {order.packageTitle || order.packageId}
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-bold capitalize text-[var(--cb-up)]">
+                      <CheckCircle2 className="h-3 w-3" />
+                      {order.status || "paid"}
+                    </span>
+                  </div>
+                  <div className="cb-tabular flex items-center justify-between font-mono text-[10px] text-[var(--cb-muted)]">
+                    <span className="truncate">{order.orderId || order.id}</span>
+                    <span>{formatOrderDate(order.createdAt)}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Orders Table */}
+            <div className="hidden overflow-x-auto md:block">
+              <table className="w-full min-w-[780px] text-left text-xs">
+                <thead className="border-b border-[var(--cb-line)] uppercase tracking-wider text-[var(--cb-muted)]">
+                  <tr>
+                    <th className="px-5 py-3.5 font-bold">Student</th>
+                    <th className="px-5 py-3.5 font-bold">Package</th>
+                    <th className="px-5 py-3.5 font-bold">Order / Payment ID</th>
+                    <th className="px-5 py-3.5 font-bold">Amount (GST Incl.)</th>
+                    <th className="px-5 py-3.5 font-bold">Status</th>
+                    <th className="px-5 py-3.5 font-bold">Date</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody className="divide-y divide-[var(--cb-line)]">
+                  {filteredOrders.map((order) => (
+                    <tr
+                      key={order.id}
+                      className="transition-colors hover:bg-[var(--cb-glass-2)]"
+                    >
+                      <td className="px-5 py-4">
+                        <p className="font-bold text-[var(--cb-text)]">
+                          {order.userName || "Student"}
+                        </p>
+                        <p className="text-[var(--cb-muted)]">{order.userEmail}</p>
+                      </td>
+                      <td className="px-5 py-4">
+                        <span className="font-semibold text-[var(--cb-primary)]">
+                          {order.packageTitle || order.packageId}
+                        </span>
+                      </td>
+                      <td className="cb-tabular px-5 py-4 font-mono text-[11px] text-[var(--cb-text)]">
+                        <p>{order.orderId || order.id}</p>
+                        <p className="text-[var(--cb-muted)]">
+                          {order.razorpayPaymentId}
+                        </p>
+                      </td>
+                      <td className="cb-tabular px-5 py-4">
+                        <p className="font-extrabold text-[var(--cb-text)]">
+                          {formatInrValue(order.amount)}
+                        </p>
+                        {order.baseAmount != null && (
+                          <p className="text-[11px] text-[var(--cb-muted)]">
+                            Base ₹{order.baseAmount} + GST ₹{order.gstAmount}
+                          </p>
+                        )}
+                      </td>
+                      <td className="px-5 py-4">
+                        <span className="inline-flex items-center gap-1 font-bold capitalize text-[var(--cb-up)]">
+                          <CheckCircle2 className="h-3 w-3" />
+                          {order.status || "paid"}
+                        </span>
+                      </td>
+                      <td className="cb-tabular px-5 py-4 text-[var(--cb-muted)]">
+                        {formatOrderDate(order.createdAt)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </div>
     </div>

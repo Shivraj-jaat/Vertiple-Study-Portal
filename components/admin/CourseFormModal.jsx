@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BookOpen, Check, Image as ImageIcon, Upload, X } from "lucide-react";
 import { slugifyId } from "@/lib/cmsHelpers";
 import { uploadMediaFile } from "@/lib/uploadMedia";
@@ -107,6 +107,18 @@ function CourseFormModalInner({
     onSave(payload);
   };
 
+  useEffect(() => {
+    const handleEsc = (e) => {
+      if (e.key === "Escape") onClose?.();
+    };
+    document.addEventListener("keydown", handleEsc);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", handleEsc);
+      document.body.style.overflow = "";
+    };
+  }, [onClose]);
+
   return (
     <div
       role="dialog"
@@ -120,9 +132,7 @@ function CourseFormModalInner({
       >
         <div className="flex items-center justify-between border-b border-[var(--cb-line)] pb-4">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--cb-well)] text-[var(--cb-primary)] ring-1 ring-[var(--cb-line)]">
-              <BookOpen className="h-4 w-4" />
-            </div>
+            <BookOpen className="h-4 w-4 text-[var(--cb-primary)]" />
             <div>
               <h2 className="text-lg font-extrabold text-[var(--cb-text)]">
                 {initialCourse ? "Edit Course Details" : "Create New Course"}
@@ -292,11 +302,11 @@ function CourseFormModalInner({
             </div>
           </div>
 
-          <div>
+          <div className="border-t border-[var(--cb-line)] pt-4">
             <label className="mb-2 block text-xs font-semibold text-[var(--cb-text)]">
               Assigned Package Tier(s) (Multi-select where this course unlocks)
             </label>
-            <div className="cb-well space-y-3 p-4">
+            <div className="space-y-3">
               {packageCategories.map((cat) => (
                 <div key={cat.id}>
                   <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-[var(--cb-muted)]">
@@ -325,7 +335,7 @@ function CourseFormModalInner({
             </div>
           </div>
 
-          <label className="cb-well flex cursor-pointer items-center justify-between px-4 py-3">
+          <label className="flex cursor-pointer items-center justify-between border-t border-[var(--cb-line)] pt-4">
             <div>
               <p className="text-sm font-bold text-[var(--cb-text)]">
                 Publish Course Immediately

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -37,6 +37,12 @@ export default function DashboardProfilePage() {
   );
   const purchaseHistory = userProfile?.purchaseHistory || [];
 
+  useEffect(() => {
+    if (!savedNotice) return;
+    const timer = setTimeout(() => setSavedNotice(""), 3500);
+    return () => clearTimeout(timer);
+  }, [savedNotice]);
+
   const handleSaveProfile = async (e) => {
     e.preventDefault();
     if (!isFirebaseConfigured || !db || !user) return;
@@ -50,6 +56,8 @@ export default function DashboardProfilePage() {
         phone: phone.trim(),
       });
       await refreshProfile();
+      setDraftName(null);
+      setDraftPhone(null);
       setSavedNotice("Profile details updated successfully.");
     } catch (err) {
       setErrorMsg(err?.message || "Could not update profile.");
@@ -86,9 +94,7 @@ export default function DashboardProfilePage() {
       <div className="cb-pane p-6 sm:p-7">
         <div className="flex items-center justify-between border-b border-[var(--cb-line)] pb-4">
           <div className="flex items-center gap-3">
-            <div className="cb-badge-primary flex h-11 w-11 items-center justify-center rounded-2xl">
-              <User className="h-5 w-5" />
-            </div>
+            <User className="h-5 w-5 text-[var(--cb-primary)]" />
             <div>
               <h2 className="text-lg font-bold text-[var(--cb-text)]">
                 Student Details
@@ -99,7 +105,7 @@ export default function DashboardProfilePage() {
             </div>
           </div>
 
-          <span className="cb-badge-primary inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold capitalize">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold capitalize text-[var(--cb-primary)]">
             <ShieldCheck className="h-3.5 w-3.5" />
             {userProfile?.role || "student"}
           </span>
@@ -169,9 +175,7 @@ export default function DashboardProfilePage() {
       <div className="cb-pane p-6 sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--cb-line)] pb-4">
           <div className="flex items-center gap-3">
-            <div className="cb-badge-warn flex h-11 w-11 items-center justify-center rounded-2xl">
-              <Package className="h-5 w-5" />
-            </div>
+            <Package className="h-5 w-5 text-[var(--cb-warn)]" />
             <div>
               <h2 className="text-lg font-bold text-[var(--cb-text)]">
                 Purchased Packages
@@ -192,7 +196,7 @@ export default function DashboardProfilePage() {
         </div>
 
         {purchasedPackages.length === 0 && purchaseHistory.length === 0 ? (
-          <div className="cb-well mt-6 border-dashed p-8 text-center">
+          <div className="py-8 text-center">
             <p className="text-sm font-bold text-[var(--cb-text)]">
               No packages purchased yet
             </p>
@@ -209,11 +213,11 @@ export default function DashboardProfilePage() {
             </Link>
           </div>
         ) : (
-          <div className="mt-5 space-y-3">
+          <div className="divide-y divide-[var(--cb-line)]">
             {purchasedPackages.map((pkg) => (
               <div
                 key={pkg.id}
-                className="cb-well flex flex-wrap items-center justify-between gap-3 px-5 py-4"
+                className="flex flex-wrap items-center justify-between gap-3 py-4"
               >
                 <div>
                   <p className="text-base font-extrabold text-[var(--cb-text)]">
@@ -227,7 +231,7 @@ export default function DashboardProfilePage() {
                   <span className="cb-tabular text-sm font-bold text-[var(--cb-text)]">
                     {pkg.price}
                   </span>
-                  <span className="cb-badge-up rounded-full px-3 py-1 text-[11px] font-bold">
+                  <span className="text-xs font-bold text-[var(--cb-up)]">
                     Active
                   </span>
                 </div>
@@ -237,7 +241,7 @@ export default function DashboardProfilePage() {
             {purchaseHistory.map((item, idx) => (
               <div
                 key={item.orderId || idx}
-                className="cb-pane-soft flex flex-wrap items-center justify-between gap-3 !rounded-2xl px-5 py-3 text-xs text-[var(--cb-muted)]"
+                className="flex flex-wrap items-center justify-between gap-3 py-3 text-xs text-[var(--cb-muted)]"
               >
                 <span>
                   Order {item.orderId || `#${idx + 1}`} —{" "}

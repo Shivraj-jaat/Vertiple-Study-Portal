@@ -276,49 +276,42 @@ body {
 .cb-pane {
   background: var(--cb-glass-2);
   border: 1px solid var(--cb-line);
-  border-radius: 22px;
-  box-shadow:
-    inset 0 1px 0 var(--cb-rim),
-    var(--cb-shadow);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px -16px rgba(20, 32, 42, 0.12);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
 }
 
 .cb-pane-soft {
   background: var(--cb-glass);
   border: 1px solid var(--cb-line);
-  border-radius: 22px;
-  box-shadow: inset 0 1px 0 var(--cb-rim);
-  backdrop-filter: blur(14px) saturate(135%);
-  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  border-radius: 18px;
+  backdrop-filter: blur(12px) saturate(125%);
+  -webkit-backdrop-filter: blur(12px) saturate(125%);
 }
 
 .cb-pane-strong {
   background: var(--cb-glass-3);
   border: 1px solid var(--cb-line);
-  border-radius: 22px;
-  box-shadow:
-    inset 0 1px 0 var(--cb-rim),
-    var(--cb-shadow);
-  backdrop-filter: blur(18px) saturate(145%);
-  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border-radius: 18px;
+  box-shadow: 0 10px 28px -16px rgba(20, 32, 42, 0.14);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
 }
 
 .cb-pane-float {
   background: var(--cb-float);
   border: 1px solid var(--cb-line);
-  border-radius: 24px;
-  box-shadow:
-    inset 0 1px 0 var(--cb-rim),
-    var(--cb-shadow);
-  backdrop-filter: blur(24px) saturate(155%);
-  -webkit-backdrop-filter: blur(24px) saturate(155%);
+  border-radius: 20px;
+  box-shadow: var(--cb-shadow);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
 }
 
 .cb-well {
-  background: var(--cb-well);
-  border: 1px solid var(--cb-line);
-  border-radius: 14px;
+  background: transparent;
+  border-bottom: 1px solid var(--cb-line);
+  border-radius: 0;
 }
 
 .cb-btn {
@@ -410,34 +403,34 @@ body {
 }
 
 .cb-badge {
-  background: var(--cb-glass-3);
-  color: var(--cb-text);
-  border: 1px solid var(--cb-line);
-  box-shadow: inset 0 1px 0 var(--cb-rim);
+  background: transparent;
+  color: var(--cb-muted);
+  border: none;
+  padding: 0;
 }
 
 .cb-badge-primary {
-  background: color-mix(in srgb, var(--cb-primary) 13%, transparent);
+  background: transparent;
   color: var(--cb-primary);
-  border: 1px solid color-mix(in srgb, var(--cb-primary) 28%, transparent);
+  border: none;
 }
 
 .cb-badge-up {
-  background: var(--cb-up-soft);
+  background: transparent;
   color: var(--cb-up);
-  border: 1px solid color-mix(in srgb, var(--cb-up) 30%, transparent);
+  border: none;
 }
 
 .cb-badge-down {
-  background: var(--cb-down-soft);
+  background: transparent;
   color: var(--cb-down);
-  border: 1px solid color-mix(in srgb, var(--cb-down) 30%, transparent);
+  border: none;
 }
 
 .cb-badge-warn {
-  background: var(--cb-warn-soft);
+  background: transparent;
   color: var(--cb-warn);
-  border: 1px solid color-mix(in srgb, var(--cb-warn) 32%, transparent);
+  border: none;
 }
 
 .cb-tabular {
