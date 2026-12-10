@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { auth } from "@/lib/firebase";
 import { createUniqueId } from "@/lib/cmsHelpers";
-import { uploadMediaFile } from "@/lib/uploadMedia";
+import { tryUploadToR2, uploadMediaFile } from "@/lib/uploadMedia";
 
 const CHUNK_THRESHOLD_BYTES = 95 * 1024 * 1024;
 const CHUNK_SIZE_BYTES = 20 * 1024 * 1024;
@@ -190,7 +190,7 @@ function LessonEditorModalInner({
     if (!file) return;
 
     setUploadError("");
-    setUploadStatus("Initializing Cloudinary video upload...");
+    setUploadStatus("Initializing cloud video upload...");
     setUploading(true);
     setUploadProgress(2);
 
@@ -201,6 +201,31 @@ function LessonEditorModalInner({
       }
       const idToken = await currentUser.getIdToken();
 
+      // 1. Prefer Cloudflare R2 presigned direct upload when configured
+      setUploadStatus("Checking Cloudflare R2 storage...");
+      const r2Result = await tryUploadToR2({
+        file,
+        kind: "videos",
+        idToken,
+        onProgress: setUploadProgress,
+      });
+
+      if (r2Result.configured) {
+        setUploadProgress(100);
+        setForm((prev) => ({
+          ...prev,
+          videoSourceType: "url",
+          cloudinaryPublicId: "",
+          videoUrl: r2Result.publicUrl,
+        }));
+        setUploadStatus(
+          "Uploaded to Cloudflare R2 permanently! Click Add/Save Lesson to publish."
+        );
+        return;
+      }
+
+      // 2. Fall back to Cloudinary signed upload or local server storage
+      setUploadStatus("Initializing Cloudinary video upload...");
       const initRes = await fetch("/api/cloudinary/upload", {
         method: "POST",
         headers: {
@@ -369,11 +394,11 @@ function LessonEditorModalInner({
                     </div>
                     <div>
                       <p className="text-xs font-bold text-[var(--cb-text)]">
-                        Upload Video to Cloudinary (.mp4, .mov, .webm)
+                        Upload Video to Cloud Storage (.mp4, .mov, .webm)
                       </p>
                       <p className="text-[11px] text-[var(--cb-muted)]">
-                        Saved permanently on Cloudinary CDN when configured, or
-                        local storage in offline dev.
+                        Uses Cloudflare R2 (when configured) or Cloudinary CDN,
+                        with local server fallback in offline dev.
                       </p>
                     </div>
                   </div>

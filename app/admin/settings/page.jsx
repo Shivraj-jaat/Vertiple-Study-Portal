@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Database,
   Download,
+  HardDriveUpload,
   ShieldCheck,
   Video,
 } from "lucide-react";
@@ -20,6 +21,14 @@ export default function AdminSettingsPage() {
     firebaseAdminConfigured: true,
     firebaseAdminError: "",
   });
+  const [r2Status, setR2Status] = useState({
+    configured: false,
+    publicCdnConfigured: false,
+    deliveryMode: "private-signed-read",
+    bucketName: "",
+    publicUrl: "",
+    missingKeys: [],
+  });
   const [statusMessage, setStatusMessage] = useState("");
 
   useEffect(() => {
@@ -27,6 +36,13 @@ export default function AdminSettingsPage() {
       .then((res) => (res.ok ? res.json() : null))
       .then((info) => {
         if (info) setCloudinaryStatus(info);
+      })
+      .catch(() => {});
+
+    fetch("/api/r2/presign")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((info) => {
+        if (info) setR2Status(info);
       })
       .catch(() => {});
   }, []);
@@ -84,6 +100,89 @@ export default function AdminSettingsPage() {
           {error}
         </div>
       )}
+
+      <div className="cb-pane p-6 sm:p-7">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--cb-well)] text-[var(--cb-primary)] ring-1 ring-[var(--cb-line)]">
+              <HardDriveUpload className="h-5 w-5" />
+            </div>
+            <div>
+              <h2 className="text-lg font-bold text-[var(--cb-text)]">
+                Cloudflare R2 Object Storage
+              </h2>
+              <p className="text-xs text-[var(--cb-muted)]">
+                Direct presigned uploads for videos, course thumbnails, and
+                public CDN delivery.
+              </p>
+            </div>
+          </div>
+
+          <span
+            className={`cb-badge ${
+              r2Status.configured ? "cb-badge-up" : "cb-badge-warn"
+            }`}
+          >
+            {r2Status.configured
+              ? `Bucket: ${r2Status.bucketName}`
+              : "R2 Not Configured"}
+          </span>
+        </div>
+
+        <div className="cb-well mt-5 space-y-3 p-4 text-xs text-[var(--cb-muted)]">
+          {r2Status.configured ? (
+            <p className="font-semibold text-[var(--cb-text)]">
+              {r2Status.publicCdnConfigured ? (
+                <>
+                  Active Public CDN URL:{" "}
+                  <code className="font-mono text-[var(--cb-up)]">
+                    {r2Status.publicUrl}
+                  </code>
+                </>
+              ) : (
+                <>
+                  Mode:{" "}
+                  <code className="font-mono text-[var(--cb-up)]">
+                    Private Bucket (Signed Read Proxy via /api/r2/file/...)
+                  </code>{" "}
+                  — Add <code className="font-mono">R2_PUBLIC_URL</code> later
+                  when you want public CDN URLs.
+                </>
+              )}
+            </p>
+          ) : (
+            <p className="font-semibold text-[var(--cb-text)]">
+              Add these keys in{" "}
+              <code className="font-mono text-[var(--cb-primary)]">
+                .env.local
+              </code>{" "}
+              (and in{" "}
+              <strong className="text-[var(--cb-text)]">
+                Vercel → Project Settings → Environment Variables
+              </strong>
+              ) to enable Cloudflare R2 presigned uploads (leave{" "}
+              <code className="font-mono">R2_PUBLIC_URL</code> blank for
+              private bucket mode):
+            </p>
+          )}
+          <pre className="overflow-x-auto rounded-xl border border-[var(--cb-line)] bg-[var(--cb-float)] p-3 font-mono text-[11px] text-[var(--cb-primary)]">
+{`CLOUDFLARE_ACCOUNT_ID=your_cloudflare_account_id
+R2_ACCESS_KEY_ID=your_r2_access_key_id
+R2_SECRET_ACCESS_KEY=your_r2_secret_access_key
+R2_BUCKET_NAME=your_r2_bucket_name
+# Optional (leave blank for private /api/r2/file/... signed reads):
+R2_PUBLIC_URL=`}
+          </pre>
+          <p className="text-[11px] leading-relaxed text-[var(--cb-muted)]">
+            When configured, image and video uploads use{" "}
+            <code className="font-mono">/api/r2/presign</code> and save
+            permanent <code className="font-mono">https://</code> R2 CDN URLs
+            into Firestore. Make sure your R2 bucket CORS policy allows{" "}
+            <strong className="text-[var(--cb-text)]">PUT</strong> from your
+            app origin.
+          </p>
+        </div>
+      </div>
 
       <div className="cb-pane p-6 sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
